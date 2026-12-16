@@ -1,0 +1,94 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.name {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+}
+
+.formulaBox {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.sectionLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.varList {
+  list-style: none;
+  margin: 0 0 14px 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.varItem {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.93rem;
+}
+
+.varSymbol {
+  min-width: 56px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.varUnit {
+  color: var(--text-muted);
+  font-size: 0.85em;
+  margin-left: 4px;
+}
+
+.usageGrid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.usageBox {
+  background: var(--surface-2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  border-left: 3px solid var(--success);
+}
+
+.avoidBox {
+  border-left-color: var(--warn);
+}
+
+.usageTitle {
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 4px;
+  color: var(--text);
+}

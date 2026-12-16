@@ -1,60 +1,43 @@
 import { ModuleMeta, TutorialLab } from './types';
+import { module1 } from './modules/module1';
+import { module2 } from './modules/module2';
+import { module3 } from './modules/module3';
+import { module4 } from './modules/module4';
+import { module5 } from './modules/module5';
+import { module6 } from './modules/module6';
+import { t01 } from './tutorials/t01';
+import { t02 } from './tutorials/t02';
+import { t03 } from './tutorials/t03';
+import { t04 } from './tutorials/t04';
+import { t05 } from './tutorials/t05';
+import { t06 } from './tutorials/t06';
+import { t07 } from './tutorials/t07';
+import { t08 } from './tutorials/t08';
+import { t09 } from './tutorials/t09';
+import { t10 } from './tutorials/t10';
+import { t11 } from './tutorials/t11';
+import { t12 } from './tutorials/t12';
 
 export const MODULES_META: ModuleMeta[] = [
-  {
-    id: 'm1',
-    number: 1,
-    title: 'Descriptive Statistics',
-    coCode: 'CO1',
-    hours: 8,
-    description: 'Central tendency, dispersion, Karl Pearson & Bowley skewness, and graphical representation.',
-    topics: [],
-  },
-  {
-    id: 'm2',
-    number: 2,
-    title: 'Correlation and Regression',
-    coCode: 'CO2',
-    hours: 6,
-    description: 'Karl Pearson correlation, Spearman rank correlation, linear regression lines, and least squares.',
-    topics: [],
-  },
-  {
-    id: 'm3',
-    number: 3,
-    title: 'Probability & Conditional Probability',
-    coCode: 'CO3',
-    hours: 8,
-    description: 'Sample space, axiomatic probability, conditional probability, independence, and Bayes theorem.',
-    topics: [],
-  },
-  {
-    id: 'm4',
-    number: 4,
-    title: 'Random Variable and Expectation',
-    coCode: 'CO4',
-    hours: 8,
-    description: 'Discrete and continuous RVs, expectation, variance, joint distributions, and covariance.',
-    topics: [],
-  },
-  {
-    id: 'm5',
-    number: 5,
-    title: 'Theoretical Probability Distributions',
-    coCode: 'CO5',
-    hours: 6,
-    description: 'Binomial, Poisson, and Normal distributions with standard normal variate properties.',
-    topics: [],
-  },
-  {
-    id: 'm6',
-    number: 6,
-    title: 'Testing of Hypothesis',
-    coCode: 'CO6',
-    hours: 4,
-    description: 'Hypothesis testing, Type I & II errors, z-test, Student t-test, Chi-Square test, and sampling.',
-    topics: [],
-  },
+  module1,
+  module2,
+  module3,
+  module4,
+  module5,
+  module6,
 ];
 
-export const TUTORIALS_META: TutorialLab[] = [];
+export const TUTORIALS_META: TutorialLab[] = [
+  t01,
+  t02,
+  t03,
+  t04,
+  t05,
+  t06,
+  t07,
+  t08,
+  t09,
+  t10,
+  t11,
+  t12,
+];
