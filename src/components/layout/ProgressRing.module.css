@@ -1,0 +1,28 @@
+.ringWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.svg {
+  transform: rotate(-90deg);
+}
+
+.track {
+  stroke: var(--surface-2);
+}
+
+.fill {
+  stroke: var(--primary);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 250ms ease;
+}
+
+.text {
+  position: absolute;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text);
+}

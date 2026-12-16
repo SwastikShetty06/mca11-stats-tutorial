@@ -1,0 +1,927 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=18mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\usepackage{hyperref}
+
+% Color Palette
+\definecolor{primary}{RGB}{24, 64, 128}
+\definecolor{accent}{RGB}{180, 55, 45}
+\definecolor{tealaccent}{RGB}{15, 110, 110}
+\definecolor{lightgray}{RGB}{245, 247, 250}
+\definecolor{warnbg}{RGB}{255, 244, 232}
+\definecolor{formulabg}{RGB}{238, 244, 252}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=tealaccent,
+    citecolor=primary,
+    pdftitle={MCA11: Statistical Methods and Probability for Computer Science - Complete Exam Notes},
+    pdfauthor={MCA11 Study Guide}
+}
+
+% Spacing \& Paragraph Formatting
+\setlength{\parskip}{5pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}\textbf{MCA11:} Statistical Methods \& Probability for CS}
+\fancyhead[R]{\small\color{gray}\leftmark}
+\fancyfoot[C]{\small\color{gray}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Custom Callout Boxes
+\newcommand{\formulabox}[2]{%
+  \vspace{4pt}\noindent\colorbox{formulabg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{primary}#1}\par\vspace{2pt}#2\vspace{3pt}%
+    }%
+  }\vspace{5pt}%
+}
+
+\newcommand{\examtrap}[1]{%
+  \vspace{4pt}\noindent\colorbox{warnbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{accent}Exam Trap / Key Note: }#1\vspace{3pt}%
+    }%
+  }\vspace{5pt}%
+}
+
+\newcommand{\quickrecall}[1]{%
+  \vspace{4pt}\noindent\colorbox{tealaccent!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{3pt}\textbf{\color{tealaccent}Quick Recall: }#1\vspace{3pt}%
+    }%
+  }\vspace{5pt}%
+}
+
+\newcommand{\examplehead}[1]{%
+  \vspace{6pt}\noindent\textbf{\color{primary}\large #1}\par\vspace{2pt}%
+}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+% ==================== TITLE PAGE ====================
+\begin{titlepage}
+    \centering
+    \vspace*{1.5cm}
+    {\large\color{tealaccent}\textbf{FYMCA SEMESTER I --- COMPLETE EXAM PREPARATION GUIDE}\par}
+    \vspace{0.5cm}
+    \rule{\linewidth}{1.5pt}\\[0.4cm]
+    {\Huge\bfseries\color{primary} Statistical Methods and Probability\\for Computer Science\par}
+    \vspace{0.25cm}
+    {\Large\textbf{Course Code: MCA11}\par}
+    \rule{\linewidth}{1.5pt}\\[1.0cm]
+
+    \begin{tabularx}{0.88\linewidth}{l Y}
+        \toprule
+        \textbf{Coverage} & All 6 Syllabus Modules, Self-Learning Topics, and All 12 Tutorials \\
+        \textbf{Scheme} & 3 Theory + 1 Tutorial Hrs/Week (4 Credits) | End-Sem: 50 Marks, IA: 50 Marks \\
+        \textbf{Structure} & Definitions $\rightarrow$ Formulas $\rightarrow$ Visuals $\rightarrow$ Step-by-Step Solved Examples $\rightarrow$ Exam Traps \\
+        \textbf{Appendix} & Master Formula Sheet \& Critical Value Tables ($Z$, $t$, $\chi^2$) \\
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{1.2cm}
+    \begin{flushleft}
+    \textbf{\color{primary}Course Outcomes (CO) Mapping:}\\[4pt]
+    \begin{tabularx}{\linewidth}{l Y l}
+        \toprule
+        \textbf{CO} & \textbf{Outcome} & \textbf{Module} \\
+        \midrule
+        CO1 & Apply measures of central tendency and basic dispersion techniques to analyze data. & Module 1 (8 Hrs) \\
+        CO2 & Analyze correlation and regression models for data interpretation. & Module 2 (6 Hrs) \\
+        CO3 & Apply probability concepts and conditional probability in decision-making problems. & Module 3 (8 Hrs) \\
+        CO4 & Apply concepts of random variables and expectation to solve computational problems. & Module 4 (8 Hrs) \\
+        CO5 & Analyze and apply probability distributions to real-world scenarios. & Module 5 (6 Hrs) \\
+        CO6 & Formulate and perform hypothesis testing using appropriate statistical methods. & Module 6 (4 Hrs) \\
+        \bottomrule
+    \end{tabularx}
+    \end{flushleft}
+
+    \vfill
+    {\small\color{gray} Prepared for comprehensive university exam revision.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% MODULE 1: DESCRIPTIVE STATISTICS
+% ==============================================================================
+\section{Module 1: Descriptive Statistics (CO1 --- 8 Hrs)}
+
+\textbf{Descriptive Statistics} summarizes, organizes, and describes the main features of a dataset quantitatively and visually without making inferences beyond the observed data.
+
+\subsection{Types of Data \& Frequency Distributions}
+\begin{itemize}
+    \item \textbf{Raw (Ungrouped) Data:} Individual observations $x_1, x_2, \dots, x_n$ listed without grouping.
+    \item \textbf{Discrete Frequency Data:} Distinct values $x_i$ paired with their frequencies $f_i$, where $N = \sum f_i$.
+    \item \textbf{Grouped (Continuous) Frequency Data:} Observations grouped into class intervals $[L_i, U_i)$ with frequency $f_i$, class midpoint $x_i = \frac{L_i + U_i}{2}$, and class width $h = U_i - L_i$.
+\end{itemize}
+
+\examtrap{If class intervals are \textbf{inclusive} (e.g., $10\text{--}19, 20\text{--}29$), convert them to \textbf{exclusive (continuous)} boundaries before computing Median, Mode, or Quartiles by subtracting $0.5$ from lower limits and adding $0.5$ to upper limits (e.g., $9.5\text{--}19.5, 19.5\text{--}29.5$). Class width is then $h = 10$, not $9$.}
+
+\subsection{Measures of Central Tendency (Mean, Median, Mode)}
+
+\subsubsection{1. Arithmetic Mean ($\bar{x}$)}
+\formulabox{Formulas for Arithmetic Mean}{%
+\textbf{Raw Data:} $\bar{x} = \dfrac{\sum_{i=1}^{n} x_i}{n}$ \qquad
+\textbf{Discrete / Grouped (Direct):} $\bar{x} = \dfrac{\sum f_i x_i}{N}$, where $N = \sum f_i$ \\[4pt]
+\textbf{Assumed Mean Method:} $\bar{x} = A + \dfrac{\sum f_i d_i}{N}$, where $d_i = x_i - A$ \\[4pt]
+\textbf{Step-Deviation Method (equal width $h$):} $\bar{x} = A + \left(\dfrac{\sum f_i u_i}{N}\right) \times h$, where $u_i = \dfrac{x_i - A}{h}$ \\[4pt]
+\textbf{Combined Mean (2 groups):} $\bar{x}_{12} = \dfrac{n_1 \bar{x}_1 + n_2 \bar{x}_2}{n_1 + n_2}$ \qquad
+\textbf{Weighted Mean:} $\bar{x}_w = \dfrac{\sum w_i x_i}{\sum w_i}$
+}
+\textbf{Key Properties:} (1) $\sum (x_i - \bar{x}) = 0$; (2) $\sum (x_i - \bar{x})^2$ is minimum compared to deviations from any other constant; (3) Affected by extreme values (outliers) and change of origin/scale: if $y_i = ax_i + b$, then $\bar{y} = a\bar{x} + b$.
+
+\subsubsection{2. Median ($M_d$) \& Partition Values (Quartiles)}
+The \textbf{Median} is the middle-most value that divides an ordered dataset into two equal halves ($50\%$ below, $50\%$ above).
+\formulabox{Formulas for Median and Quartiles}{%
+\textbf{Raw Data (MUST sort in ascending order first):}
+\begin{itemize}
+    \item If $n$ is odd: $M_d = \left(\dfrac{n+1}{2}\right)^{\text{th}}$ observation.
+    \item If $n$ is even: $M_d = \dfrac{\left(\frac{n}{2}\right)^{\text{th}} \text{obs} + \left(\frac{n}{2}+1\right)^{\text{th}} \text{obs}}{2}$.
+\end{itemize}
+\textbf{Discrete Frequency Data:} Compute cumulative frequency ($cf$). Find the smallest $cf \ge \frac{N+1}{2}$ (or $\frac{N}{2}$ for large $N$); the corresponding $x_i$ is $M_d$. \\[4pt]
+\textbf{Grouped Frequency Data:} Find the \textbf{median class} where $cf \ge \frac{N}{2}$:
+\[
+M_d = L + \left(\frac{\frac{N}{2} - cf_{\text{prev}}}{f}\right) \times h
+\]
+where $L$ = lower boundary of median class, $cf_{\text{prev}}$ = cumulative frequency of class preceding median class, $f$ = frequency of median class, $h$ = class width. \\[4pt]
+\textbf{Quartiles ($Q_1, Q_2, Q_3$):} Replace $\frac{N}{2}$ with $\frac{kN}{4}$ for $Q_k$ ($k=1,2,3$); note $Q_2 = M_d$.
+}
+
+\subsubsection{3. Mode ($M_o$)}
+The \textbf{Mode} is the most frequently occurring value (highest concentration).
+\formulabox{Formulas for Mode}{%
+\textbf{Raw / Discrete Data:} Value $x_i$ with maximum frequency. (If two values tie, data is \emph{bimodal}.) \\[4pt]
+\textbf{Grouped Frequency Data:} Identify \textbf{modal class} (class with highest frequency $f_1$):
+\[
+M_o = L + \left(\frac{f_1 - f_0}{2f_1 - f_0 - f_2}\right) \times h
+\]
+where $L$ = lower boundary of modal class, $f_1$ = frequency of modal class, $f_0$ = frequency of preceding class, $f_2$ = frequency of succeeding class, $h$ = class width. \\[4pt]
+\textbf{Empirical Relation (Moderately Skewed Data):} $\text{Mode} = 3\,\text{Median} - 2\,\text{Mean}$
+}
+
+\examtrap{If the modal class is the \textbf{first} class, set $f_0 = 0$. If it is the \textbf{last} class, set $f_2 = 0$. If $2f_1 - f_0 - f_2 \le 0$ or the distribution is bimodal, use the empirical formula $M_o = 3M_d - 2\bar{x}$ instead.}
+
+\subsection{Measures of Dispersion (Absolute \& Relative)}
+Central tendency alone cannot distinguish between two datasets with the same mean but different spreads (e.g., $\{49, 50, 51\}$ vs $\{10, 50, 90\}$ both have $\bar{x}=50$). \textbf{Dispersion} measures scatter around an average.
+\begin{itemize}
+    \item \textbf{Absolute Measures:} Expressed in the same unit as the data (used to compare variability within the same unit/scale).
+    \item \textbf{Relative Measures:} Dimensionless ratios or percentages (used to compare datasets with different units or widely different means).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Absolute and Relative Measures of Dispersion}
+\begin{tabularx}{\linewidth}{l Y Y}
+\toprule
+\textbf{Measure} & \textbf{Absolute Formula} & \textbf{Relative Formula (Coefficient)} \\
+\midrule
+\textbf{Range} & $R = L - S$ (Largest $-$ Smallest) & $\text{Coeff. of Range} = \dfrac{L - S}{L + S}$ \\[6pt]
+\textbf{Quartile Deviation (QD)} & $QD = \dfrac{Q_3 - Q_1}{2}$ (Semi-interquartile range) & $\text{Coeff. of QD} = \dfrac{Q_3 - Q_1}{Q_3 + Q_1}$ \\[6pt]
+\textbf{Mean Deviation (MD)} & $MD(A) = \dfrac{\sum f_i |x_i - A|}{N}$ ($A = \bar{x}$ or $M_d$) & $\text{Coeff. of MD} = \dfrac{MD(A)}{A}$ \\[6pt]
+\textbf{Standard Deviation ($\sigma$)} & $\sigma = \sqrt{\dfrac{\sum f_i (x_i - \bar{x})^2}{N}}$ & $\text{CV} = \dfrac{\sigma}{\bar{x}} \times 100\%$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\formulabox{Computational Formulas for Variance ($\sigma^2$) and Standard Deviation ($\sigma$)}{%
+\textbf{Direct Form:} $\sigma^2 = \dfrac{\sum f_i x_i^2}{N} - (\bar{x})^2$ \qquad
+\textbf{Step-Deviation ($u_i = \frac{x_i - A}{h}$):} $\sigma = h \sqrt{\dfrac{\sum f_i u_i^2}{N} - \left(\dfrac{\sum f_i u_i}{N}\right)^2}$ \\[4pt]
+\textbf{Properties of SD:}
+\begin{enumerate}
+    \item Independent of \textbf{change of origin} ($y = x + b \implies \sigma_y = \sigma_x$), but dependent on \textbf{change of scale} ($y = ax \implies \sigma_y = |a|\sigma_x$).
+    \item \textbf{Coefficient of Variation (CV):} Lower CV $\implies$ more consistent / uniform / stable data.
+    \item \textbf{Combined SD (2 groups):} $\sigma_{12} = \sqrt{\dfrac{n_1(\sigma_1^2 + d_1^2) + n_2(\sigma_2^2 + d_2^2)}{n_1 + n_2}}$, where $d_1 = \bar{x}_1 - \bar{x}_{12}$, $d_2 = \bar{x}_2 - \bar{x}_{12}$.
+\end{enumerate}
+}
+
+\subsection{Skewness: Karl Pearson's \& Bowley's Coefficients}
+\textbf{Skewness} measures the lack of symmetry in a distribution.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+    % Positive Skew
+    \begin{scope}[xshift=-5cm]
+        \draw[->] (-0.3,0) -- (4.2,0);
+        \draw[thick,primary] plot[smooth] coordinates {(0.1,0.05) (0.6,1.2) (1.1,2.0) (1.8,1.3) (2.6,0.5) (3.5,0.12) (4.0,0.04)};
+        \draw[dashed,accent] (1.1,0) -- (1.1,2.0) node[above,font=\tiny] {$M_o$};
+        \draw[dashed,tealaccent] (1.45,0) -- (1.45,1.65) node[above,font=\tiny] {$M_d$};
+        \draw[dashed,black] (1.85,0) -- (1.85,1.25) node[above,font=\tiny] {$\bar{x}$};
+        \node[below,font=\footnotesize\bfseries] at (2,-0.15) {Positive Skew ($S_k > 0$)};
+        \node[below,font=\scriptsize] at (2,-0.55) {$\bar{x} > M_d > M_o$};
+    \end{scope}
+    % Symmetric
+    \begin{scope}[xshift=0cm]
+        \draw[->] (-0.3,0) -- (4.2,0);
+        \draw[thick,primary] plot[smooth] coordinates {(0.1,0.05) (0.8,0.4) (1.4,1.3) (2.0,2.0) (2.6,1.3) (3.2,0.4) (3.9,0.05)};
+        \draw[dashed,black] (2.0,0) -- (2.0,2.0) node[above,font=\tiny] {$\bar{x}=M_d=M_o$};
+        \node[below,font=\footnotesize\bfseries] at (2,-0.15) {Symmetric ($S_k = 0$)};
+        \node[below,font=\scriptsize] at (2,-0.55) {$\bar{x} = M_d = M_o$};
+    \end{scope}
+    % Negative Skew
+    \begin{scope}[xshift=5cm]
+        \draw[->] (-0.3,0) -- (4.2,0);
+        \draw[thick,primary] plot[smooth] coordinates {(0.0,0.04) (0.5,0.12) (1.4,0.5) (2.2,1.3) (2.9,2.0) (3.4,1.2) (3.9,0.05)};
+        \draw[dashed,black] (2.15,0) -- (2.15,1.25) node[above,font=\tiny] {$\bar{x}$};
+        \draw[dashed,tealaccent] (2.55,0) -- (2.55,1.65) node[above,font=\tiny] {$M_d$};
+        \draw[dashed,accent] (2.9,0) -- (2.9,2.0) node[above,font=\tiny] {$M_o$};
+        \node[below,font=\footnotesize\bfseries] at (2,-0.15) {Negative Skew ($S_k < 0$)};
+        \node[below,font=\scriptsize] at (2,-0.55) {$\bar{x} < M_d < M_o$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Relationship between Mean ($\bar{x}$), Median ($M_d$), and Mode ($M_o$) under Skewness}
+\end{figure}
+
+\formulabox{Coefficients of Skewness}{%
+\textbf{1. Karl Pearson's Coefficient of Skewness ($S_k$):}
+\[
+S_k = \frac{\bar{x} - M_o}{\sigma} \qquad \text{or (when Mode is ill-defined):} \qquad S_k = \frac{3(\bar{x} - M_d)}{\sigma}
+\]
+Range: Typically $-3 \le S_k \le 3$. Uses all observations via $\bar{x}$ and $\sigma$. \\[4pt]
+\textbf{2. Bowley's Coefficient of Skewness ($S_B$):}
+\[
+S_B = \frac{Q_3 + Q_1 - 2Q_2}{Q_3 - Q_1} = \frac{(Q_3 - Q_2) - (Q_2 - Q_1)}{(Q_3 - Q_2) + (Q_2 - Q_1)}
+\]
+Range: Strictly $-1 \le S_B \le 1$. Ideal for open-ended classes or data with extreme outliers.
+}
+
+\subsection{Self-Learning Topic: Graphical Representation of Data}
+\begin{itemize}
+    \item \textbf{Bar Diagram / Pie Chart:} For categorical/discrete data. Pie angle $= \frac{\text{Component Value}}{\text{Total}} \times 360^\circ$.
+    \item \textbf{Histogram:} Adjacent rectangles with class boundaries on X-axis and frequency density on Y-axis. \textbf{Mode} can be estimated graphically by joining top corners of the modal rectangle to adjacent rectangles.
+    \item \textbf{Frequency Polygon \& Curve:} Join midpoints of histogram tops with straight lines (polygon) or a smooth curve.
+    \item \textbf{Ogives (Cumulative Frequency Curves):}
+    \begin{itemize}
+        \item \emph{Less-than Ogive:} Plot upper class boundaries vs. cumulative frequency ($cf$).
+        \item \emph{More-than Ogive:} Plot lower class boundaries vs. reverse cumulative frequency.
+        \item \textbf{Exam Point:} The X-coordinate of the intersection of less-than and more-than ogives gives the \textbf{Median}.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Solved Examples (Tutorials 1 \& 2)}
+
+\examplehead{Example 1.1 (Grouped Mean, Median, Mode, SD, CV \& Karl Pearson's $S_k$)}
+Calculate Mean, Median, Mode, Standard Deviation, Coefficient of Variation, and Karl Pearson's coefficient of skewness for the following server response times (in ms):
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{l C C C C C C C}
+\toprule
+\textbf{Class (ms)} & $0\text{--}10$ & $10\text{--}20$ & $20\text{--}30$ & $30\text{--}40$ & $40\text{--}50$ & $50\text{--}60$ & \textbf{Total} \\
+\midrule
+\textbf{Midpoint ($x_i$)} & $5$ & $15$ & $25$ & $35$ & $45$ & $55$ & --- \\
+\textbf{Frequency ($f_i$)} & $4$ & $6$ & $10$ & $20$ & $6$ & $4$ & $N = 50$ \\
+\textbf{$cf$ (less than)} & $4$ & $10$ & $20$ & $40$ & $46$ & $50$ & --- \\
+\textbf{$u_i = \frac{x_i - 35}{10}$} & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & --- \\
+\textbf{$f_i u_i$} & $-12$ & $-12$ & $-10$ & $0$ & $6$ & $8$ & $\sum f_i u_i = -20$ \\
+\textbf{$f_i u_i^2$} & $36$ & $24$ & $10$ & $0$ & $6$ & $16$ & $\sum f_i u_i^2 = 92$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Step-by-step Substitution:}
+\begin{enumerate}
+    \item \textbf{Mean ($\bar{x}$):} Let $A = 35, h = 10$.
+    \[
+    \bar{x} = A + \left(\frac{\sum f_i u_i}{N}\right)h = 35 + \left(\frac{-20}{50}\right)\times 10 = 35 - 4 = \mathbf{31\text{ ms}}
+    \]
+    \item \textbf{Median ($M_d$):} $\frac{N}{2} = \frac{50}{2} = 25$. Smallest $cf \ge 25$ is $40$, so Median Class is $30\text{--}40$ ($L=30, cf_{\text{prev}}=20, f=20, h=10$).
+    \[
+    M_d = 30 + \left(\frac{25 - 20}{20}\right)\times 10 = 30 + 2.5 = \mathbf{32.5\text{ ms}}
+    \]
+    \item \textbf{Mode ($M_o$):} Highest frequency is $20$, so Modal Class is $30\text{--}40$ ($L=30, f_1=20, f_0=10, f_2=6, h=10$).
+    \[
+    M_o = 30 + \left(\frac{20 - 10}{2(20) - 10 - 6}\right)\times 10 = 30 + \left(\frac{10}{24}\right)\times 10 = 30 + 4.17 = \mathbf{34.17\text{ ms}}
+    \]
+    \item \textbf{Standard Deviation ($\sigma$) \& CV:}
+    \[
+    \sigma = h \sqrt{\frac{\sum f_i u_i^2}{N} - \left(\frac{\sum f_i u_i}{N}\right)^2} = 10 \sqrt{\frac{92}{50} - \left(\frac{-20}{50}\right)^2} = 10 \sqrt{1.84 - 0.16} = 10\sqrt{1.68} = \mathbf{12.96\text{ ms}}
+    \]
+    \[
+    \text{CV} = \frac{\sigma}{\bar{x}} \times 100 = \frac{12.96}{31} \times 100 = \mathbf{41.81\%}
+    \]
+    \item \textbf{Karl Pearson's Skewness ($S_k$):}
+    \[
+    S_k = \frac{\bar{x} - M_o}{\sigma} = \frac{31 - 34.17}{12.96} = \mathbf{-0.245} \quad (\text{Slightly negatively skewed})
+    \]
+\end{enumerate}
+
+\examplehead{Example 1.2 (Quartile Deviation \& Bowley's Coefficient of Skewness)}
+Using the same data from Example 1.1 ($N = 50$):
+\begin{itemize}
+    \item \textbf{First Quartile ($Q_1$):} $\frac{N}{4} = 12.5 \implies cf \ge 12.5$ is $20$ (Class $20\text{--}30$, $L=20, cf_{\text{prev}}=10, f=10$):
+    \[
+    Q_1 = 20 + \frac{12.5 - 10}{10} \times 10 = \mathbf{22.5\text{ ms}}
+    \]
+    \item \textbf{Third Quartile ($Q_3$):} $\frac{3N}{4} = 37.5 \implies cf \ge 37.5$ is $40$ (Class $30\text{--}40$, $L=30, cf_{\text{prev}}=20, f=20$):
+    \[
+    Q_3 = 30 + \frac{37.5 - 20}{20} \times 10 = \mathbf{38.75\text{ ms}}
+    \]
+    \item \textbf{Quartile Deviation:} $QD = \frac{38.75 - 22.5}{2} = \mathbf{8.125\text{ ms}}$, \quad $\text{Coeff. of QD} = \frac{38.75 - 22.5}{38.75 + 22.5} = \mathbf{0.265}$.
+    \item \textbf{Bowley's Skewness ($S_B$):} With $Q_2 = M_d = 32.5$:
+    \[
+    S_B = \frac{Q_3 + Q_1 - 2Q_2}{Q_3 - Q_1} = \frac{38.75 + 22.5 - 2(32.5)}{38.75 - 22.5} = \frac{-3.75}{16.25} = \mathbf{-0.231}
+    \]
+\end{itemize}
+
+\newpage
+% ==============================================================================
+% MODULE 2: CORRELATION AND REGRESSION
+% ==============================================================================
+\section{Module 2: Correlation and Regression (CO2 --- 6 Hrs)}
+
+\textbf{Correlation} measures the strength and direction of a linear relationship between two variables $X$ and $Y$. \textbf{Regression} establishes a mathematical equation to predict one variable from the other.
+
+\subsection{Karl Pearson's Coefficient of Correlation ($r$)}
+\formulabox{Formulas for Karl Pearson's $r$}{%
+\textbf{Covariance Form:} $r = \dfrac{\text{Cov}(X,Y)}{\sigma_x \sigma_y} = \dfrac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \sum (y_i - \bar{y})^2}}$ \\[6pt]
+\textbf{Direct Raw-Score Form (best for calculators):}
+\[
+r = \frac{n\sum x_i y_i - (\sum x_i)(\sum y_i)}{\sqrt{\left[n\sum x_i^2 - (\sum x_i)^2\right]\left[n\sum y_i^2 - (\sum y_i)^2\right]}}
+\]
+\textbf{Assumed Mean Form ($u_i = x_i - A, v_i = y_i - B$):} Same formula replacing $x_i, y_i$ with $u_i, v_i$.
+}
+\textbf{Properties of $r$:}
+\begin{enumerate}
+    \item $-1 \le r \le 1$. ($r = +1$: perfect positive; $r = -1$: perfect negative; $r = 0$: no \emph{linear} correlation).
+    \item \textbf{Symmetric:} $r_{xy} = r_{yx}$.
+    \item \textbf{Independent of origin and scale:} If $u = \frac{x-a}{h}$ and $v = \frac{y-b}{k}$ with $h,k > 0$, then $r_{xy} = r_{uv}$. (If $h$ and $k$ have opposite signs, $r_{xy} = -r_{uv}$).
+    \item \textbf{Geometric mean of regression coefficients:} $r = \pm\sqrt{b_{yx} \cdot b_{xy}}$ (sign matches $b_{yx}$ and $b_{xy}$).
+\end{enumerate}
+
+\subsection{Spearman's Rank Correlation Coefficient ($\rho$)}
+Used when data is ordinal (ranks, preferences, grades) or non-normal.
+\formulabox{Formulas for Spearman's $\rho$}{%
+\textbf{Case 1: No Tied Ranks:}
+\[
+\rho = 1 - \frac{6 \sum d_i^2}{n(n^2 - 1)}, \qquad \text{where } d_i = R_x(i) - R_y(i)
+\]
+\textbf{Case 2: With Tied Ranks:} Assign average rank to tied values and add correction factor $\text{CF} = \sum \dfrac{m(m^2 - 1)}{12}$ for each tied group of size $m$:
+\[
+\rho = 1 - \frac{6\left(\sum d_i^2 + \sum \frac{m(m^2 - 1)}{12}\right)}{n(n^2 - 1)}
+\]
+}
+
+\subsection{Linear Regression \& Two Lines of Regression (Least Squares)}
+By the \textbf{Method of Least Squares}, we minimize the sum of squared vertical residuals $\sum (y_i - \hat{y}_i)^2$ to get the line $y = a + bx$, yielding the \textbf{Normal Equations}:
+\[
+\sum y_i = na + b\sum x_i \qquad \text{and} \qquad \sum x_i y_i = a\sum x_i + b\sum x_i^2
+\]
+
+\formulabox{Two Lines of Regression}{%
+\textbf{1. Regression Line of $Y$ on $X$ (to predict $Y$ from given $X$):}
+\[
+y - \bar{y} = b_{yx}(x - \bar{x}), \qquad \text{where } b_{yx} = r\frac{\sigma_y}{\sigma_x} = \frac{n\sum xy - (\sum x)(\sum y)}{n\sum x^2 - (\sum x)^2}
+\]
+\textbf{2. Regression Line of $X$ on $Y$ (to predict $X$ from given $Y$):}
+\[
+x - \bar{x} = b_{xy}(y - \bar{y}), \qquad \text{where } b_{xy} = r\frac{\sigma_x}{\sigma_y} = \frac{n\sum xy - (\sum x)(\sum y)}{n\sum y^2 - (\sum y)^2}
+\]
+}
+
+\textbf{Why are there TWO regression lines?} Because $Y$ on $X$ minimizes vertical errors $(y - \hat{y})^2$, whereas $X$ on $Y$ minimizes horizontal errors $(x - \hat{x})^2$. They coincide \textbf{only} when $r = \pm 1$, and are perpendicular ($90^\circ$) when $r = 0$.
+\begin{itemize}
+    \item \textbf{Intersection:} Both lines always intersect at $(\bar{x}, \bar{y})$.
+    \item \textbf{Sign Rule:} $b_{yx}$, $b_{xy}$, and $r$ ALWAYS have the \textbf{same sign}.
+    \item \textbf{Magnitude Rule:} $b_{yx} \cdot b_{xy} = r^2 \le 1$. Therefore, if $|b_{yx}| > 1$, then $|b_{xy}|$ MUST be $< 1$.
+\end{itemize}
+
+\subsection{Self-Learning Topic: Real-World CS Applications \& Graphical Interpretation}
+In Computer Science, linear regression models CPU utilization vs. response latency, training dataset size vs. model accuracy, or memory allocation vs. execution time. On a scatter plot, tighter clustering around a straight line indicates $|r| \to 1$; the slope $b_{yx}$ gives the marginal change in $Y$ per unit increase in $X$.
+
+\subsection{Solved Examples (Tutorials 3 \& 4)}
+
+\examplehead{Example 2.1 (Karl Pearson's $r$, Regression Lines, and Estimation)}
+Given data on study hours ($X$) and test scores ($Y$) for $n=5$ students:
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{l C C C C C C}
+\toprule
+\textbf{Student} & $1$ & $2$ & $3$ & $4$ & $5$ & \textbf{Sum} \\
+\midrule
+$x$ (Hours) & $2$ & $4$ & $6$ & $8$ & $10$ & $\sum x = 30 \implies \bar{x} = 6$ \\
+$y$ (Score) & $50$ & $60$ & $65$ & $80$ & $95$ & $\sum y = 350 \implies \bar{y} = 70$ \\
+$x^2$ & $4$ & $16$ & $36$ & $64$ & $100$ & $\sum x^2 = 220$ \\
+$y^2$ & $2500$ & $3600$ & $4225$ & $6400$ & $9025$ & $\sum y^2 = 25750$ \\
+$xy$ & $100$ & $240$ & $390$ & $640$ & $950$ & $\sum xy = 2320$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Calculations:}
+\begin{enumerate}
+    \item \textbf{Karl Pearson's $r$:}
+    \[
+    r = \frac{5(2320) - (30)(350)}{\sqrt{[5(220) - 30^2][5(25750) - 350^2]}} = \frac{1100}{\sqrt{200 \times 6250}} = \frac{1100}{1118.03} = \mathbf{0.9839}
+    \]
+    \item \textbf{Regression Coefficient $b_{yx}$ \& Line of $Y$ on $X$:}
+    \[
+    b_{yx} = \frac{1100}{200} = 5.5 \implies y - 70 = 5.5(x - 6) \implies \mathbf{y = 5.5x + 37}
+    \]
+    \item \textbf{Regression Coefficient $b_{xy}$ \& Line of $X$ on $Y$:}
+    \[
+    b_{xy} = \frac{1100}{6250} = 0.176 \implies x - 6 = 0.176(y - 70) \implies \mathbf{x = 0.176y - 6.32}
+    \]
+    \item \textbf{Estimate $Y$ when $X = 7$:} $\hat{y} = 5.5(7) + 37 = \mathbf{75.5}$.
+\end{enumerate}
+
+\examplehead{Example 2.2 (Classic Exam Problem: Identifying Regression Lines from Two Equations)}
+Given two regression equations: $8x - 10y + 66 = 0$ and $40x - 18y = 214$. Find $\bar{x}, \bar{y}, r$, and $\sigma_y$ if $\sigma_x = 3$.
+
+\textbf{Solution:}
+\begin{enumerate}
+    \item \textbf{Means $(\bar{x}, \bar{y})$:} Solve the two equations simultaneously:
+    $8\bar{x} - 10\bar{y} = -66$ and $40\bar{x} - 18\bar{y} = 214$. Multiply first by 5: $40\bar{x} - 50\bar{y} = -330$. Subtracting gives $32\bar{y} = 544 \implies \bar{y} = \mathbf{17}$, and $\bar{x} = \mathbf{13}$.
+    \item \textbf{Identify the lines:} Assume Eq. 1 is $Y$ on $X$: $10y = 8x + 66 \implies b_{yx} = \frac{8}{10} = 0.8$. Assume Eq. 2 is $X$ on $Y$: $40x = 18y + 214 \implies b_{xy} = \frac{18}{40} = 0.45$.
+    Check validity: $b_{yx} \cdot b_{xy} = 0.8 \times 0.45 = 0.36 \le 1$ (Valid!). (If product $> 1$, swap assumptions!)
+    \item \textbf{Correlation $r$:} $r = +\sqrt{0.36} = \mathbf{0.6}$ (positive because $b_{yx}, b_{xy} > 0$).
+    \item \textbf{Find $\sigma_y$:} Since $b_{yx} = r\frac{\sigma_y}{\sigma_x} \implies 0.8 = 0.6 \frac{\sigma_y}{3} \implies \sigma_y = \mathbf{4}$.
+\end{enumerate}
+
+\examplehead{Example 2.3 (Spearman's Rank Correlation with Ties)}
+Ranks given by two judges for $n=6$ projects: $X = (10, 15, 15, 20, 25, 30)$ and $Y = (12, 18, 20, 20, 20, 25)$.
+\begin{itemize}
+    \item Assign ranks $R_x$: $1, 2.5, 2.5, 4, 5, 6$ (tie at $15$, $m_1 = 2$).
+    \item Assign ranks $R_y$: $1, 2, 4, 4, 4, 6$ (tie at $20$, $m_2 = 3$).
+    \item Differences $d_i = R_x - R_y$: $0, 0.5, -1.5, 0, 1, 0 \implies \sum d_i^2 = 0 + 0.25 + 2.25 + 0 + 1 + 0 = 3.5$.
+    \item Correction Factor: $\text{CF} = \frac{2(2^2-1)}{12} + \frac{3(3^2-1)}{12} = 0.5 + 2 = 2.5$.
+    \item $\rho = 1 - \frac{6(3.5 + 2.5)}{6(36 - 1)} = 1 - \frac{36}{210} = \mathbf{0.8286}$.
+\end{itemize}
+
+\newpage
+% ==============================================================================
+% MODULE 3: PROBABILITY \& CONDITIONAL PROBABILITY
+% ==============================================================================
+\section{Module 3: Probability \& Conditional Probability (CO3 --- 8 Hrs)}
+
+\subsection{Foundations, Sample Space \& Axiomatic Probability}
+\begin{itemize}
+    \item \textbf{Random Experiment:} An experiment whose outcome cannot be predicted with certainty beforehand (e.g., tossing a coin, rolling a die).
+    \item \textbf{Sample Space ($S$):} Set of all possible outcomes of a random experiment.
+    \item \textbf{Event ($A$):} Any subset of the sample space ($A \subseteq S$).
+    \item \textbf{Mutually Exclusive (Disjoint):} $A \cap B = \emptyset$ (cannot occur together).
+    \item \textbf{Exhaustive Events:} $A_1 \cup A_2 \cup \dots \cup A_n = S$.
+    \item \textbf{Algebra of Events:} $A \cup B$ (at least one), $A \cap B$ (both), $A'$ (not $A$), $A - B = A \cap B'$ ($A$ only). \textbf{De Morgan's Laws:} $(A \cup B)' = A' \cap B'$ and $(A \cap B)' = A' \cup B'$.
+\end{itemize}
+
+\formulabox{Kolmogorov's Axiomatic Probability \& Theorems}{%
+For any event $A \subseteq S$:
+\begin{enumerate}
+    \item \textbf{Non-negativity:} $P(A) \ge 0$ \qquad \textbf{2. Certainty:} $P(S) = 1$
+    \item \textbf{Additivity:} If $A_1, A_2, \dots$ are mutually exclusive, $P(\bigcup A_i) = \sum P(A_i)$.
+\end{enumerate}
+\textbf{Addition Theorem:}
+\[
+P(A \cup B) = P(A) + P(B) - P(A \cap B)
+\]
+\[
+P(A \cup B \cup C) = P(A)+P(B)+P(C) - P(A\cap B) - P(B\cap C) - P(A\cap C) + P(A\cap B\cap C)
+\]
+\textbf{Complement Rule:} $P(A') = 1 - P(A)$
+}
+
+\subsection{Conditional Probability, Multiplication Theorem \& Independence}
+\formulabox{Conditional Probability \& Multiplication Theorem}{%
+\textbf{Conditional Probability} of $A$ given $B$ has occurred ($P(B) > 0$):
+\[
+P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+\]
+\textbf{Multiplication Theorem:} $P(A \cap B) = P(A)\cdot P(B \mid A) = P(B)\cdot P(A \mid B)$. \\[4pt]
+\textbf{Independent Events:} $A$ and $B$ are independent iff $P(A \cap B) = P(A)\cdot P(B)$ (equivalently $P(A \mid B) = P(A)$). If $A, B$ are independent, then $(A, B')$, $(A', B)$, and $(A', B')$ are also independent.
+}
+
+\examtrap{\textbf{Mutually Exclusive $\ne$ Independent!} If $P(A)>0$ and $P(B)>0$, mutually exclusive events ($P(A\cap B)=0$) are \textbf{never} independent because $P(A)P(B) > 0 \ne 0$.}
+
+\subsection{Law of Total Probability \& Bayes' Theorem}
+Let $B_1, B_2, \dots, B_n$ form a partition of $S$ (mutually exclusive and exhaustive, $P(B_i) > 0$). For any event $A$:
+\begin{itemize}
+    \item \textbf{Law of Total Probability:} $P(A) = \sum_{j=1}^n P(B_j)\,P(A \mid B_j)$.
+    \item \textbf{Bayes' Theorem (Posterior Probability):}
+    \[
+    P(B_i \mid A) = \frac{P(B_i)\,P(A \mid B_i)}{\sum_{j=1}^n P(B_j)\,P(A \mid B_j)}
+    \]
+\end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[
+    level distance=2.8cm,
+    sibling distance=1.6cm,
+    edge from parent/.style={draw,-{Stealth[length=2mm]}}
+]
+\node[circle,draw,fill=primary!10,font=\small] {Start}
+    child {node[font=\small] {$B_1$}
+        child {node[font=\small,tealaccent] {$A$} edge from parent node[above,font=\scriptsize] {$P(A|B_1)$}}
+        child {node[font=\small,gray] {$A'$} edge from parent node[below,font=\scriptsize] {$P(A'|B_1)$}}
+        edge from parent node[above,font=\scriptsize] {$P(B_1)$}
+    }
+    child {node[font=\small] {$B_2$}
+        child {node[font=\small,tealaccent] {$A$} edge from parent node[above,font=\scriptsize] {$P(A|B_2)$}}
+        child {node[font=\small,gray] {$A'$} edge from parent node[below,font=\scriptsize] {$P(A'|B_2)$}}
+        edge from parent node[below,font=\scriptsize] {$P(B_2)$}
+    };
+\end{tikzpicture}
+\caption{Probability Tree for Law of Total Probability and Bayes' Theorem}
+\end{figure}
+
+\subsection{Self-Learning Topic: Advanced Applications of Bayes' Theorem}
+In Computer Science, Bayes' Theorem underpins \textbf{Naive Bayes Spam Filters} ($P(\text{Spam} \mid \text{Words})$), \textbf{Medical Screening} (explaining why a positive test for a rare disease can still have a low posterior probability due to false positives), and \textbf{Fault Localization} in distributed servers.
+
+\subsection{Solved Examples (Tutorials 5 \& 6)}
+
+\examplehead{Example 3.1 (Addition, Multiplication \& Independence --- Tutorial 5)}
+A bug in code can be solved by three developers $A, B, C$ independently with probabilities $P(A) = \frac{1}{2}, P(B) = \frac{1}{3}, P(C) = \frac{1}{4}$. Find the probability that: (i) the bug is solved, (ii) exactly one solves it.
+\begin{itemize}
+    \item $P(A') = \frac{1}{2}$, $P(B') = \frac{2}{3}$, $P(C') = \frac{3}{4}$.
+    \item (i) $P(\text{solved}) = 1 - P(\text{none solves}) = 1 - P(A')P(B')P(C') = 1 - \left(\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{3}{4}\right) = 1 - \frac{1}{4} = \mathbf{\frac{3}{4}}$.
+    \item (ii) $P(\text{exactly one}) = P(A)P(B')P(C') + P(A')P(B)P(C') + P(A')P(B')P(C)$
+    \[
+    = \left(\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{3}{4}\right) + \left(\frac{1}{2}\cdot\frac{1}{3}\cdot\frac{3}{4}\right) + \left(\frac{1}{2}\cdot\frac{2}{3}\cdot\frac{1}{4}\right) = \frac{6 + 3 + 2}{24} = \mathbf{\frac{11}{24}}.
+    \]
+\end{itemize}
+
+\examplehead{Example 3.2 (Bayes' Theorem --- Tutorial 6)}
+In a server farm, three clusters $M_1, M_2, M_3$ handle $25\%, 35\%, 40\%$ of requests respectively. Error rates are $5\%, 4\%, 2\%$. A request fails ($A$). Find the probability it came from $M_2$.
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{l C C C}
+\toprule
+\textbf{Cluster ($B_i$)} & \textbf{Prior $P(B_i)$} & \textbf{Likelihood $P(A|B_i)$} & \textbf{Joint $P(B_i)P(A|B_i)$} \\
+\midrule
+$M_1$ & $0.25$ & $0.05$ & $0.0125$ \\
+$M_2$ & $0.35$ & $0.04$ & $0.0140$ \\
+$M_3$ & $0.40$ & $0.02$ & $0.0080$ \\
+\midrule
+\textbf{Total} & $1.00$ & --- & $P(A) = \mathbf{0.0345}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\[
+P(M_2 \mid A) = \frac{P(M_2)P(A \mid M_2)}{P(A)} = \frac{0.0140}{0.0345} = \frac{140}{345} = \frac{28}{69} \approx \mathbf{0.4058}
+\]
+
+\newpage
+% ==============================================================================
+% MODULE 4: RANDOM VARIABLE AND EXPECTATION
+% ==============================================================================
+\section{Module 4: Random Variable and Expectation (CO4 --- 8 Hrs)}
+
+A \textbf{Random Variable (RV)} $X$ is a real-valued function $X: S \to \mathbb{R}$ assigning a numerical value to each outcome in the sample space.
+
+\subsection{Discrete vs. Continuous Random Variables}
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{l Y Y}
+\toprule
+\textbf{Property} & \textbf{Discrete Random Variable} & \textbf{Continuous Random Variable} \\
+\midrule
+\textbf{Values} & Countable values $x_1, x_2, \dots$ & Uncountable interval $(a, b)$ \\
+\textbf{Distribution} & \textbf{PMF:} $p(x_i) = P(X = x_i) \ge 0$ & \textbf{PDF:} $f(x) \ge 0$ ($P(X=c) = 0$) \\
+\textbf{Normalization} & $\sum_i p(x_i) = 1$ & $\int_{-\infty}^{\infty} f(x)\,dx = 1$ \\
+\textbf{Interval Prob.} & $P(a \le X \le b) = \sum_{a \le x_i \le b} p(x_i)$ & $P(a \le X \le b) = \int_a^b f(x)\,dx$ \\
+\textbf{CDF $F(x)$} & $F(x) = P(X \le x) = \sum_{x_i \le x} p(x_i)$ & $F(x) = \int_{-\infty}^x f(t)\,dt$, \quad $f(x) = \frac{d}{dx}F(x)$ \\
+\textbf{Expectation $E[X]$} & $\mu = \sum_i x_i p(x_i)$ & $\mu = \int_{-\infty}^{\infty} x f(x)\,dx$ \\
+\textbf{$E[X^2]$} & $\sum_i x_i^2 p(x_i)$ & $\int_{-\infty}^{\infty} x^2 f(x)\,dx$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Expectation, Variance \& Basic Properties}
+\formulabox{Expectation and Variance Rules}{%
+\textbf{Variance:} $\text{Var}(X) = E[(X - \mu)^2] = E[X^2] - (E[X])^2$ \qquad \textbf{SD:} $\sigma_X = \sqrt{\text{Var}(X)}$ \\[4pt]
+\textbf{Linearity of Expectation (ALWAYS holds):}
+\[
+E[aX + b] = aE[X] + b, \qquad E[X \pm Y] = E[X] \pm E[Y]
+\]
+\textbf{Variance Transformation:}
+\[
+\text{Var}(aX + b) = a^2 \text{Var}(X), \qquad \text{Var}(aX \pm bY) = a^2\text{Var}(X) + b^2\text{Var}(Y) \pm 2ab\,\text{Cov}(X,Y)
+\]
+If $X$ and $Y$ are \textbf{independent}: $E[XY] = E[X]E[Y]$ and $\text{Var}(X \pm Y) = \text{Var}(X) + \text{Var}(Y)$.
+}
+
+\subsection{Self-Learning Topics: 2D Random Variables, Joint Distribution, Independence \& Covariance}
+For two random variables $(X, Y)$:
+\begin{itemize}
+    \item \textbf{Joint PMF / PDF:} $p(x,y) = P(X=x, Y=y)$ with $\sum_x \sum_y p(x,y) = 1$; or $f(x,y) \ge 0$ with $\int_{-\infty}^\infty \int_{-\infty}^\infty f(x,y)\,dx\,dy = 1$.
+    \item \textbf{Marginal Distributions:}
+    \[
+    p_X(x) = \sum_y p(x,y),\; p_Y(y) = \sum_x p(x,y) \quad\Big|\quad f_X(x) = \int_{-\infty}^\infty f(x,y)\,dy,\; f_Y(y) = \int_{-\infty}^\infty f(x,y)\,dx
+    \]
+    \item \textbf{Conditional Distributions:} $p(x \mid y) = \dfrac{p(x,y)}{p_Y(y)}$ and $f(x \mid y) = \dfrac{f(x,y)}{f_Y(y)}$.
+    \item \textbf{Stochastic Independence:} $X$ and $Y$ are independent iff for ALL $(x,y)$:
+    \[
+    p(x,y) = p_X(x) \cdot p_Y(y) \quad (\text{discrete}) \qquad\text{or}\qquad f(x,y) = f_X(x) \cdot f_Y(y) \quad (\text{continuous})
+    \]
+    \item \textbf{Covariance:} $\text{Cov}(X,Y) = E[(X - E[X])(Y - E[Y])] = E[XY] - E[X]E[Y]$. If independent, $\text{Cov}(X,Y) = 0$ (converse is NOT always true!).
+\end{itemize}
+
+\subsection{Solved Examples (Tutorials 7 \& 8)}
+
+\examplehead{Example 4.1 (Discrete RV: Finding $k$, $E[X]$, $\text{Var}(X)$)}
+A discrete RV $X$ has PMF: $x = (0, 1, 2, 3)$ with $p(x) = (k, 2k, 3k, 4k)$. Find $k$, $E[X]$, and $\text{Var}(X)$.
+\begin{itemize}
+    \item $\sum p(x) = 1 \implies k + 2k + 3k + 4k = 10k = 1 \implies \mathbf{k = 0.1}$.
+    \item $E[X] = 0(0.1) + 1(0.2) + 2(0.3) + 3(0.4) = 0 + 0.2 + 0.6 + 1.2 = \mathbf{2.0}$.
+    \item $E[X^2] = 0^2(0.1) + 1^2(0.2) + 2^2(0.3) + 3^2(0.4) = 0.2 + 1.2 + 3.6 = 5.0$.
+    \item $\text{Var}(X) = E[X^2] - (E[X])^2 = 5.0 - 2.0^2 = \mathbf{1.0}$.
+\end{itemize}
+
+\examplehead{Example 4.2 (Continuous RV: Finding $k$, Probability, $E[X]$)}
+Let $f(x) = kx(1-x)$ for $0 \le x \le 1$, and $0$ otherwise.
+\begin{itemize}
+    \item $\int_0^1 kx(1-x)\,dx = k\left[\frac{x^2}{2} - \frac{x^3}{3}\right]_0^1 = k\left(\frac{1}{2} - \frac{1}{3}\right) = \frac{k}{6} = 1 \implies \mathbf{k = 6}$.
+    \item $E[X] = \int_0^1 6x^2(1-x)\,dx = 6\left[\frac{x^3}{3} - \frac{x^4}{4}\right]_0^1 = 6\left(\frac{1}{12}\right) = \mathbf{0.5}$.
+    \item $P(X \le 0.5) = \int_0^{0.5} 6(x - x^2)\,dx = 6\left[\frac{0.25}{2} - \frac{0.125}{3}\right] = \mathbf{0.5}$.
+\end{itemize}
+
+\examplehead{Example 4.3 (Independence of Discrete RVs --- Tutorial 7)}
+Given joint PMF $p(x,y)$ for $X \in \{1,2\}$ and $Y \in \{1,2\}$:
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{0.6\linewidth}{c C C C}
+\toprule
+$X \backslash Y$ & $1$ & $2$ & \textbf{Marginal $p_X(x)$} \\
+\midrule
+$1$ & $0.18$ & $0.42$ & $0.60$ \\
+$2$ & $0.12$ & $0.28$ & $0.40$ \\
+\midrule
+\textbf{Marginal $p_Y(y)$} & $0.30$ & $0.70$ & $1.00$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Check every cell: $p(1,1) = 0.18 = 0.60 \times 0.30$; $p(1,2) = 0.42 = 0.60 \times 0.70$; $p(2,1) = 0.12 = 0.40 \times 0.30$; $p(2,2) = 0.28 = 0.40 \times 0.70$. Since $p(x,y) = p_X(x)p_Y(y)$ for all pairs, $X$ and $Y$ are \textbf{stochastically independent}, and $\text{Cov}(X,Y) = 0$.
+
+\examplehead{Example 4.4 (Independence of Continuous RVs --- Tutorial 8)}
+Let $f(x,y) = 4xy$ for $0 \le x \le 1, 0 \le y \le 1$, and $0$ otherwise. Check independence.
+\begin{itemize}
+    \item $f_X(x) = \int_0^1 4xy\,dy = 4x\left[\frac{y^2}{2}\right]_0^1 = 2x$ ($0 \le x \le 1$).
+    \item $f_Y(y) = \int_0^1 4xy\,dx = 4y\left[\frac{x^2}{2}\right]_0^1 = 2y$ ($0 \le y \le 1$).
+    \item Product: $f_X(x)f_Y(y) = (2x)(2y) = 4xy = f(x,y)$. Hence $X$ and $Y$ are \textbf{independent}.
+\end{itemize}
+
+\newpage
+% ==============================================================================
+% MODULE 5: THEORETICAL PROBABILITY DISTRIBUTIONS
+% ==============================================================================
+\section{Module 5: Theoretical Probability Distributions (CO5 --- 6 Hrs)}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary Comparison of Theoretical Probability Distributions}
+\begin{tabularx}{\linewidth}{l Y Y Y}
+\toprule
+\textbf{Feature} & \textbf{Binomial $B(n,p)$} & \textbf{Poisson $\text{Pois}(\lambda)$} & \textbf{Normal $N(\mu, \sigma^2)$} \\
+\midrule
+\textbf{Type} & Discrete & Discrete & Continuous \\
+\textbf{Parameters} & $n$ (trials), $p$ (success prob.) & $\lambda = np$ (avg. rate) & $\mu$ (mean), $\sigma$ (std. dev.) \\
+\textbf{PMF / PDF} & $\binom{n}{r} p^r q^{n-r}$ & $\dfrac{e^{-\lambda}\lambda^r}{r!}$ & $\dfrac{1}{\sigma\sqrt{2\pi}}e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2}$ \\
+\textbf{Mean} & $np$ & $\lambda$ & $\mu$ \\
+\textbf{Variance} & $npq$ (Mean $>$ Variance) & $\lambda$ (Mean $=$ Variance) & $\sigma^2$ \\
+\textbf{Use Case} & Fixed $n$ independent Bernoulli trials & Rare events in fixed time/space ($n$ large, $p$ small) & Continuous natural/measurement data \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Binomial Distribution $X \sim B(n, p)$}
+Assumptions: (1) Fixed $n$ trials; (2) Only 2 outcomes (Success/Failure); (3) Trials are independent; (4) Constant probability $p$ ($q = 1-p$).
+\[
+P(X = r) = \binom{n}{r} p^r q^{n-r}, \quad r = 0, 1, \dots, n \qquad \text{Mean } = np, \quad \text{Variance } = npq
+\]
+
+\subsection{Poisson Distribution $X \sim \text{Poisson}(\lambda)$}
+Limiting case of Binomial when $n \to \infty$, $p \to 0$, and $\lambda = np$ is finite.
+\[
+P(X = r) = \frac{e^{-\lambda}\lambda^r}{r!}, \quad r = 0, 1, 2, \dots \qquad \text{Mean } = \lambda, \quad \text{Variance } = \lambda
+\]
+
+\subsection{Normal Distribution \& Standard Normal Variate (Self-Learning)}
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+    \draw[->] (-4.2,0) -- (4.2,0) node[right] {$Z$};
+    \draw[thick,primary,domain=-3.8:3.8,samples=100] plot (\x,{2.2*exp(-\x*\x/2)});
+    \draw[dashed,gray] (0,0) -- (0,2.2) node[above,black,font=\small] {$\mu$ ($Z=0$)};
+    \draw[dashed,tealaccent] (-1,0) -- (-1,1.33);
+    \draw[dashed,tealaccent] (1,0) -- (1,1.33);
+    \draw[dashed,accent] (-2,0) -- (-2,0.3);
+    \draw[dashed,accent] (2,0) -- (2,0.3);
+    \draw[<->,tealaccent] (-1,0.5) -- (1,0.5) node[midway,above,font=\scriptsize,fill=white] {$68.27\%$ ($\mu \pm 1\sigma$)};
+    \draw[<->,accent] (-2,0.18) -- (2,0.18) node[midway,above,font=\scriptsize,fill=white] {$95.45\%$ ($\mu \pm 2\sigma$)};
+    \node[below,font=\scriptsize] at (-3,0) {$-3$};
+    \node[below,font=\scriptsize] at (-2,0) {$-2$};
+    \node[below,font=\scriptsize] at (-1,0) {$-1$};
+    \node[below,font=\scriptsize] at (0,0) {$0$};
+    \node[below,font=\scriptsize] at (1,0) {$+1$};
+    \node[below,font=\scriptsize] at (2,0) {$+2$};
+    \node[below,font=\scriptsize] at (3,0) {$+3$};
+\end{tikzpicture}
+\caption{Standard Normal Distribution $Z \sim N(0,1)$ and Empirical Rule}
+\end{figure}
+
+\textbf{Properties of Standard Normal Variate ($Z$):}
+\begin{enumerate}
+    \item $Z = \dfrac{X - \mu}{\sigma}$ transforms any $X \sim N(\mu, \sigma^2)$ into $Z \sim N(0,1)$ (Mean $= 0$, Variance $= 1$).
+    \item Curve is symmetric about $Z = 0$: $P(Z \ge 0) = P(Z \le 0) = 0.5$, and $P(-a \le Z \le 0) = P(0 \le Z \le a)$.
+    \item Total area under the curve is $1$.
+    \item Mean = Median = Mode = $\mu$; Skewness = $0$; Points of inflection at $x = \mu \pm \sigma$.
+\end{enumerate}
+
+\subsection{Solved Examples (Tutorials 9 \& 10)}
+
+\examplehead{Example 5.1 (Binomial Distribution)}
+A network transmits $n=5$ packets independently. Probability of packet corruption is $p = 0.1$ ($q = 0.9$). Find probability that at most $1$ packet is corrupted.
+\[
+P(X \le 1) = P(X=0) + P(X=1) = \binom{5}{0}(0.1)^0(0.9)^5 + \binom{5}{1}(0.1)^1(0.9)^4 = 0.5905 + 0.3281 = \mathbf{0.9186}
+\]
+
+\examplehead{Example 5.2 (Poisson Distribution --- Tutorial 9)}
+A web server receives an average of $\lambda = 3$ error logs per hour. Find the probability of receiving (i) no errors, (ii) at least $2$ errors in an hour. (Given $e^{-3} = 0.0498$).
+\begin{itemize}
+    \item (i) $P(X = 0) = \dfrac{e^{-3} 3^0}{0!} = e^{-3} = \mathbf{0.0498}$.
+    \item (ii) $P(X \ge 2) = 1 - [P(X=0) + P(X=1)] = 1 - \left[0.0498 + \frac{0.0498 \times 3}{1}\right] = 1 - 0.1992 = \mathbf{0.8008}$.
+\end{itemize}
+
+\examplehead{Example 5.3 (Normal Distribution --- Tutorial 10)}
+Exam scores follow $N(\mu = 70, \sigma^2 = 100)$, so $\sigma = 10$. Find: (i) $P(60 \le X \le 85)$, (ii) $P(X > 90)$. (Given $P(0 \le Z \le 1) = 0.3413$, $P(0 \le Z \le 1.5) = 0.4332$, $P(0 \le Z \le 2) = 0.4772$).
+\begin{itemize}
+    \item (i) $z_1 = \frac{60-70}{10} = -1$, $z_2 = \frac{85-70}{10} = 1.5$.
+    \[
+    P(-1 \le Z \le 1.5) = P(0 \le Z \le 1) + P(0 \le Z \le 1.5) = 0.3413 + 0.4332 = \mathbf{0.7745}
+    \]
+    \item (ii) $z = \frac{90-70}{10} = 2$.
+    \[
+    P(Z > 2) = 0.5 - P(0 \le Z \le 2) = 0.5 - 0.4772 = \mathbf{0.0228} \quad (2.28\%)
+    \]
+\end{itemize}
+
+\newpage
+% ==============================================================================
+% MODULE 6: TESTING OF HYPOTHESIS
+% ==============================================================================
+\section{Module 6: Testing of Hypothesis (CO6 --- 4 Hrs)}
+
+\subsection{Core Concepts \& Type I / Type II Errors}
+\begin{itemize}
+    \item \textbf{Null Hypothesis ($H_0$):} Statement of no difference / status quo (always contains $=, \le,$ or $\ge$).
+    \item \textbf{Alternative Hypothesis ($H_1$):} Claim to be tested ($\ne$ for two-tailed; $<$ for left-tailed; $>$ for right-tailed).
+    \item \textbf{Level of Significance ($\alpha$):} Maximum probability of rejecting a true $H_0$ (commonly $\alpha = 0.05$ or $0.01$).
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Type I and Type II Errors Decision Matrix}
+\begin{tabularx}{0.85\linewidth}{l C C}
+\toprule
+\textbf{Decision} & \textbf{$H_0$ is True} & \textbf{$H_0$ is False} \\
+\midrule
+\textbf{Reject $H_0$} & \textbf{Type I Error ($\alpha$)} (False Positive) & Correct Decision (Power $= 1 - \beta$) \\
+\textbf{Fail to Reject $H_0$} & Correct Decision ($1 - \alpha$) & \textbf{Type II Error ($\beta$)} (False Negative) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{5-Step Exam Template:} (1) State $H_0$ and $H_1$; (2) State $\alpha$ and test type (1- or 2-tailed); (3) Compute test statistic ($z, t, \chi^2$); (4) Find critical value from table ($df$ if applicable); (5) Decision: \textbf{If $|\text{Calculated}| > \text{Critical}$, Reject $H_0$}.
+
+\subsection{Large Sample Test ($z$-test, $n \ge 30$)}
+\formulabox{$z$-Test Formulas}{%
+\textbf{1. Single Mean:} $z = \dfrac{\bar{x} - \mu_0}{\sigma / \sqrt{n}}$ (use $s$ if $\sigma$ unknown and $n \ge 30$) \\[4pt]
+\textbf{2. Difference of Two Means:} $z = \dfrac{\bar{x}_1 - \bar{x}_2}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}$ \\[6pt]
+\textbf{3. Single Proportion:} $z = \dfrac{\hat{p} - P_0}{\sqrt{\dfrac{P_0 Q_0}{n}}}$ \qquad
+\textbf{4. Difference of Proportions:} $z = \dfrac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{P}\hat{Q}\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}}$, $\hat{P} = \dfrac{n_1\hat{p}_1 + n_2\hat{p}_2}{n_1+n_2}$
+}
+
+\subsection{Small Sample Test: Student's $t$-test ($n < 30$, $\sigma$ unknown)}
+\formulabox{Student's $t$-Test Formulas}{%
+\textbf{1. Single Mean ($df = n - 1$):} $t = \dfrac{\bar{x} - \mu_0}{s / \sqrt{n}}$, \quad where $s = \sqrt{\dfrac{\sum (x_i - \bar{x})^2}{n - 1}}$ \\[4pt]
+\textbf{2. Two Independent Means ($df = n_1 + n_2 - 2$):}
+\[
+t = \frac{\bar{x}_1 - \bar{x}_2}{s_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}, \qquad s_p^2 = \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}
+\]
+\textbf{3. Paired $t$-test ($df = n - 1$):} $t = \dfrac{\bar{d}}{s_d / \sqrt{n}}$, where $d_i = x_i - y_i$.
+}
+\examtrap{In $t$-tests, sample variance $s^2$ MUST divide by $(n-1)$. If a problem gives population-style sample SD dividing by $n$ (say $\sigma_s$), convert via $s^2 = \frac{n}{n-1}\sigma_s^2$.}
+
+\subsection{Chi-Square ($\chi^2$) Test}
+\formulabox{Chi-Square Test Formulas}{%
+\[
+\chi^2 = \sum \frac{(O_i - E_i)^2}{E_i}
+\]
+\textbf{1. Goodness of Fit:} $df = k - 1 - m$ ($k$ = categories after pooling any $E_i < 5$; $m$ = parameters estimated from data). \\[4pt]
+\textbf{2. Independence of Attributes ($r \times c$ table):} $E_{ij} = \dfrac{\text{Row Total}_i \times \text{Col Total}_j}{N}$, \quad $df = (r-1)(c-1)$.
+}
+
+\subsection{Self-Learning Topic: Elementary Sampling Methods}
+\begin{itemize}
+    \item \textbf{Probability Sampling:} Simple Random (equal chance), Stratified (divide into homogeneous strata, sample proportionally), Systematic (every $k^{\text{th}}$ item), Cluster (divide into groups, sample entire clusters).
+    \item \textbf{Non-Probability Sampling:} Convenience, Judgment/Purposive, Quota, Snowball.
+\end{itemize}
+
+\subsection{Solved Examples (Tutorials 11 \& 12)}
+
+\examplehead{Example 6.1 (Student's $t$-test --- Tutorial 11)}
+A sample of $n=10$ servers has mean response time $\bar{x} = 27$ ms with $s = 5$ ms. Test at $\alpha = 0.05$ whether population mean $\mu = 24$ ms ($t_{0.025, 9} = 2.262$).
+\begin{enumerate}
+    \item $H_0: \mu = 24$ vs. $H_1: \mu \ne 24$ (Two-tailed).
+    \item $t = \dfrac{27 - 24}{5 / \sqrt{10}} = \dfrac{3}{1.581} = \mathbf{1.897}$, with $df = 10 - 1 = 9$.
+    \item Since $|t| = 1.897 < 2.262$, \textbf{Fail to Reject $H_0$}. Data does not contradict $\mu = 24$ ms.
+\end{enumerate}
+
+\examplehead{Example 6.2 (Chi-Square Test of Independence --- Tutorial 12)}
+Test if algorithm preference is independent of OS at $\alpha = 0.05$ ($df = (2-1)(2-1) = 1$, $\chi^2_{0.05, 1} = 3.841$):
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{0.75\linewidth}{l C C C}
+\toprule
+\textbf{OS $\backslash$ Algo} & \textbf{Algo A ($O / E$)} & \textbf{Algo B ($O / E$)} & \textbf{Row Total} \\
+\midrule
+\textbf{Linux} & $30 \;/\; (24)$ & $10 \;/\; (16)$ & $40$ \\
+\textbf{Windows} & $30 \;/\; (36)$ & $30 \;/\; (24)$ & $60$ \\
+\midrule
+\textbf{Col Total} & $60$ & $40$ & $N = 100$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\[
+\chi^2 = \frac{(30-24)^2}{24} + \frac{(10-16)^2}{16} + \frac{(30-36)^2}{36} + \frac{(30-24)^2}{24} = 1.5 + 2.25 + 1.0 + 1.5 = \mathbf{6.25}
+\]
+Since $\chi^2_{\text{calc}} = 6.25 > 3.841$, \textbf{Reject $H_0$}. Algorithm preference depends on OS.
+
+\newpage
+% ==============================================================================
+% APPENDIX: MASTER FORMULA SHEET \& CRITICAL VALUES
+% ==============================================================================
+\section*{Appendix: Master Formula Sheet \& Critical Value Tables}
+\addcontentsline{toc}{section}{Appendix: Master Formula Sheet \& Critical Value Tables}
+
+\subsection*{A. Quick-Reference Formula Summary}
+\begin{tabularx}{\linewidth}{l Y}
+\toprule
+\textbf{Topic} & \textbf{Key Formula} \\
+\midrule
+\textbf{Mean / Median / Mode} & $\bar{x} = A + \frac{\sum f u}{N}h$, \quad $M_d = L + \frac{N/2 - cf}{f}h$, \quad $M_o = L + \frac{f_1 - f_0}{2f_1 - f_0 - f_2}h$, \quad $M_o = 3M_d - 2\bar{x}$ \\
+\textbf{Dispersion \& Skewness} & $\sigma = h\sqrt{\frac{\sum fu^2}{N} - \left(\frac{\sum fu}{N}\right)^2}$, \quad $\text{CV} = \frac{\sigma}{\bar{x}}\times 100$, \quad $S_k = \frac{\bar{x}-M_o}{\sigma}$, \quad $S_B = \frac{Q_3+Q_1-2Q_2}{Q_3-Q_1}$ \\
+\textbf{Correlation} & $r = \frac{n\sum xy - \sum x \sum y}{\sqrt{[n\sum x^2 - (\sum x)^2][n\sum y^2 - (\sum y)^2]}}$, \quad $\rho = 1 - \frac{6(\sum d^2 + \text{CF})}{n(n^2-1)}$ \\
+\textbf{Regression} & $y-\bar{y} = b_{yx}(x-\bar{x})$, \quad $x-\bar{x} = b_{xy}(y-\bar{y})$, \quad $r = \pm\sqrt{b_{yx}b_{xy}}$ \\
+\textbf{Probability \& Bayes} & $P(A|B) = \frac{P(A\cap B)}{P(B)}$, \quad $P(B_i|A) = \frac{P(B_i)P(A|B_i)}{\sum P(B_j)P(A|B_j)}$ \\
+\textbf{RV \& Expectation} & $\text{Var}(X) = E[X^2] - (E[X])^2$, \quad $\text{Cov}(X,Y) = E[XY] - E[X]E[Y]$ \\
+\textbf{Distributions} & Bin: $\binom{n}{r}p^r q^{n-r}$ ($np, npq$); \quad Pois: $\frac{e^{-\lambda}\lambda^r}{r!}$ ($\lambda, \lambda$); \quad Norm: $Z = \frac{X-\mu}{\sigma}$ \\
+\textbf{Hypothesis Tests} & $z = \frac{\bar{x}-\mu}{\sigma/\sqrt{n}}$, \quad $t = \frac{\bar{x}-\mu}{s/\sqrt{n}}$ ($df=n-1$), \quad $\chi^2 = \sum \frac{(O-E)^2}{E}$ \\
+\bottomrule
+\end{tabularx}
+
+\subsection*{B. Standard Critical Values for Exams}
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{l C C C C}
+\toprule
+\textbf{Test / Level} & $\alpha = 0.05$ (2-tail) & $\alpha = 0.01$ (2-tail) & $\alpha = 0.05$ (1-tail) & $\alpha = 0.01$ (1-tail) \\
+\midrule
+\textbf{$z$-test (Large Sample)} & $1.96$ & $2.58$ & $1.645$ & $2.33$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\begin{tabularx}{\linewidth}{l C C C C C C C C}
+\toprule
+\textbf{Degrees of Freedom ($df$)} & $1$ & $2$ & $3$ & $4$ & $5$ & $9$ & $10$ & $15$ \\
+\midrule
+\textbf{$t_{0.025}$ (2-tail, $\alpha=0.05$)} & $12.706$ & $4.303$ & $3.182$ & $2.776$ & $2.571$ & $2.262$ & $2.228$ & $2.131$ \\
+\textbf{$\chi^2_{0.05}$ (Upper tail, $\alpha=0.05$)} & $3.841$ & $5.991$ & $7.815$ & $9.488$ & $11.070$ & $16.919$ & $18.307$ & $24.996$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\end{document}
