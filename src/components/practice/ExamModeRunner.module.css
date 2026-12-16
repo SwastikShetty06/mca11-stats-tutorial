@@ -49,7 +49,7 @@
 
 .btnPrimary {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   border: none;
   border-radius: 10px;
   padding: 10px 20px;

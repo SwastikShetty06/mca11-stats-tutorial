@@ -72,7 +72,7 @@
 .tabActive {
   background: var(--primary);
   border-color: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .topicList {

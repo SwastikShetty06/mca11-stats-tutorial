@@ -106,7 +106,7 @@
   height: 28px;
   border-radius: 50%;
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   font-weight: 700;
   font-size: 0.85rem;
   display: inline-flex;

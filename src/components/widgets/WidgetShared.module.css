@@ -93,7 +93,7 @@
 
 .btnPrimary {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
   border-color: var(--primary);
 }
 
@@ -126,7 +126,7 @@
 
 .tabActive {
   background: var(--primary);
-  color: #ffffff;
+  color: var(--on-primary);
 }
 
 .label {
