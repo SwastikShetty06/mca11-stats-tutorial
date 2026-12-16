@@ -73,12 +73,21 @@
 .streak {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: 999px;
   background: var(--surface-2);
-  font-size: 0.85rem;
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
   font-weight: 600;
+  color: var(--text);
+}
+
+.streakDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
 }
 
 .themeBtn {

@@ -30,8 +30,8 @@ export const TopBar: React.FC<TopBarProps> = ({ onOpenSearch }) => {
           <kbd className={styles.kbd}>Ctrl+K</kbd>
         </button>
         <div className={styles.streak} title="Current study streak">
-          <span aria-hidden="true">🔥</span>
-          <span className="mono">{streakDays}d</span>
+          <span className={styles.streakDot} aria-hidden="true" />
+          <span className="mono">{streakDays}d streak</span>
         </div>
         <button
           type="button"

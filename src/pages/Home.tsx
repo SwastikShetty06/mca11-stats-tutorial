@@ -48,24 +48,31 @@ export const Home: React.FC = () => {
     <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroText}>
-          <div className={styles.kicker}>MCA11 · 40 Hours · CO1–CO6</div>
+          <div className={styles.kicker}>UNIVERSITY OF MUMBAI · MCA SEM I · MCA11</div>
           <h1 className={styles.title}>
             Statistical Methods &amp; Probability for Computer Science
           </h1>
           <p className={styles.subtitle}>
-            Interactive first-principles textbook, 23 live statistical labs, and exam-ready practice.
+            Understand why every formula works, step through solved examples, and master exam problems with 23 live interactive labs.
           </p>
+          <div className={styles.statsStrip}>
+            <span><strong className="mono">{completedTopics.length}</strong>/{MODULES_META.reduce((a, m) => a + m.topics.length, 0)} topics done</span>
+            <span aria-hidden="true">·</span>
+            <span><strong className="mono">40</strong> syllabus hrs</span>
+            <span aria-hidden="true">·</span>
+            <span><strong className="mono">{TUTORIALS_META.length}</strong> tutorial labs</span>
+          </div>
         </div>
 
         <div className={styles.heroActions}>
           <div className={styles.streakBadge} title="Daily study streak">
-            <span>🔥</span>
-            <span>{streakDays} day{streakDays === 1 ? '' : 's'} streak</span>
+            <span className={styles.streakDot} aria-hidden="true" />
+            <span className="mono">{streakDays}d streak</span>
           </div>
           <Link to={continueTarget} className={`btn ${styles.continueBtn}`}>
             {lastVisitedTopic
               ? `Continue: ${lastVisitedTopic.title}`
-              : 'Continue where you left off →'}
+              : 'Start Learning →'}
           </Link>
         </div>
       </section>
