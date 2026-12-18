@@ -221,9 +221,32 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute sums and apply formula',
-                  latex: `\\sum x = ${t1EasyPearson.value.sumX},\\; \\sum y = ${t1EasyPearson.value.sumY},\\; \\sum xy = ${t1EasyPearson.value.sumXY} \\implies r = ${fmt(t1EasyPearson.value.r)}`,
-                  explanation: 'Exact positive linear relation gives $r = 1$.',
+                  title: 'Identify Given Paired Data and Sample Size',
+                  latex: 'X = [1, 2, 3, 4, 5], \\quad Y = [2, 4, 6, 8, 10], \\quad n = 5',
+                  explanation: 'We have $n = 5$ paired observations $(x_i, y_i)$.',
+                },
+                {
+                  title: "Select Karl Pearson's Direct Formula",
+                  latex: 'r = \\frac{n\\sum x_i y_i - (\\sum x_i)(\\sum y_i)}{\\sqrt{\\left[n\\sum x_i^2 - (\\sum x_i)^2\\right]\\left[n\\sum y_i^2 - (\\sum y_i)^2\\right]}}',
+                  explanation:
+                    'Because the numbers are small integers, the direct raw-score formula is faster and avoids decimal rounding before the final step.',
+                },
+                {
+                  title: 'Compute Raw Sums and Cross-Products',
+                  latex: `\\sum x = ${t1EasyPearson.value.sumX},\\; \\sum y = ${t1EasyPearson.value.sumY},\\; \\sum x^2 = ${t1EasyPearson.value.sumX2},\\; \\sum y^2 = ${t1EasyPearson.value.sumY2},\\; \\sum xy = ${t1EasyPearson.value.sumXY}`,
+                  explanation:
+                    'Specifically, $\\sum x^2 = 1+4+9+16+25 = 55$, $\\sum y^2 = 4+16+36+64+100 = 220$, and $\\sum xy = 2+8+18+32+50 = 110$.',
+                },
+                {
+                  title: 'Substitute into Formula and Evaluate',
+                  latex: 'r = \\frac{5(110) - (15)(30)}{\\sqrt{[5(55) - 15^2][5(220) - 30^2]}} = \\frac{550 - 450}{\\sqrt{(275 - 225)(1100 - 900)}} = \\frac{100}{\\sqrt{50 \\times 200}} = \\frac{100}{100}',
+                  explanation: 'Numerator is $100$ and denominator is $\\sqrt{10000} = 100$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `r = ${fmt(t1EasyPearson.value.r)}`,
+                  explanation:
+                    `Karl Pearson's $r = ${fmt(t1EasyPearson.value.r)}$, indicating a perfect positive linear relationship ($Y = 2X$).`,
                   highlight: true,
                 },
               ],
@@ -243,14 +266,32 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Shift origin to (104, 45)',
-                  latex: `\\sum u = ${t1MedPearson.value.sumU},\\; \\sum v = ${t1MedPearson.value.sumV},\\; \\sum uv = ${t1MedPearson.value.sumUV}`,
-                  explanation: 'Origin shift simplifies arithmetic without changing $r$.',
+                  title: 'Identify Data, Sample Size, and Assumed Means',
+                  latex: 'X = [100, 102, 104, 106, 108], \\; Y = [50, 48, 45, 43, 40], \\; n = 5, \\; A = 104, \\; B = 45',
+                  explanation:
+                    'Because the raw values are around $100$ and $45$, shifting origin via $u_i = x_i - A$ and $v_i = y_i - B$ keeps numbers small without changing $r$.',
                 },
                 {
-                  title: 'Compute r',
+                  title: 'State Assumed-Mean Pearson Formula',
+                  latex: 'r = \\frac{n\\sum u_i v_i - (\\sum u_i)(\\sum v_i)}{\\sqrt{\\left[n\\sum u_i^2 - (\\sum u_i)^2\\right]\\left[n\\sum v_i^2 - (\\sum v_i)^2\\right]}}',
+                  explanation: 'Correlation $r$ is invariant to origin shifts ($u_i = x_i - A, v_i = y_i - B$).',
+                },
+                {
+                  title: 'Compute Shifted Deviations and Sums',
+                  latex: `u = [-4, -2, 0, 2, 4] \\implies \\sum u = ${t1MedPearson.value.sumU}, \\; \\sum u^2 = 40; \\quad v = [5, 3, 0, -2, -5] \\implies \\sum v = ${t1MedPearson.value.sumV}, \\; \\sum v^2 = 63, \\; \\sum uv = ${t1MedPearson.value.sumUV}`,
+                  explanation:
+                    'Cross-products: $(-4)(5)+(-2)(3)+0(0)+2(-2)+4(-5) = -20 - 6 + 0 - 4 - 20 = -50$.',
+                },
+                {
+                  title: 'Substitute and Evaluate Numerator & Denominator',
+                  latex: 'r = \\frac{5(-50) - (0)(1)}{\\sqrt{[5(40) - 0^2][5(63) - 1^2]}} = \\frac{-250}{\\sqrt{200 \\times 314}} = \\frac{-250}{\\sqrt{62800}} \\approx \\frac{-250}{250.5993}',
+                  explanation: 'Numerator is $-250$ and denominator is $\\sqrt{62800} \\approx 250.5993$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
                   latex: `r = ${fmt(t1MedPearson.value.r, 4)}`,
-                  explanation: 'Strong negative linear correlation.',
+                  explanation:
+                    `Karl Pearson's $r = ${fmt(t1MedPearson.value.r, 4)}$, showing an almost perfect negative linear correlation between $X$ and $Y$.`,
                   highlight: true,
                 },
               ],
@@ -270,14 +311,31 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute raw sums',
-                  latex: `\\sum x = ${t1ExamPearson.value.sumX},\\; \\sum y = ${t1ExamPearson.value.sumY},\\; \\sum x^2 = ${t1ExamPearson.value.sumX2},\\; \\sum y^2 = ${t1ExamPearson.value.sumY2},\\; \\sum xy = ${t1ExamPearson.value.sumXY}`,
-                  explanation: 'Tabulated all 6 pairs.',
+                  title: 'Identify Given Paired Data and Sample Size',
+                  latex: 'X = [1, 2, 3, 4, 5, 6], \\quad Y = [10, 14, 13, 18, 20, 25], \\quad n = 6',
+                  explanation: 'We have $n = 6$ paired observations $(x_i, y_i)$.',
                 },
                 {
-                  title: 'Substitute into direct formula',
+                  title: "Select Karl Pearson's Direct Formula",
+                  latex: 'r = \\frac{n\\sum x_i y_i - (\\sum x_i)(\\sum y_i)}{\\sqrt{\\left[n\\sum x_i^2 - (\\sum x_i)^2\\right]\\left[n\\sum y_i^2 - (\\sum y_i)^2\\right]}}',
+                  explanation: 'With small integer $X$ and $Y$ values, the direct raw-score formula is straightforward.',
+                },
+                {
+                  title: 'Compute All Five Raw-Score Sums',
+                  latex: `\\sum x = ${t1ExamPearson.value.sumX},\\; \\sum y = ${t1ExamPearson.value.sumY},\\; \\sum x^2 = ${t1ExamPearson.value.sumX2},\\; \\sum y^2 = ${t1ExamPearson.value.sumY2},\\; \\sum xy = ${t1ExamPearson.value.sumXY}`,
+                  explanation:
+                    'Cross-products: $1(10)+2(14)+3(13)+4(18)+5(20)+6(25) = 10+28+39+72+100+150 = 399$.',
+                },
+                {
+                  title: 'Substitute and Evaluate Numerator & Denominator',
+                  latex: `r = \\frac{6(${t1ExamPearson.value.sumXY}) - 21(100)}{\\sqrt{[6(91) - 21^2][6(1814) - 100^2]}} = \\frac{2394 - 2100}{\\sqrt{(546 - 441)(10884 - 10000)}} = \\frac{294}{\\sqrt{105 \\times 884}} \\approx \\frac{294}{304.6637}`,
+                  explanation: 'Numerator is $294$ and denominator is $\\sqrt{92820} \\approx 304.6637$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
                   latex: `r = ${fmt(t1ExamPearson.value.r, 4)}`,
-                  explanation: 'Strong positive linear correlation.',
+                  explanation:
+                    `Karl Pearson's $r = ${fmt(t1ExamPearson.value.r, 4)}$, indicating a very strong positive linear correlation.`,
                   highlight: true,
                 },
               ],
@@ -451,9 +509,30 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute sum d^2 and rho',
-                  latex: `\\sum d_i^2 = ${t2EasySpearman.value.dSquaredSum} \\implies \\rho = 1 - \\frac{6(4)}{120} = ${fmt(t2EasySpearman.value.rho)}`,
-                  explanation: 'High positive rank correlation.',
+                  title: 'Identify Given Ranks and Sample Size',
+                  latex: `R_x = [${t2EasySpearman.value.ranksX.join(', ')}], \\quad R_y = [${t2EasySpearman.value.ranksY.join(', ')}], \\quad n = 5`,
+                  explanation: 'The values are already distinct integer ranks from $1$ to $5$, with no ties ($\\text{CF} = 0$).',
+                },
+                {
+                  title: "Select Spearman's Rank Formula (No Ties)",
+                  latex: '\\rho = 1 - \\frac{6\\sum d_i^2}{n(n^2 - 1)}, \\quad d_i = R_x(i) - R_y(i)',
+                  explanation: 'Because there are no tied ranks, the untied Spearman formula applies directly.',
+                },
+                {
+                  title: 'Compute Rank Differences d_i and Squared Sum',
+                  latex: `d_i = [1-1, 2-3, 3-2, 4-5, 5-4] = [0, -1, 1, -1, 1] \\implies \\sum d_i^2 = 0 + 1 + 1 + 1 + 1 = ${t2EasySpearman.value.dSquaredSum}`,
+                  explanation: 'Each non-zero difference has magnitude $1$, so $\\sum d_i^2 = 4$.',
+                },
+                {
+                  title: 'Substitute into Formula and Evaluate',
+                  latex: '\\rho = 1 - \\frac{6(4)}{5(5^2 - 1)} = 1 - \\frac{24}{5(24)} = 1 - \\frac{24}{120} = 1 - 0.2',
+                  explanation: 'Numerator of fraction is $24$ and denominator is $5 \\times 24 = 120$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\rho = ${fmt(t2EasySpearman.value.rho)}`,
+                  explanation:
+                    `Spearman's rank correlation is $\\rho = ${fmt(t2EasySpearman.value.rho)}$, indicating strong positive monotonic agreement.`,
                   highlight: true,
                 },
               ],
@@ -473,9 +552,31 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute reversed ranks',
-                  latex: `\\sum d_i^2 = ${t2MedSpearman.value.dSquaredSum} \\implies \\rho = 1 - \\frac{6(40)}{120} = ${fmt(t2MedSpearman.value.rho)}`,
-                  explanation: 'Perfect negative rank correlation.',
+                  title: 'Identify Data and Assign Ascending Ranks',
+                  latex: `R_x = [${t2MedSpearman.value.ranksX.join(', ')}], \\quad R_y = [${t2MedSpearman.value.ranksY.join(', ')}], \\quad n = 5`,
+                  explanation:
+                    'Rank both $X$ and $Y$ in ascending order: $X$ increases ($1$ to $5$) while $Y$ decreases ($5$ to $1$), with no ties.',
+                },
+                {
+                  title: "Select Spearman's Rank Formula (No Ties)",
+                  latex: '\\rho = 1 - \\frac{6\\sum d_i^2}{n(n^2 - 1)}, \\quad d_i = R_x(i) - R_y(i)',
+                  explanation: 'No tied values exist in either $X$ or $Y$, so $\\text{CF} = 0$.',
+                },
+                {
+                  title: 'Compute Rank Differences d_i and Squared Sum',
+                  latex: `d_i = [1-5, 2-4, 3-3, 4-2, 5-1] = [-4, -2, 0, 2, 4] \\implies \\sum d_i^2 = 16 + 4 + 0 + 4 + 16 = ${t2MedSpearman.value.dSquaredSum}`,
+                  explanation: 'Squaring each difference and summing gives $\\sum d_i^2 = 40$.',
+                },
+                {
+                  title: 'Substitute into Formula and Evaluate',
+                  latex: '\\rho = 1 - \\frac{6(40)}{5(5^2 - 1)} = 1 - \\frac{240}{120} = 1 - 2',
+                  explanation: 'Denominator is $5(24) = 120$, and $240 / 120 = 2$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\rho = ${fmt(t2MedSpearman.value.rho)}`,
+                  explanation:
+                    `Spearman's $\\rho = ${fmt(t2MedSpearman.value.rho)}$, confirming a perfect negative monotonic relationship (ranks are exact reverses).`,
                   highlight: true,
                 },
               ],
@@ -495,14 +596,31 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Assign ranks and compute CF',
-                  latex: `R_x = [${t2ExamSpearman.value.ranksX.join(', ')}],\\; R_y = [${t2ExamSpearman.value.ranksY.join(', ')}],\\; \\sum d_i^2 = ${fmt(t2ExamSpearman.value.dSquaredSum)},\\; \\text{CF} = ${fmt(t2ExamSpearman.value.correctionFactor)}`,
-                  explanation: 'Two tie groups of size $m=2$ give $\\text{CF} = 1$.',
+                  title: 'Identify Data and Assign Average Ranks for Ties',
+                  latex: `R_x = [${t2ExamSpearman.value.ranksX.join(', ')}], \\quad R_y = [${t2ExamSpearman.value.ranksY.join(', ')}], \\quad n = 5`,
+                  explanation:
+                    'In $X$, $18$ ties for positions $2$ and $3$ ($m_1=2$, avg rank $2.5$). In $Y$, $55$ ties for positions $3$ and $4$ ($m_2=2$, avg rank $3.5$).',
                 },
                 {
-                  title: 'Compute tie-corrected rho',
-                  latex: `\\rho = 1 - \\frac{6(${fmt(t2ExamSpearman.value.dSquaredSum)} + ${fmt(t2ExamSpearman.value.correctionFactor)})}{5(24)} = ${fmt(t2ExamSpearman.value.rho, 4)}`,
-                  explanation: 'Strong positive rank correlation.',
+                  title: "Select Tie-Corrected Spearman's Formula",
+                  latex: '\\rho = 1 - \\frac{6\\left(\\sum d_i^2 + \\text{CF}\\right)}{n(n^2 - 1)}, \\qquad \\text{CF} = \\sum \\frac{m(m^2 - 1)}{12}',
+                  explanation: 'Tie correction $\\text{CF}$ is required because averaging tied ranks compresses $\\sum R^2$.',
+                },
+                {
+                  title: 'Compute sum d^2 and Correction Factor CF',
+                  latex: `d_i = [0, 0.5, -1, 0.5, 0] \\implies \\sum d_i^2 = 0 + 0.25 + 1 + 0.25 + 0 = ${fmt(t2ExamSpearman.value.dSquaredSum)}, \\quad \\text{CF} = \\frac{2(4-1)}{12} + \\frac{2(4-1)}{12} = 0.5 + 0.5 = ${fmt(t2ExamSpearman.value.correctionFactor)}`,
+                  explanation: 'Each tie group of size $m=2$ contributes $2(3)/12 = 0.5$, giving $\\text{CF} = 1$.',
+                },
+                {
+                  title: 'Substitute and Evaluate Numerator & Denominator',
+                  latex: `\\rho = 1 - \\frac{6(${fmt(t2ExamSpearman.value.dSquaredSum)} + ${fmt(t2ExamSpearman.value.correctionFactor)})}{5(5^2 - 1)} = 1 - \\frac{6(2.5)}{120} = 1 - \\frac{15}{120} = 1 - 0.125`,
+                  explanation: 'Numerator is $6 \\times 2.5 = 15$ and denominator is $5 \\times 24 = 120$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\rho = ${fmt(t2ExamSpearman.value.rho, 4)}`,
+                  explanation:
+                    `Tie-corrected Spearman's $\\rho = ${fmt(t2ExamSpearman.value.rho, 4)}$, indicating strong positive rank agreement.`,
                   highlight: true,
                 },
               ],
@@ -676,9 +794,30 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute byx',
-                  latex: `b_{yx} = ${fmt(t3EasyReg.value.byx)} \\implies ${t3EasyReg.value.lineYonX}`,
-                  explanation: 'Exact linear slope is $2$.',
+                  title: 'Identify Given Data and Sample Size',
+                  latex: 'X = [1, 2, 3, 4, 5], \\quad Y = [3, 5, 7, 9, 11], \\quad n = 5',
+                  explanation: 'We have $n = 5$ paired observations and want the regression slope of $Y$ on $X$ ($b_{yx}$).',
+                },
+                {
+                  title: 'Select Regression Coefficient Formula (Y on X)',
+                  latex: 'b_{yx} = \\frac{n\\sum x_i y_i - (\\sum x_i)(\\sum y_i)}{n\\sum x_i^2 - (\\sum x_i)^2}',
+                  explanation: 'To predict $Y$ from $X$ (minimizing vertical squared errors), we use $b_{yx}$ with $X$-variance in the denominator.',
+                },
+                {
+                  title: 'Compute Raw Sums',
+                  latex: '\\sum x = 15, \\quad \\sum y = 35, \\quad \\sum x^2 = 1+4+9+16+25 = 55, \\quad \\sum xy = 3+10+21+36+55 = 125',
+                  explanation: 'Tabulate $x_i^2$ and $x_i y_i$ for all 5 pairs.',
+                },
+                {
+                  title: 'Substitute and Evaluate Numerator & Denominator',
+                  latex: 'b_{yx} = \\frac{5(125) - (15)(35)}{5(55) - 15^2} = \\frac{625 - 525}{275 - 225} = \\frac{100}{50}',
+                  explanation: 'Numerator is $100$ and denominator is $50$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `b_{yx} = ${fmt(t3EasyReg.value.byx)} \\quad (${t3EasyReg.value.lineYonX})`,
+                  explanation:
+                    `The regression coefficient is $b_{yx} = ${fmt(t3EasyReg.value.byx)}$: every $1$-unit increase in $X$ increases $Y$ by exactly $2$ units.`,
                   highlight: true,
                 },
               ],
@@ -698,14 +837,30 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute regression line Y on X',
-                  latex: `b_{yx} = ${fmt(t3MedReg.value.byx)} \\implies ${t3MedReg.value.lineYonX}`,
-                  explanation: 'Fitted line of $Y$ on $X$.',
+                  title: 'Identify Given Data, Sample Size, and Means',
+                  latex: 'X = [2, 4, 6, 8], \\; Y = [10, 14, 22, 26], \\; n = 4, \\; \\bar{x} = \\frac{20}{4} = 5, \\; \\bar{y} = \\frac{72}{4} = 18',
+                  explanation: 'We have $n = 4$ pairs and need to predict $Y$ from $X$ at $X = 5$.',
                 },
                 {
-                  title: 'Predict at X = 5',
+                  title: 'Select Y-on-X Regression Formula',
+                  latex: 'b_{yx} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum x^2 - (\\sum x)^2}, \\qquad y - \\bar{y} = b_{yx}(x - \\bar{x})',
+                  explanation: 'Predicting $Y$ from $X$ requires the $Y$-on-$X$ regression line (not $X$-on-$Y$).',
+                },
+                {
+                  title: 'Compute Sums and Slope b_{yx}',
+                  latex: `\\sum x^2 = 4+16+36+64 = 120, \\; \\sum xy = 20+56+132+208 = 416 \\implies b_{yx} = \\frac{4(416) - 20(72)}{4(120) - 20^2} = \\frac{1664 - 1440}{480 - 400} = \\frac{224}{80} = ${fmt(t3MedReg.value.byx)}`,
+                  explanation: 'Numerator is $224$ and denominator is $80$, giving slope $b_{yx} = 2.8$.',
+                },
+                {
+                  title: 'Form Line Equation and Substitute X = 5',
+                  latex: `${t3MedReg.value.lineYonX} \\implies \\hat{y}(5) = 2.8(5) + 4 = 14 + 4`,
+                  explanation: 'From $y - 18 = 2.8(x - 5)$, we get $\\hat{y} = 2.8x + 4$; evaluate at $x = 5$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
                   latex: `\\hat{y}(5) = ${fmt(t3MedPredYat5)}`,
-                  explanation: 'At $x = \\bar{x}$, $\\hat{y} = \\bar{y} = 18$.',
+                  explanation:
+                    `The predicted value is $\\hat{y}(5) = ${fmt(t3MedPredYat5)}$, which equals $\\bar{y} = 18$ because the regression line always passes through $(\\bar{x}, \\bar{y}) = (5, 18)$.`,
                   highlight: true,
                 },
               ],
@@ -724,14 +879,33 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Check validity of line assignment',
-                  latex: `b_{yx} = ${fmt(t3ExamIdentify.value.byx)},\\; b_{xy} = ${fmt(t3ExamIdentify.value.bxy)},\\; b_{yx}b_{xy} = ${fmt(t3ExamIdentify.value.byx * t3ExamIdentify.value.bxy)} \\le 1`,
-                  explanation: `Intersection is $(\\bar{x}, \\bar{y}) = (${fmt(t3ExamIdentify.value.meanX)}, ${fmt(t3ExamIdentify.value.meanY)})$.`,
+                  title: 'Identify Given Equations and Find Means',
+                  latex: `4x - 5y = -33, \\quad 20x - 9y = 107 \\implies \\bar{x} = ${fmt(t3ExamIdentify.value.meanX)}, \\; \\bar{y} = ${fmt(t3ExamIdentify.value.meanY)}`,
+                  explanation:
+                    'Both regression lines intersect at $(\\bar{x}, \\bar{y})$. Multiplying Eq. 1 by $5$ gives $20x - 25y = -165$; subtracting from Eq. 2 gives $16y = 272 \\implies \\bar{y} = 17, \\bar{x} = 13$.',
                 },
                 {
-                  title: 'Compute r',
-                  latex: `r = \\sqrt{0.36} = ${fmt(t3ExamIdentify.value.r)}`,
-                  explanation: 'Positive because both slopes are positive.',
+                  title: 'State Line-Identification Rule',
+                  latex: '0 \\le b_{yx} \\cdot b_{xy} = r^2 \\le 1, \\qquad \\text{sgn}(r) = \\text{sgn}(b_{yx}) = \\text{sgn}(b_{xy})',
+                  explanation:
+                    'Assume Eq. 1 is $Y$ on $X$ and Eq. 2 is $X$ on $Y$; if $b_{yx} b_{xy} > 1$, we must swap the assignment.',
+                },
+                {
+                  title: 'Extract Slopes and Test Product',
+                  latex: `b_{yx} = \\frac{4}{5} = ${fmt(t3ExamIdentify.value.byx)}, \\quad b_{xy} = \\frac{9}{20} = ${fmt(t3ExamIdentify.value.bxy)} \\implies b_{yx} b_{xy} = (0.8)(0.45) = 0.36 \\le 1`,
+                  explanation:
+                    'Eq. 1 ($y = 0.8x + 6.6$) and Eq. 2 ($x = 0.45y + 5.35$) satisfy $b_{yx} b_{xy} = 0.36 \\le 1$, so the assignment is valid.',
+                },
+                {
+                  title: 'Compute r from b_{yx} and b_{xy}',
+                  latex: 'r = +\\sqrt{b_{yx} \\cdot b_{xy}} = +\\sqrt{0.36}',
+                  explanation: 'Take the positive square root because both $b_{yx} > 0$ and $b_{xy} > 0$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `r = ${fmt(t3ExamIdentify.value.r)}`,
+                  explanation:
+                    `Eq. 1 is $Y$ on $X$, Eq. 2 is $X$ on $Y$, and the correlation coefficient is $r = ${fmt(t3ExamIdentify.value.r)}$ (moderate positive linear association).`,
                   highlight: true,
                 },
               ],
@@ -894,9 +1068,30 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute slope byx',
+                  title: 'Identify Telemetry Variables and Sample Size',
+                  latex: 'X = [20, 40, 60, 80, 100]\\text{ (\\%)}, \\quad Y = [15, 25, 40, 60, 85]\\text{ (ms)}, \\quad n = 5',
+                  explanation: 'We have $n = 5$ pairs of CPU utilization ($X$) and p95 latency ($Y$).',
+                },
+                {
+                  title: 'Select Y-on-X Slope Formula',
+                  latex: 'b_{yx} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum x^2 - (\\sum x)^2}',
+                  explanation: 'The marginal change in latency $Y$ per $1\\%$ CPU increase is the $Y$-on-$X$ regression slope $b_{yx}$.',
+                },
+                {
+                  title: 'Compute Raw-Score Sums',
+                  latex: '\\sum x = 300, \\quad \\sum y = 225, \\quad \\sum x^2 = 400+1600+3600+6400+10000 = 22000, \\quad \\sum xy = 300+1000+2400+4800+8500 = 17000',
+                  explanation: 'Compute $\\sum x$, $\\sum y$, $\\sum x^2$, and $\\sum xy$ across all 5 observations.',
+                },
+                {
+                  title: 'Substitute and Evaluate Numerator & Denominator',
+                  latex: 'b_{yx} = \\frac{5(17000) - (300)(225)}{5(22000) - 300^2} = \\frac{85000 - 67500}{110000 - 90000} = \\frac{17500}{20000}',
+                  explanation: 'Numerator is $17500$ and denominator is $20000$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
                   latex: `b_{yx} = ${fmt(t4CsReg.value.byx, 4)}\\text{ ms/\\%}`,
-                  explanation: 'Slope represents marginal latency per $1\\%$ CPU.',
+                  explanation:
+                    `The marginal latency increase is ${fmt(t4CsReg.value.byx, 4)} ms per $1\\%$ increase in CPU utilization.`,
                   highlight: true,
                 },
               ],
@@ -916,9 +1111,30 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Fit Y on X and predict',
-                  latex: `${t4TrainReg.value.lineYonX} \\implies \\hat{y}(60) = ${fmt(t4TrainPred60, 2)}\\%`,
-                  explanation: 'Linear extrapolation predicts $95.5\\%$ (note diminishing returns in real ML).',
+                  title: 'Identify Dataset Variables, Sample Size, and Means',
+                  latex: 'X = [10, 20, 30, 40, 50]\\text{ (k)}, \\; Y = [72, 78, 83, 87, 90]\\text{ (\\%)}, \\; n = 5, \\; \\bar{x} = 30, \\; \\bar{y} = 82',
+                  explanation: 'We have $n = 5$ pairs and want to predict accuracy $Y$ at $X = 60$k samples.',
+                },
+                {
+                  title: 'Select Y-on-X Regression Line Formulas',
+                  latex: 'b_{yx} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum x^2 - (\\sum x)^2}, \\qquad \\hat{y} = (\\bar{y} - b_{yx}\\bar{x}) + b_{yx}x',
+                  explanation: 'Predicting accuracy $Y$ from dataset size $X$ uses the $Y$-on-$X$ least-squares line.',
+                },
+                {
+                  title: 'Compute Sums and Slope b_{yx}',
+                  latex: `\\sum x = 150, \\; \\sum y = 410, \\; \\sum x^2 = 5500, \\; \\sum xy = 12750 \\implies b_{yx} = \\frac{5(12750) - 150(410)}{5(5500) - 150^2} = \\frac{63750 - 61500}{27500 - 22500} = \\frac{2250}{5000} = ${fmt(t4TrainReg.value.byx)}`,
+                  explanation: 'Slope $b_{yx} = 0.45\\%$ accuracy per $1$k samples; intercept $a = 82 - 0.45(30) = 68.5$.',
+                },
+                {
+                  title: 'Substitute X = 60 into Regression Line',
+                  latex: `${t4TrainReg.value.lineYonX} \\implies \\hat{y}(60) = 68.5 + 0.45(60) = 68.5 + 27`,
+                  explanation: 'Evaluate the fitted equation at $x = 60$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\hat{y}(60) = ${fmt(t4TrainPred60, 2)}\\%`,
+                  explanation:
+                    `The linear model predicts ${fmt(t4TrainPred60, 2)}% accuracy at $60$k samples (note that real ML curves show diminishing returns near $100\\%$).`,
                   highlight: true,
                 },
               ],
@@ -938,9 +1154,31 @@ export const module2: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute Pearson r',
+                  title: 'Identify Paired Variables and Sample Size',
+                  latex: 'X = [128, 256, 512, 1024]\\text{ (MB)}, \\quad Y = [4.2, 3.5, 2.6, 1.8]\\text{ (s)}, \\quad n = 4',
+                  explanation: 'We have $n = 4$ pairs of allocated RAM ($X$) and execution runtime ($Y$).',
+                },
+                {
+                  title: "Select Karl Pearson's Direct Formula",
+                  latex: 'r = \\frac{n\\sum x_i y_i - (\\sum x_i)(\\sum y_i)}{\\sqrt{\\left[n\\sum x_i^2 - (\\sum x_i)^2\\right]\\left[n\\sum y_i^2 - (\\sum y_i)^2\\right]}}',
+                  explanation: 'With only $n = 4$ pairs, the direct raw-score formula computes $r$ cleanly.',
+                },
+                {
+                  title: 'Compute Raw-Score Sums',
+                  latex: `\\sum x = ${t4MemPearson.value.sumX},\\; \\sum y = ${fmt(t4MemPearson.value.sumY, 2)},\\; \\sum x^2 = ${t4MemPearson.value.sumX2},\\; \\sum y^2 = ${fmt(t4MemPearson.value.sumY2, 2)},\\; \\sum xy = ${fmt(t4MemPearson.value.sumXY, 2)}`,
+                  explanation:
+                    'Cross-products: $128(4.2)+256(3.5)+512(2.6)+1024(1.8) = 537.6 + 896 + 1331.2 + 1843.2 = 4608$.',
+                },
+                {
+                  title: 'Substitute and Evaluate Numerator & Denominator',
+                  latex: `r = \\frac{4(${fmt(t4MemPearson.value.sumXY, 2)}) - (1920)(12.1)}{\\sqrt{[4(1392640) - 1920^2][4(39.89) - 12.1^2]}} = \\frac{18432 - 23232}{\\sqrt{1884160 \\times 13.15}} = \\frac{-4800}{\\sqrt{24776704}} \\approx \\frac{-4800}{4977.6203}`,
+                  explanation: 'Numerator is $-4800$ and denominator is $\\sqrt{24776704} \\approx 4977.6203$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
                   latex: `r = ${fmt(t4MemPearson.value.r, 4)}`,
-                  explanation: 'Strong negative linear correlation between allocated RAM and runtime.',
+                  explanation:
+                    `Karl Pearson's $r = ${fmt(t4MemPearson.value.r, 4)}$, confirming a strong negative linear correlation: allocating more RAM substantially reduces execution time.`,
                   highlight: true,
                 },
               ],

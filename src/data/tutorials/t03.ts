@@ -96,11 +96,34 @@ export const t03: TutorialLab = {
         'Notice Y increases by a constant +4 whenever X increases by +1.',
         'Exact linear increase implies r = +1.',
       ],
-      fullSolutionSteps: p1Pearson.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Given Paired Data & Sample Size',
+          latex: `X = [${p1X.join(', ')}], \\quad Y = [${p1Y.join(', ')}], \\quad n = ${p1X.length}`,
+          explanation: 'List the n = 5 paired observations of CPU cores (X) and throughput (Y).',
+        },
+        {
+          title: "Karl Pearson's Direct Formula",
+          latex: `r = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{\\sqrt{\\left[n\\sum x^2 - (\\sum x)^2\\right]\\left[n\\sum y^2 - (\\sum y)^2\\right]}}`,
+          explanation: 'Use the computational direct formula S_xy / sqrt(S_xx * S_yy) since X and Y values are small integers.',
+        },
+        {
+          title: 'Table Sums Breakdown',
+          latex: `\\sum x = 15,\\; \\sum y = 90,\\; \\sum x^2 = 55,\\; \\sum y^2 = 1780,\\; \\sum xy = 310`,
+          explanation: 'Compute x^2 = [1, 4, 9, 16, 25], y^2 = [100, 196, 324, 484, 676], and xy = [10, 28, 54, 88, 130], then sum each column.',
+        },
+        {
+          title: 'Cross-Product & Sum-of-Squares Substitution',
+          latex: `S_{xy} = 5(310) - 15(90) = 200,\\; S_{xx} = 5(55) - 15^2 = 50,\\; S_{yy} = 5(1780) - 90^2 = 800`,
+          explanation: 'Evaluate S_xy = 1550 - 1350 = 200, S_xx = 275 - 225 = 50, and S_yy = 8900 - 8100 = 800; r = 200 / sqrt(50 * 800) = 200 / 200.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `r = ${fmt(p1Pearson.value.r, 4)}`,
+          explanation: `r = ${fmt(p1Pearson.value.r, 4)} indicates a perfect positive linear relationship (Y = 4X + 6).`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'pearson-direct',
     },
@@ -115,11 +138,34 @@ export const t03: TutorialLab = {
         'Compute S_xy = n*sum(xy) - sum(x)*sum(y).',
         'Divide S_xy by sqrt(S_xx * S_yy).',
       ],
-      fullSolutionSteps: p2Pearson.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Given Paired Data & Sample Size',
+          latex: `X = [${p2X.join(', ')}], \\quad Y = [${p2Y.join(', ')}], \\quad n = ${p2X.length}`,
+          explanation: 'List the n = 5 paired observations of cache size (X) and page-fault rate (Y). Notice Y decreases as X increases.',
+        },
+        {
+          title: "Karl Pearson's Direct Formula",
+          latex: `r = \\frac{S_{xy}}{\\sqrt{S_{xx} \\cdot S_{yy}}} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{\\sqrt{\\left[n\\sum x^2 - (\\sum x)^2\\right]\\left[n\\sum y^2 - (\\sum y)^2\\right]}}`,
+          explanation: 'Apply the direct product-moment correlation formula.',
+        },
+        {
+          title: 'Table Sums Breakdown',
+          latex: `\\sum x = 15,\\; \\sum y = 140,\\; \\sum x^2 = 55,\\; \\sum y^2 = 4318,\\; \\sum xy = 357`,
+          explanation: 'Compute y^2 = [1600, 1225, 784, 484, 225] (sum 4318) and xy = [40, 70, 84, 88, 75] (sum 357).',
+        },
+        {
+          title: 'Cross-Product & Sum-of-Squares Substitution',
+          latex: `S_{xy} = 5(357) - 15(140) = -315,\\; S_{xx} = 50,\\; S_{yy} = 5(4318) - 140^2 = 1990 \\implies r = \\frac{-315}{\\sqrt{50 \\times 1990}}`,
+          explanation: 'S_xy = 1785 - 2100 = -315, S_yy = 21590 - 19600 = 1990, and sqrt(99500) = 315.4362.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `r = ${fmt(p2Pearson.value.r, 4)}`,
+          explanation: `r = ${fmt(p2Pearson.value.r, 4)} shows a near-perfect negative linear correlation: larger cache size strongly reduces page faults.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'pearson-direct',
     },
@@ -134,11 +180,34 @@ export const t03: TutorialLab = {
         'Karl Pearson r is invariant under change of origin (r_xy = r_uv).',
         'Apply the Pearson formula to u and v.',
       ],
-      fullSolutionSteps: p3Pearson.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Shift Origin Using Assumed Means',
+          latex: `u_i = x_i - 106 = [-4, -2, 0, 2, 4], \\qquad v_i = y_i - 48 = [-6, -3, 0, 4, 10], \\qquad n = 5`,
+          explanation: 'Subtract assumed means A = 106 from X and B = 48 from Y to obtain smaller centered variables u and v.',
+        },
+        {
+          title: 'Assumed-Mean Correlation Formula',
+          latex: `r_{xy} = r_{uv} = \\frac{n\\sum uv - (\\sum u)(\\sum v)}{\\sqrt{\\left[n\\sum u^2 - (\\sum u)^2\\right]\\left[n\\sum v^2 - (\\sum v)^2\\right]}}`,
+          explanation: 'Karl Pearson’s r is invariant under change of origin (and positive scale), so computing r on (u, v) gives the exact r for (X, Y).',
+        },
+        {
+          title: 'Table Sums on Shifted Variables',
+          latex: `\\sum u = 0,\\; \\sum v = 5,\\; \\sum u^2 = 40,\\; \\sum v^2 = 161,\\; \\sum uv = 78`,
+          explanation: 'Compute u^2 = [16, 4, 0, 4, 16] (sum 40), v^2 = [36, 9, 0, 16, 100] (sum 161), and uv = [24, 6, 0, 8, 40] (sum 78).',
+        },
+        {
+          title: 'Full Substitution & Intermediate Arithmetic',
+          latex: `S_{uv} = 5(78) - 0(5) = 390,\\; S_{uu} = 5(40) - 0 = 200,\\; S_{vv} = 5(161) - 25 = 780 \\implies r = \\frac{390}{\\sqrt{200 \\times 780}}`,
+          explanation: 'S_uv = 390, S_uu = 200, S_vv = 780, and sqrt(156000) = 394.9684.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `r = ${fmt(p3Pearson.value.r, 4)}`,
+          explanation: `r = ${fmt(p3Pearson.value.r, 4)} indicates a very strong positive linear correlation between X and Y.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'pearson-assumed-mean',
     },
@@ -153,11 +222,34 @@ export const t03: TutorialLab = {
         'Compute correction factor CF = sum(m(m^2 - 1)/12) for m = 2 and m = 3.',
         'rho = 1 - 6*(sum(d^2) + CF) / (n*(n^2 - 1)).',
       ],
-      fullSolutionSteps: p4Spearman.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Assign Ranks with Averaged Ties',
+          latex: `R_X = [1,\\, 2.5,\\, 2.5,\\, 4,\\, 5,\\, 6], \\qquad R_Y = [1,\\, 2,\\, 4,\\, 4,\\, 4,\\, 6], \\qquad n = 6`,
+          explanation: 'Rank X and Y in ascending order: in X, two 15s share ranks 2 and 3 (avg 2.5); in Y, three 20s share ranks 3, 4, and 5 (avg 4).',
+        },
+        {
+          title: "Spearman's Tie-Corrected Formula",
+          latex: `\\rho = 1 - \\frac{6\\left(\\sum d_i^2 + CF\\right)}{n(n^2 - 1)}, \\qquad CF = \\sum \\frac{m(m^2 - 1)}{12}`,
+          explanation: 'When ties occur, add the tie correction factor CF for each tied group of size m to sum(d^2).',
+        },
+        {
+          title: 'Rank Differences & Squared Differences',
+          latex: `d_i = R_X - R_Y = [0,\\, 0.5,\\, -1.5,\\, 0,\\, 1,\\, 0] \\implies \\sum d_i^2 = 0 + 0.25 + 2.25 + 0 + 1 + 0 = 3.5`,
+          explanation: 'Subtract R_Y from R_X for each project, square the differences, and sum them to get 3.5.',
+        },
+        {
+          title: 'Tie Correction Factor & Full Substitution',
+          latex: `CF = \\frac{2(2^2 - 1)}{12} + \\frac{3(3^2 - 1)}{12} = 0.5 + 2 = 2.5 \\implies \\rho = 1 - \\frac{6(3.5 + 2.5)}{6(36 - 1)} = 1 - \\frac{36}{210}`,
+          explanation: 'Add CF = 2.5 to sum(d^2) = 3.5 to get 6.0; multiply by 6 to get 36 and divide by 6 * 35 = 210.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `\\rho = ${fmt(p4Spearman.value.rho, 4)}`,
+          explanation: `Spearman’s rank correlation is rho = ${fmt(p4Spearman.value.rho, 4)}, showing strong monotonic agreement between the two judges.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'notes',
       generatorKey: 'spearman-rank',
     },
@@ -172,11 +264,34 @@ export const t03: TutorialLab = {
         'Compute S_xx, S_yy, and S_xy.',
         'Substitute into r = S_xy / sqrt(S_xx * S_yy).',
       ],
-      fullSolutionSteps: p5Pearson.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Given Paired Data & Sample Size',
+          latex: `X = [${p5X.join(', ')}], \\quad Y = [${p5Y.join(', ')}], \\quad n = ${p5X.length}`,
+          explanation: 'List the n = 6 server observations of memory allocation X (GB) and response score Y.',
+        },
+        {
+          title: "Karl Pearson's Direct Formula",
+          latex: `r = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{\\sqrt{\\left[n\\sum x^2 - (\\sum x)^2\\right]\\left[n\\sum y^2 - (\\sum y)^2\\right]}}`,
+          explanation: 'Use the computational direct formula S_xy / sqrt(S_xx * S_yy).',
+        },
+        {
+          title: 'Table Sums Breakdown',
+          latex: `\\sum x = 117,\\; \\sum y = 263,\\; \\sum x^2 = 2439,\\; \\sum y^2 = 11913,\\; \\sum xy = 5373`,
+          explanation: 'Sum each column across all 6 servers: x^2 sums to 2439, y^2 to 11913, and xy to 5373.',
+        },
+        {
+          title: 'Cross-Product & Sum-of-Squares Substitution',
+          latex: `S_{xy} = 6(5373) - 117(263) = 1467,\\; S_{xx} = 6(2439) - 117^2 = 945,\\; S_{yy} = 6(11913) - 263^2 = 2309`,
+          explanation: 'S_xy = 32238 - 30771 = 1467, S_xx = 14634 - 13689 = 945, S_yy = 71478 - 69169 = 2309; r = 1467 / sqrt(945 * 2309) = 1467 / 1477.1611.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `r = ${fmt(p5Pearson.value.r, 4)}`,
+          explanation: `r = ${fmt(p5Pearson.value.r, 4)} shows an extremely strong positive linear relationship between memory allocation and response score.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'pearson-direct',
     },
@@ -192,11 +307,34 @@ export const t03: TutorialLab = {
         'Check product byx * bxy = 1.2 * (8/15) = 0.64 <= 1.',
         'Take r = +sqrt(byx * bxy) since both slopes are positive.',
       ],
-      fullSolutionSteps: p6Id.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Given Regression Equations',
+          latex: `\\text{Eq 1: } 6x - 5y + 20 = 0, \\qquad \\text{Eq 2: } 15x - 8y - 45 = 0`,
+          explanation: 'We have two linear regression equations and must identify which is Y on X and which is X on Y.',
+        },
+        {
+          title: 'Consistency Rule for Regression Slopes',
+          latex: `r^2 = b_{yx} \\cdot b_{xy} \\le 1, \\qquad \\text{sgn}(r) = \\text{sgn}(b_{yx}) = \\text{sgn}(b_{xy})`,
+          explanation: 'Since r^2 cannot exceed 1, the correct assignment must satisfy b_yx * b_xy <= 1 and both slopes must share the same sign.',
+        },
+        {
+          title: 'Test Assignment: Eq 1 as Y on X, Eq 2 as X on Y',
+          latex: `\\text{Eq 1: } y = \\frac{6}{5}x + 4 \\implies b_{yx} = \\frac{6}{5} = 1.2; \\qquad \\text{Eq 2: } x = \\frac{8}{15}y + 3 \\implies b_{xy} = \\frac{8}{15}`,
+          explanation: 'Solving Eq 1 for y gives slope b_yx = 1.2; solving Eq 2 for x gives slope b_xy = 8/15 = 0.5333. (Reversing them gives 1.5625 > 1, which is impossible.)',
+        },
+        {
+          title: 'Verify Product & Compute r',
+          latex: `b_{yx} \\cdot b_{xy} = \\frac{6}{5} \\times \\frac{8}{15} = \\frac{48}{75} = 0.64 \\le 1 \\implies r = +\\sqrt{0.64}`,
+          explanation: 'The product 0.64 <= 1 confirms the assignment. Take the positive square root because both regression coefficients are positive.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `r = ${fmt(p6Id.value.r, 4)}`,
+          explanation: `Eq 1 is the regression line of Y on X, Eq 2 is X on Y, and Karl Pearson’s correlation coefficient is r = ${fmt(p6Id.value.r, 4)}.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'identify-regression-lines',
     },

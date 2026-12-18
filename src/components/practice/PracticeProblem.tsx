@@ -48,12 +48,14 @@ export const PracticeProblem: React.FC<PracticeProblemProps> = ({
   const [current, setCurrent] = useState<PracticeQuestionData>(problem);
   const [inputValue, setInputValue] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [showSolution, setShowSolution] = useState(false);
   const [hintsUsed, setHintsUsed] = useState(0);
 
   useEffect(() => {
     setCurrent(problem);
     setInputValue('');
     setSubmitted(false);
+    setShowSolution(false);
     setHintsUsed(0);
   }, [problem]);
 
@@ -63,11 +65,13 @@ export const PracticeProblem: React.FC<PracticeProblemProps> = ({
     setCurrent(next);
     setInputValue('');
     setSubmitted(false);
+    setShowSolution(false);
     setHintsUsed(0);
   };
 
   const handleSubmit = (result: { isCorrect: boolean }) => {
     setSubmitted(true);
+    setShowSolution(true);
     recordPracticeAttempt(current.id, result.isCorrect, hintsUsed);
   };
 
@@ -121,10 +125,26 @@ export const PracticeProblem: React.FC<PracticeProblemProps> = ({
 
       <HintLadder hints={current.hints} onHintReveal={setHintsUsed} />
 
-      {submitted && current.fullSolutionSteps.length > 0 && (
+      {current.fullSolutionSteps.length > 0 && (
+        <div className={styles.solutionToggleRow}>
+          <button
+            type="button"
+            className={styles.solutionToggleBtn}
+            onClick={() => setShowSolution((prev) => !prev)}
+            aria-expanded={showSolution}
+          >
+            {showSolution ? 'Hide Solution' : 'Show Full Solution'}
+          </button>
+        </div>
+      )}
+
+      {showSolution && current.fullSolutionSteps.length > 0 && (
         <div className={`${styles.solutionBox} step-reveal`}>
           <div className={styles.solutionTitle}>Step-by-step Solution</div>
-          <StepStepper steps={current.fullSolutionSteps} />
+          <StepStepper
+            steps={current.fullSolutionSteps}
+            initialVisible={current.fullSolutionSteps.length}
+          />
         </div>
       )}
     </article>

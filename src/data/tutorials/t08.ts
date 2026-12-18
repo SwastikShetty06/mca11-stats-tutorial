@@ -126,9 +126,29 @@ export const t08: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: 'Normalize Joint PDF',
-          latex: `k \\int_{0}^{2} x\\,dx \\int_{0}^{1} y\\,dy = k \\cdot ${r(p1Base)} = 1 \\implies k = ${r(p1K)}`,
-          explanation: 'Evaluate the double integral over [0,2]×[0,1] and set equal to 1.',
+          title: '1. Given Joint PDF & Support',
+          latex: `f(x,y) = k\\,x\\,y \\quad \\text{for } 0 \\le x \\le 2, \\; 0 \\le y \\le 1`,
+          explanation: 'Identify the unnormalized joint PDF and its rectangular support [0, 2] × [0, 1].',
+        },
+        {
+          title: '2. Normalization Formula',
+          latex: `\\int_{0}^{2} \\int_{0}^{1} f(x,y)\\,dy\\,dx = 1`,
+          explanation: 'Any valid continuous joint PDF must integrate to 1 over its entire support.',
+        },
+        {
+          title: '3. Substitute & Separate Iterated Integrals',
+          latex: `k \\left(\\int_{0}^{2} x\\,dx\\right) \\left(\\int_{0}^{1} y\\,dy\\right) = 1`,
+          explanation: 'Because the limits are constants and the integrand factors into x and y, separate the double integral into a product of two 1D integrals.',
+        },
+        {
+          title: '4. Evaluate Each Integral',
+          latex: `\\int_{0}^{2} x\\,dx = \\left[\\frac{x^2}{2}\\right]_{0}^{2} = \\frac{4}{2} - 0 = 2, \\quad \\int_{0}^{1} y\\,dy = \\left[\\frac{y^2}{2}\\right]_{0}^{1} = \\frac{1}{2} - 0 = 0.5 \\implies k \\cdot (${r(p1Base)}) = 1`,
+          explanation: 'Multiply the two integral values: 2 × 0.5 = 1.0 (confirmed numerically via Simpson integration).',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `k = \\frac{1}{${r(p1Base)}} = ${r(p1K)}`,
+          explanation: 'Setting k = 1 ensures the total probability volume under f(x,y) = xy over [0,2]×[0,1] equals 1.',
           highlight: true,
         },
       ],
@@ -148,9 +168,29 @@ export const t08: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: 'Integrate Out y',
-          latex: `f_X(1) = \\int_{0}^{2} \\frac{1}{4}\\,dy = \\left[\\frac{y}{4}\\right]_{0}^{2} = ${r(p2Fx1)}`,
-          explanation: 'Marginal distribution of X is Uniform(0, 2).',
+          title: '1. Given Joint PDF & Support',
+          latex: `f(x,y) = \\frac{1}{4} = 0.25 \\quad \\text{for } 0 \\le x \\le 2, \\; 0 \\le y \\le 2`,
+          explanation: 'The joint distribution is uniform over the 2×2 square [0, 2] × [0, 2] (area = 4, height = 1/4).',
+        },
+        {
+          title: '2. Marginal PDF Formula',
+          latex: `f_X(x) = \\int_{-\\infty}^{\\infty} f(x,y)\\,dy = \\int_{0}^{2} f(x,y)\\,dy`,
+          explanation: 'To find the marginal density f_X(x) at x = 1, integrate out y across its entire support [0, 2].',
+        },
+        {
+          title: '3. Full Numerical Substitution',
+          latex: `f_X(1) = \\int_{0}^{2} \\frac{1}{4}\\,dy`,
+          explanation: 'Substitute f(1, y) = 1/4 for 0 ≤ y ≤ 2 into the marginal integral.',
+        },
+        {
+          title: '4. Evaluate the Definite Integral',
+          latex: `f_X(1) = \\left[\\frac{y}{4}\\right]_{0}^{2} = \\frac{2}{4} - \\frac{0}{4} = 0.5`,
+          explanation: 'Evaluate the antiderivative y/4 at the upper limit y = 2 and lower limit y = 0.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `f_X(1) = ${r(p2Fx1)}`,
+          explanation: 'The marginal PDF of X is Uniform(0, 2) with constant density 0.5 on [0, 2], so f_X(1) = 0.5.',
           highlight: true,
         },
       ],
@@ -170,14 +210,29 @@ export const t08: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Marginal PDFs',
-          latex: `f_X(0.2) = \\int_{0}^{1} (0.2 + y)\\,dy = ${r(p3Fx02)}, \\quad f_Y(0.2) = \\int_{0}^{1} (x + 0.2)\\,dx = ${r(p3Fy02)}`,
-          explanation: 'Compute both marginals at x = 0.2 and y = 0.2.',
+          title: '1. Given Joint PDF & Evaluation Point',
+          latex: `f(x,y) = x + y \\; \\text{on } [0,1]\\times[0,1]; \\quad f(0.2, 0.2) = 0.2 + 0.2 = 0.40`,
+          explanation: 'We want to compute f_X(0.2)·f_Y(0.2) and compare it to the joint density f(0.2, 0.2) = 0.40.',
         },
         {
-          title: '2. Product vs Joint PDF',
-          latex: `f_X(0.2)f_Y(0.2) = ${r(p3Prod02)} \\ne f(0.2, 0.2) = 0.40 \\quad (\\text{max grid error } = ${r(p3Check.value.maxError)})`,
-          explanation: 'Because f_X(x)f_Y(y) ≠ f(x,y), X and Y are dependent.',
+          title: '2. Marginal & Independence Formulas',
+          latex: `f_X(x) = \\int_{0}^{1} (x + y)\\,dy, \\quad f_Y(y) = \\int_{0}^{1} (x + y)\\,dx, \\quad \\text{check } f_X(x)f_Y(y) \\stackrel{?}{=} f(x,y)`,
+          explanation: 'Continuous X and Y are independent iff f(x,y) = f_X(x)f_Y(y) everywhere on the support.',
+        },
+        {
+          title: '3. Evaluate Both Marginal Integrals at 0.2',
+          latex: `f_X(0.2) = \\int_{0}^{1} (0.2 + y)\\,dy = \\left[0.2y + \\frac{y^2}{2}\\right]_{0}^{1} = 0.2 + 0.5 = ${r(p3Fx02)}; \\quad f_Y(0.2) = \\left[\\frac{x^2}{2} + 0.2x\\right]_{0}^{1} = 0.5 + 0.2 = ${r(p3Fy02)}`,
+          explanation: 'Integrate out y for f_X(0.2) and integrate out x for f_Y(0.2).',
+        },
+        {
+          title: '4. Multiply Marginals & Compare with Joint PDF',
+          latex: `f_X(0.2)\\cdot f_Y(0.2) = ${r(p3Fx02)} \\times ${r(p3Fy02)} = ${r(p3Prod02)} \\ne f(0.2, 0.2) = 0.40`,
+          explanation: `The marginal product 0.49 differs from 0.40 by 0.09 (max grid error across [0,1]×[0,1] is ${r(p3Check.value.maxError)}).`,
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `f_X(0.2)f_Y(0.2) = ${r(p3Prod02)} \\quad (\\text{Independent} = ${p3Check.value.isIndependent})`,
+          explanation: 'Because f_X(0.2)f_Y(0.2) = 0.49 ≠ f(0.2, 0.2) = 0.40, X and Y are stochastically dependent.',
           highlight: true,
         },
       ],
@@ -197,14 +252,29 @@ export const t08: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Independence Check',
-          latex: `f_X(x) = 2x, \\; f_Y(y) = 3y^2 \\implies f_X(x)f_Y(y) = 6xy^2 = f(x,y) \\; (\\text{max err } = ${p4Check.value.maxError.toExponential(2)})`,
-          explanation: 'X and Y are independent.',
+          title: '1. Given Joint PDF & Event Region',
+          latex: `f(x,y) = 6xy^2 \\; \\text{on } [0,1]\\times[0,1]; \\quad A = \\{0 \\le X \\le 0.5, \\; 0 \\le Y \\le 0.5\\}`,
+          explanation: 'Identify the joint PDF on the unit square and the rectangular event region [0, 0.5] × [0, 0.5].',
         },
         {
-          title: '2. Joint Probability',
-          latex: `P(0 \\le X \\le 0.5, 0 \\le Y \\le 0.5) = \\int_{0}^{0.5} \\int_{0}^{0.5} 6xy^2\\,dy\\,dx = ${r(p4Prob)}`,
-          explanation: 'Equals P(X ≤ 0.5) · P(Y ≤ 0.5) = 0.25 × 0.125 = 0.03125.',
+          title: '2. Marginalization & Independence Formula',
+          latex: `f_X(x) = \\int_{0}^{1} 6xy^2\\,dy = 6x\\left[\\frac{y^3}{3}\\right]_{0}^{1} = 2x, \\quad f_Y(y) = \\int_{0}^{1} 6xy^2\\,dx = 6y^2\\left[\\frac{x^2}{2}\\right]_{0}^{1} = 3y^2`,
+          explanation: `Since f_X(x)f_Y(y) = (2x)(3y²) = 6xy² = f(x,y) on [0,1]×[0,1] (max grid error = ${p4Check.value.maxError.toExponential(2)}), X and Y are independent.`,
+        },
+        {
+          title: '3. Substitute into Joint Probability Integral',
+          latex: `P(0 \\le X \\le 0.5, 0 \\le Y \\le 0.5) = \\left(\\int_{0}^{0.5} 2x\\,dx\\right) \\left(\\int_{0}^{0.5} 3y^2\\,dy\\right)`,
+          explanation: 'By independence, the double integral over [0, 0.5] × [0, 0.5] factors into P(0 ≤ X ≤ 0.5) · P(0 ≤ Y ≤ 0.5).',
+        },
+        {
+          title: '4. Intermediate Arithmetic',
+          latex: `P(0 \\le X \\le 0.5) = \\left[x^2\\right]_{0}^{0.5} = 0.25, \\quad P(0 \\le Y \\le 0.5) = \\left[y^3\\right]_{0}^{0.5} = 0.125 \\implies 0.25 \\times 0.125 = 0.03125`,
+          explanation: 'Evaluate each 1D integral and multiply: 0.25 × 0.125 = 0.03125 (matching 2D Simpson integration).',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `P(0 \\le X \\le 0.5, \\; 0 \\le Y \\le 0.5) = ${r(p4Prob)}`,
+          explanation: 'There is a 3.13% probability that both X and Y fall in [0, 0.5].',
           highlight: true,
         },
       ],
@@ -224,10 +294,29 @@ export const t08: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: 'Integrate over Triangular Support',
-          latex: `f_X(0.5) = \\int_{0.5}^{1} 8(0.5)y\\,dy = \\left[2y^2\\right]_{0.5}^{1} = ${r(p5Fx05)}`,
-          explanation:
-            'Because the support limits depend on x (x ≤ y ≤ 1), X and Y are NOT independent even though 8xy looks factorable.',
+          title: '1. Given Joint PDF & Triangular Support',
+          latex: `f(x,y) = 8xy \\quad \\text{for } 0 \\le x \\le y \\le 1`,
+          explanation: 'Note that the support is NOT a rectangle: for any fixed x ∈ [0, 1], y only varies from x to 1.',
+        },
+        {
+          title: '2. Marginal PDF Formula with Coupled Limits',
+          latex: `f_X(x) = \\int_{x}^{1} f(x,y)\\,dy = \\int_{x}^{1} 8xy\\,dy`,
+          explanation: 'Integrate over the active y-interval [x, 1] rather than [0, 1], because f(x,y) = 0 when y < x.',
+        },
+        {
+          title: '3. Full Numerical Substitution at x = 0.5',
+          latex: `f_X(0.5) = \\int_{0.5}^{1} 8(0.5)y\\,dy = \\int_{0.5}^{1} 4y\\,dy`,
+          explanation: 'Substitute x = 0.5 into both the integrand 8xy and the lower integration limit y = x = 0.5.',
+        },
+        {
+          title: '4. Evaluate Antiderivative & Limits',
+          latex: `f_X(0.5) = \\left[2y^2\\right]_{0.5}^{1} = 2(1)^2 - 2(0.5)^2 = 2(1 - 0.25) = 2(0.75) = 1.5`,
+          explanation: 'Compute 2(1) - 2(0.25) = 2 - 0.5 = 1.5 (also f_X(x) = 4x(1 - x²) in general).',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `f_X(0.5) = ${r(p5Fx05)}`,
+          explanation: 'Even though 8xy looks factorable, the triangular domain 0 ≤ x ≤ y ≤ 1 couples the limits, so X and Y are dependent.',
           highlight: true,
         },
       ],
@@ -247,14 +336,29 @@ export const t08: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Independence Verification',
-          latex: `f_X(x) = e^{-x}, \\; f_Y(y) = e^{-y} \\implies f_X(x)f_Y(y) = e^{-(x+y)} \\; (\\text{max err } = ${p6Check.value.maxError.toExponential(2)})`,
-          explanation: 'X and Y are independent Exponential(1) random variables.',
+          title: '1. Given Joint PDF & Support',
+          latex: `f(x,y) = e^{-(x+y)} = e^{-x}e^{-y} \\quad \\text{for } x \\ge 0, \\; y \\ge 0`,
+          explanation: 'The support [0, ∞) × [0, ∞) is a product set (rectangular), and the joint density factors cleanly into g(x)h(y).',
         },
         {
-          title: '2. Joint Probability',
-          latex: `P(0 \\le X \\le 1, 0 \\le Y \\le 1) = (1 - e^{-1})^2 = ${r(p6Prob)}`,
-          explanation: 'Product of the two marginal probabilities.',
+          title: '2. Marginal PDFs & Independence Formula',
+          latex: `f_X(x) = \\int_{0}^{\\infty} e^{-(x+y)}\\,dy = e^{-x}, \\quad f_Y(y) = \\int_{0}^{\\infty} e^{-(x+y)}\\,dx = e^{-y} \\implies f_X(x)f_Y(y) = f(x,y)`,
+          explanation: `Both marginals are Exponential(1) and their product equals f(x,y) everywhere (numerical grid error = ${p6Check.value.maxError.toExponential(2)}), confirming independence.`,
+        },
+        {
+          title: '3. Substitute into Joint Probability',
+          latex: `P(0 \\le X \\le 1, \\; 0 \\le Y \\le 1) = \\left(\\int_{0}^{1} e^{-x}\\,dx\\right) \\left(\\int_{0}^{1} e^{-y}\\,dy\\right)`,
+          explanation: 'Use independence to split the 2D probability over [0, 1] × [0, 1] into the product of two identical 1D integrals.',
+        },
+        {
+          title: '4. Intermediate Arithmetic Breakdown',
+          latex: `\\int_{0}^{1} e^{-x}\\,dx = \\left[-e^{-x}\\right]_{0}^{1} = 1 - e^{-1} \\approx 1 - 0.3679 = 0.6321 \\implies (0.6321)^2 = ${r(p6Prob)}`,
+          explanation: 'Compute 1 - e^{-1} ≈ 0.63212 and square it to obtain 0.3996.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `P(0 \\le X \\le 1, \\; 0 \\le Y \\le 1) = (1 - e^{-1})^2 = ${r(p6Prob)} \\quad (\\text{Independent} = ${p6Check.value.isIndependent})`,
+          explanation: 'There is a 39.96% probability that both independent Exponential(1) variables fall in [0, 1].',
           highlight: true,
         },
       ],

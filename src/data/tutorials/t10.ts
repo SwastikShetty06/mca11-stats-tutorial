@@ -79,9 +79,29 @@ export const t10: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: 'Standardise X to Z',
-          latex: `Z = \\frac{82 - 70}{8} = \\frac{12}{8} = ${r(p1Z.value)}`,
-          explanation: 'X = 82 lies 1.5 standard deviations above the mean.',
+          title: '1. Given Normal Parameters & Value',
+          latex: `X \\sim N(\\mu = 70, \\; \\sigma^2 = 8^2), \\quad \\sigma = 8, \\quad X = 82`,
+          explanation: 'Identify the population mean μ = 70, standard deviation σ = 8, and observed value X = 82.',
+        },
+        {
+          title: '2. Standardization Formula',
+          latex: `Z = \\frac{X - \\mu}{\\sigma}`,
+          explanation: 'The Z-score measures how many standard deviations X lies above or below the mean μ.',
+        },
+        {
+          title: '3. Full Numerical Substitution',
+          latex: `Z = \\frac{82 - 70}{8}`,
+          explanation: 'Substitute X = 82, μ = 70, and σ = 8 into the Z-score formula.',
+        },
+        {
+          title: '4. Intermediate Arithmetic',
+          latex: `Z = \\frac{12}{8} = \\frac{3}{2} = 1.5`,
+          explanation: 'Subtract 82 - 70 = 12 in the numerator, then divide 12 by 8.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `Z = ${r(p1Z.value)}`,
+          explanation: 'An observation of X = 82 lies 1.5 standard deviations above the mean of 70.',
           highlight: true,
         },
       ],
@@ -101,14 +121,29 @@ export const t10: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Standardise',
-          latex: `Z = \\frac{115 - 100}{15} = 1.0`,
-          explanation: 'Convert X = 115 to Z = 1.',
+          title: '1. Given Distribution & Event',
+          latex: `X \\sim N(\\mu = 100, \\; \\sigma^2 = 225) \\implies \\sigma = \\sqrt{225} = 15, \\quad \\text{find } P(X \\le 115)`,
+          explanation: 'Extract μ = 100 and σ = √225 = 15 from N(100, 225).',
         },
         {
-          title: '2. Evaluate Φ(1)',
-          latex: `P(X \\le 115) = \\Phi(1) = ${r(p2Cdf.value)}`,
-          explanation: 'Cumulative probability up to +1 standard deviation.',
+          title: '2. Standardization & CDF Formula',
+          latex: `Z = \\frac{X - \\mu}{\\sigma}, \\qquad P(X \\le x) = \\Phi\\!\\left(\\frac{x - \\mu}{\\sigma}\\right)`,
+          explanation: 'Convert X ≤ 115 to an equivalent standard normal cumulative probability Φ(z).',
+        },
+        {
+          title: '3. Compute the Z-Score',
+          latex: `z = \\frac{115 - 100}{15} = \\frac{15}{15} = 1.0`,
+          explanation: 'Substitute X = 115, μ = 100, σ = 15 to get z = 1.0.',
+        },
+        {
+          title: '4. Standard Normal CDF Lookup',
+          latex: `\\Phi(1.0) = P(Z \\le 0) + P(0 \\le Z \\le 1.0) = 0.5000 + 0.3413 = ${r(p2Cdf.value)}`,
+          explanation: 'By symmetry around 0, Φ(0) = 0.5000; adding the standard normal table area P(0 ≤ Z ≤ 1) = 0.3413 gives 0.8413.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `P(X \\le 115) = ${r(p2Cdf.value)}`,
+          explanation: 'About 84.13% of the population has an IQ score of 115 or less.',
           highlight: true,
         },
       ],
@@ -128,14 +163,29 @@ export const t10: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Standardise Endpoints',
-          latex: `z_1 = \\frac{45 - 50}{10} = -0.5, \\qquad z_2 = \\frac{65 - 50}{10} = 1.5`,
-          explanation: 'Map [45, 65] to [-0.5, 1.5].',
+          title: '1. Given Normal Parameters & Interval',
+          latex: `X \\sim N(\\mu = 50, \\; \\sigma = 10), \\quad \\text{find } P(45 \\le X \\le 65)`,
+          explanation: 'Identify μ = 50 ms, σ = 10 ms, and the two-sided interval [45, 65].',
         },
         {
-          title: '2. Compute Interval Probability',
-          latex: `P(-0.5 \\le Z \\le 1.5) = \\Phi(1.5) - \\Phi(-0.5) = ${r(p3Interval.value)}`,
-          explanation: 'Area under the normal curve between z₁ and z₂.',
+          title: '2. Interval Probability Formula',
+          latex: `P(a \\le X \\le b) = \\Phi(z_2) - \\Phi(z_1), \\quad z_1 = \\frac{a - \\mu}{\\sigma}, \\; z_2 = \\frac{b - \\mu}{\\sigma}`,
+          explanation: 'Standardize both endpoints and subtract the lower CDF from the upper CDF.',
+        },
+        {
+          title: '3. Full Numerical Substitution',
+          latex: `z_1 = \\frac{45 - 50}{10} = \\frac{-5}{10} = -0.5, \\qquad z_2 = \\frac{65 - 50}{10} = \\frac{15}{10} = 1.5`,
+          explanation: 'Map X = 45 to z₁ = -0.5 and X = 65 to z₂ = 1.5.',
+        },
+        {
+          title: '4. CDF Lookup & Arithmetic Breakdown',
+          latex: `\\Phi(1.5) = ${r(normalCDF(1.5, 0, 1).value)}, \\; \\Phi(-0.5) = 1 - \\Phi(0.5) = ${r(normalCDF(-0.5, 0, 1).value)} \\implies ${r(normalCDF(1.5, 0, 1).value)} - ${r(normalCDF(-0.5, 0, 1).value)} = ${r(p3Interval.value)}`,
+          explanation: 'Equivalently, P(0 ≤ Z ≤ 0.5) + P(0 ≤ Z ≤ 1.5) = 0.1915 + 0.4332 = 0.6247.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `P(45 \\le X \\le 65) = ${r(p3Interval.value)}`,
+          explanation: 'About 62.47% of server response times fall between 45 ms and 65 ms.',
           highlight: true,
         },
       ],
@@ -155,14 +205,29 @@ export const t10: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Standardise',
-          latex: `Z = \\frac{560 - 500}{40} = 1.5`,
-          explanation: 'Compute the Z-score.',
+          title: '1. Given Distribution & Upper-Tail Event',
+          latex: `X \\sim N(\\mu = 500, \\; \\sigma = 40), \\quad \\text{find } P(X > 560)`,
+          explanation: 'Identify μ = 500, σ = 40, and the upper-tail threshold X = 560.',
         },
         {
-          title: '2. Upper Tail',
-          latex: `P(X > 560) = 1 - \\Phi(1.5) = ${r(p4Tail)}`,
-          explanation: 'About 6.68% of students score above 560.',
+          title: '2. Upper-Tail Complement Formula',
+          latex: `P(X > x) = 1 - P(X \\le x) = 1 - \\Phi\\!\\left(\\frac{x - \\mu}{\\sigma}\\right)`,
+          explanation: 'Since Φ(z) gives the left-tail area P(Z ≤ z), the right-tail area is 1 - Φ(z).',
+        },
+        {
+          title: '3. Compute the Z-Score',
+          latex: `z = \\frac{560 - 500}{40} = \\frac{60}{40} = 1.5`,
+          explanation: 'Substitute X = 560, μ = 500, σ = 40 to get z = 1.5.',
+        },
+        {
+          title: '4. CDF Lookup & Complement Arithmetic',
+          latex: `\\Phi(1.5) = 0.5000 + 0.4332 = ${r(normalCDF(1.5, 0, 1).value)} \\implies P(Z > 1.5) = 1 - ${r(normalCDF(1.5, 0, 1).value)} = ${r(p4Tail)}`,
+          explanation: 'Subtract Φ(1.5) = 0.9332 from 1 (equivalently 0.5 - 0.4332 = 0.0668).',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `P(X > 560) = ${r(p4Tail)}`,
+          explanation: 'Approximately 6.68% of students score above 560 on SAT Math.',
           highlight: true,
         },
       ],
@@ -182,14 +247,29 @@ export const t10: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Find Critical Z for 0.95',
-          latex: `\\Phi(z) = 0.95 \\implies z = 1.6449`,
-          explanation: 'Inverse standard normal CDF at p = 0.95.',
+          title: '1. Given Distribution & Target Percentile',
+          latex: `X \\sim N(\\mu = 100, \\; \\sigma = 15), \\quad P(X \\le x) = 0.95`,
+          explanation: 'We want the 95th percentile cutoff x in hours for battery lifetimes.',
         },
         {
-          title: '2. Convert Back to X',
-          latex: `x = \\mu + z\\sigma = 100 + 1.6449(15) = ${r(p5Inv.value, 2)}\\text{ hrs}`,
-          explanation: '95% of batteries last at most this long.',
+          title: '2. Inverse Normal Transformation Formula',
+          latex: `\\Phi(z_{0.95}) = 0.95, \\qquad x = \\mu + z_{0.95}\\cdot \\sigma`,
+          explanation: 'Solve Z = (x - μ)/σ for x once the standard normal quantile z_{0.95} is found.',
+        },
+        {
+          title: '3. Inverse CDF Lookup for p = 0.95',
+          latex: `\\Phi(z) = 0.95 \\implies P(0 \\le Z \\le z) = 0.4500 \\implies z_{0.95} = ${r(normalInverseCDF(0.95, 0, 1).value)}`,
+          explanation: 'From the standard normal table, Φ(1.64) = 0.9495 and Φ(1.65) = 0.9505, giving z_{0.95} ≈ 1.6449.',
+        },
+        {
+          title: '4. Substitute & Compute x',
+          latex: `x = 100 + (${r(normalInverseCDF(0.95, 0, 1).value)})(15) = 100 + ${r(normalInverseCDF(0.95, 0, 1).value * 15, 2)} = ${r(p5Inv.value, 2)}`,
+          explanation: 'Multiply 1.6449 × 15 = 24.67 and add to the mean μ = 100.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `x = ${r(p5Inv.value, 2)}\\text{ hrs}`,
+          explanation: '95% of batteries last at most 124.67 hours (and only 5% last longer than 124.67 hours).',
           highlight: true,
         },
       ],
@@ -209,14 +289,29 @@ export const t10: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Interval Probability',
-          latex: `z_1 = -0.4167, \\; z_2 = 1.25 \\implies P(75 \\le X \\le 95) = ${r(p6Interval.value)}`,
-          explanation: 'Evaluate Φ(1.25) - Φ(-0.4167).',
+          title: '1. Given Cohort Size, Parameters & Interval',
+          latex: `N = 1000, \\quad X \\sim N(\\mu = 80, \\; \\sigma = 12), \\quad \\text{find } E[\\text{count in } 75 \\le X \\le 95]`,
+          explanation: 'Identify cohort size N = 1000, mean μ = 80, standard deviation σ = 12, and interval [75, 95].',
         },
         {
-          title: '2. Expected Student Count',
-          latex: `\\text{Expected Count} = 1000 \\times ${r(p6Interval.value)} \\approx ${p6ExpectedCount}\\text{ students}`,
-          explanation: 'Multiply probability by total cohort size N = 1000.',
+          title: '2. Expected Count Formula',
+          latex: `P(75 \\le X \\le 95) = \\Phi(z_2) - \\Phi(z_1), \\qquad \\text{Expected Count} = N \\cdot P(75 \\le X \\le 95)`,
+          explanation: 'Find the probability of a score falling in [75, 95], then multiply by N = 1000.',
+        },
+        {
+          title: '3. Standardize Both Endpoints',
+          latex: `z_1 = \\frac{75 - 80}{12} = \\frac{-5}{12} = ${r(-5 / 12)}, \\qquad z_2 = \\frac{95 - 80}{12} = \\frac{15}{12} = 1.25`,
+          explanation: 'Convert X = 75 to z₁ ≈ -0.4167 and X = 95 to z₂ = 1.25.',
+        },
+        {
+          title: '4. CDF Lookup & Interval Probability',
+          latex: `\\Phi(1.25) = ${r(normalCDF(1.25, 0, 1).value)}, \\; \\Phi(-0.4167) = ${r(normalCDF(-5 / 12, 0, 1).value)} \\implies P = ${r(normalCDF(1.25, 0, 1).value)} - ${r(normalCDF(-5 / 12, 0, 1).value)} = ${r(p6Interval.value)}`,
+          explanation: 'Subtract Φ(-0.4167) ≈ 0.3385 from Φ(1.25) ≈ 0.8944 to get P(75 ≤ X ≤ 95) = 0.5559.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `\\text{Expected Count} = 1000 \\times ${r(p6Interval.value)} = ${r(1000 * p6Interval.value, 1)} \\approx ${p6ExpectedCount}\\text{ students}`,
+          explanation: 'Out of 1000 students, approximately 556 students are expected to score between 75 and 95.',
           highlight: true,
         },
       ],

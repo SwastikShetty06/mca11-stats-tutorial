@@ -94,8 +94,31 @@
   margin-right: 6px;
 }
 
+.solutionToggleRow {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+.solutionToggleBtn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.solutionToggleBtn:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
 .solutionBox {
-  margin-top: 16px;
+  margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
 }

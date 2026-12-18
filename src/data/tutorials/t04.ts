@@ -127,11 +127,34 @@ export const t04: TutorialLab = {
         'b_{yx} = S_xy / S_xx.',
         'S_xx = 50 for X = [1, 2, 3, 4, 5].',
       ],
-      fullSolutionSteps: p1Reg.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Given Paired Data & Means',
+          latex: `X = [${p1X.join(', ')}], \\; Y = [${p1Y.join(', ')}], \\; n = 5, \\; \\bar{x} = \\frac{15}{5} = 3, \\; \\bar{y} = \\frac{125}{5} = 25`,
+          explanation: 'List the n = 5 paired observations and compute sample means x_bar = 3 and y_bar = 25.',
+        },
+        {
+          title: 'Regression Coefficient b_{yx} Formula',
+          latex: `b_{yx} = \\frac{S_{xy}}{S_{xx}} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum x^2 - (\\sum x)^2}`,
+          explanation: 'The slope of the least-squares regression line of Y on X minimizes vertical squared residuals sum((y_i - y_hat_i)^2).',
+        },
+        {
+          title: 'Table Sums Breakdown',
+          latex: `\\sum x = 15,\\; \\sum y = 125,\\; \\sum x^2 = 55,\\; \\sum xy = 12 + 38 + 75 + 124 + 190 = 439`,
+          explanation: 'Compute x^2 = [1, 4, 9, 16, 25] (sum 55) and xy = [12, 38, 75, 124, 190] (sum 439).',
+        },
+        {
+          title: 'Numerator S_{xy} & Denominator S_{xx}',
+          latex: `S_{xy} = 5(439) - 15(125) = 2195 - 1875 = 320, \\qquad S_{xx} = 5(55) - 15^2 = 275 - 225 = 50`,
+          explanation: 'Evaluate S_xy = 320 and S_xx = 50, then divide: b_yx = 320 / 50.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `b_{yx} = ${fmt(p1Reg.value.byx)}`,
+          explanation: `b_{yx} = ${fmt(p1Reg.value.byx)}, meaning Y increases by ${fmt(p1Reg.value.byx)} units on average for each 1-unit increase in X.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'regression-byx',
     },
@@ -147,11 +170,31 @@ export const t04: TutorialLab = {
         'Check that your prediction is slightly above Y(5) = 30.',
       ],
       fullSolutionSteps: [
-        ...p2Reg.steps.map((s) => ({ title: s.label, latex: s.latex, explanation: s.note })),
         {
-          title: 'Estimate Y at X = 6',
-          latex: `\\hat{y}(6) = ${fmt(p2Reg.value.byx)}(6) + ${fmt(p2Reg.value.interceptYonX)} = ${fmt(p2PredY)}`,
-          explanation: 'Evaluated the fitted Y on X regression line at X = 6.',
+          title: 'Given Paired Data & Means',
+          latex: `X = [${p2X.join(', ')}], \\; Y = [${p2Y.join(', ')}], \\; n = 5, \\; \\bar{x} = \\frac{15}{5} = 3, \\; \\bar{y} = \\frac{98}{5} = 19.6`,
+          explanation: 'Compute the sample means x_bar = 3 and y_bar = 19.6 from sum(x) = 15 and sum(y) = 98.',
+        },
+        {
+          title: 'Regression Line Y on X Formula',
+          latex: `\\hat{y} = b_{yx}x + a, \\qquad b_{yx} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum x^2 - (\\sum x)^2}, \\qquad a = \\bar{y} - b_{yx}\\bar{x}`,
+          explanation: 'Use the Y on X regression line because we are predicting Y from a given X = 6.',
+        },
+        {
+          title: 'Table Sums, Slope & Intercept',
+          latex: `\\sum x^2 = 55,\\; \\sum xy = 343 \\implies S_{xy} = 5(343) - 15(98) = 245,\\; S_{xx} = 50 \\implies b_{yx} = \\frac{245}{50} = 4.9`,
+          explanation: 'Compute xy = [10, 30, 57, 96, 150] (sum 343), giving S_xy = 245 and b_yx = 4.9. Intercept a = 19.6 - 4.9(3) = 4.9.',
+        },
+        {
+          title: 'Fitted Equation & Substitution at X = 6',
+          latex: `${p2Reg.value.lineYonX} \\implies \\hat{y}(6) = ${fmt(p2Reg.value.byx)}(6) + ${fmt(p2Reg.value.interceptYonX)} = 29.4 + 4.9`,
+          explanation: 'Substitute X = 6 into the fitted regression line y = 4.9x + 4.9.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `\\hat{y}(6) = ${fmt(p2PredY)}`,
+          explanation: `The estimated value of Y at X = 6 is ${fmt(p2PredY)}, consistent with the upward trend from Y(5) = 30.`,
+          highlight: true,
         },
       ],
       sourceTag: 'extra',
@@ -169,11 +212,31 @@ export const t04: TutorialLab = {
         `Use x - x_bar = b_{xy}(y - y_bar) and substitute y = 60.`,
       ],
       fullSolutionSteps: [
-        ...p3Reg.steps.map((s) => ({ title: s.label, latex: s.latex, explanation: s.note })),
         {
-          title: 'Estimate X at Y = 60',
-          latex: `\\hat{x}(60) = ${fmt(p3Reg.value.bxy)}(60) + ${fmt(p3Reg.value.interceptXonY)} = ${fmt(p3PredX)}`,
-          explanation: 'Evaluated the fitted X on Y regression line at Y = 60.',
+          title: 'Given Paired Data & Means',
+          latex: `X = [${p3X.join(', ')}], \\; Y = [${p3Y.join(', ')}], \\; n = 5, \\; \\bar{x} = \\frac{150}{5} = 30, \\; \\bar{y} = \\frac{240}{5} = 48`,
+          explanation: 'Compute sample means x_bar = 30 and y_bar = 48.',
+        },
+        {
+          title: 'Regression Line X on Y Formula',
+          latex: `\\hat{x} - \\bar{x} = b_{xy}(y - \\bar{y}), \\qquad b_{xy} = \\frac{S_{xy}}{S_{yy}} = \\frac{n\\sum xy - (\\sum x)(\\sum y)}{n\\sum y^2 - (\\sum y)^2}`,
+          explanation: 'To predict X from Y = 60, we must fit X on Y (minimizing horizontal squared errors in X).',
+        },
+        {
+          title: 'Table Sums & Slope b_{xy}',
+          latex: `\\sum y^2 = 13186,\\; \\sum xy = 8490 \\implies S_{xy} = 5(8490) - 150(240) = 6450,\\; S_{yy} = 5(13186) - 240^2 = 8330`,
+          explanation: 'S_xy = 42450 - 36000 = 6450 and S_yy = 65930 - 57600 = 8330, so b_xy = 6450 / 8330 = 0.7743.',
+        },
+        {
+          title: 'Fitted Equation & Substitution at Y = 60',
+          latex: `${p3Reg.value.lineXonY} \\implies \\hat{x}(60) = ${fmt(p3Reg.value.bxy)}(60) + (${fmt(p3Reg.value.interceptXonY)}) = 30 + 0.7743(60 - 48)`,
+          explanation: 'Evaluate x_hat(60) = 30 + 0.77431 * 12 = 30 + 9.2917.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `\\hat{x}(60) = ${fmt(p3PredX)}`,
+          explanation: `At Y = 60, the estimated value of X is ${fmt(p3PredX)}.`,
+          highlight: true,
         },
       ],
       sourceTag: 'extra',
@@ -190,11 +253,34 @@ export const t04: TutorialLab = {
         'Compute predicted values y_hat_i for each x_i and residuals e_i = y_i - y_hat_i.',
         'Square each residual and sum them.',
       ],
-      fullSolutionSteps: p4Reg.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Given Data, Means & Table Sums',
+          latex: `\\bar{x} = \\frac{30}{5} = 6,\\; \\bar{y} = \\frac{140}{5} = 28,\\; \\sum x^2 = 220,\\; \\sum xy = 968`,
+          explanation: 'Compute means x_bar = 6, y_bar = 28, sum(x^2) = 220, and sum(xy) = 968 across the 5 pairs.',
+        },
+        {
+          title: 'Fit Least-Squares Line Y on X',
+          latex: `b_{yx} = \\frac{5(968) - 30(140)}{5(220) - 30^2} = \\frac{640}{200} = 3.2, \\quad a = 28 - 3.2(6) = 8.8 \\implies ${p4Reg.value.lineYonX}`,
+          explanation: 'Find slope b_yx = 3.2 and intercept a = 8.8, giving y_hat = 3.2x + 8.8.',
+        },
+        {
+          title: 'Predicted Values & Residuals e_i = y_i - \\hat{y}_i',
+          latex: `\\hat{y} = [15.2,\\, 21.6,\\, 28.0,\\, 34.4,\\, 40.8] \\implies e_i = [-0.2,\\, 0.4,\\, -1.0,\\, 1.6,\\, -0.8]`,
+          explanation: 'Evaluate y_hat_i = 3.2x_i + 8.8 at x = 2, 4, 6, 8, 10 and subtract from observed y_i = [15, 22, 27, 36, 40].',
+        },
+        {
+          title: 'Squared Residuals Summation',
+          latex: `SSE = \\sum_{i=1}^{5} e_i^2 = (-0.2)^2 + 0.4^2 + (-1.0)^2 + 1.6^2 + (-0.8)^2 = 0.04 + 0.16 + 1.00 + 2.56 + 0.64`,
+          explanation: 'Square each residual and sum all 5 squared errors.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `SSE = ${fmt(p4Reg.value.sse, 3)}`,
+          explanation: `The Sum of Squared Errors is SSE = ${fmt(p4Reg.value.sse, 3)}, confirming a very tight linear fit.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'regression-sse',
     },
@@ -210,11 +296,34 @@ export const t04: TutorialLab = {
         'Swap: Eq 2 is Y on X (b_{yx} = 4/5 = 0.8) and Eq 1 is X on Y (b_{xy} = 2/5 = 0.4).',
         'Compute r = +sqrt(0.8 * 0.4).',
       ],
-      fullSolutionSteps: p5Id.steps.map((s) => ({
-        title: s.label,
-        latex: s.latex,
-        explanation: s.note,
-      })),
+      fullSolutionSteps: [
+        {
+          title: 'Given Linear Equations',
+          latex: `\\text{Eq 1: } 5x - 2y - 11 = 0, \\qquad \\text{Eq 2: } 4x - 5y + 5 = 0`,
+          explanation: 'One equation is the regression of Y on X and the other is X on Y; we must determine which is which.',
+        },
+        {
+          title: 'Test Initial Assignment (Eq 1 as Y on X)',
+          latex: `b_{yx}^{(1)} = \\frac{5}{2} = 2.5, \\quad b_{xy}^{(1)} = \\frac{5}{4} = 1.25 \\implies b_{yx}^{(1)} \\cdot b_{xy}^{(1)} = 3.125 > 1 \\;(\\text{Invalid!})`,
+          explanation: 'Since r^2 = b_yx * b_xy cannot exceed 1, Eq 1 cannot be Y on X and Eq 2 cannot be X on Y.',
+        },
+        {
+          title: 'Swap Assignment (Eq 2 as Y on X, Eq 1 as X on Y)',
+          latex: `\\text{Eq 2: } y = \\frac{4}{5}x + 1 \\implies b_{yx} = 0.8; \\qquad \\text{Eq 1: } x = \\frac{2}{5}y + \\frac{11}{5} \\implies b_{xy} = 0.4`,
+          explanation: 'Reversing the roles yields slopes b_yx = 0.8 and b_xy = 0.4.',
+        },
+        {
+          title: 'Verify Product & Compute r',
+          latex: `b_{yx} \\cdot b_{xy} = 0.8 \\times 0.4 = 0.32 \\le 1 \\implies r = +\\sqrt{0.32}`,
+          explanation: 'Product 0.32 <= 1 is valid; take the positive square root because both slopes are positive.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `r = ${fmt(p5Id.value.r, 4)} \\quad (\\text{Y on X: Eq 2, X on Y: Eq 1})`,
+          explanation: `Eq 2 (4x - 5y + 5 = 0) is Y on X, Eq 1 (5x - 2y - 11 = 0) is X on Y, and r = ${fmt(p5Id.value.r, 4)}.`,
+          highlight: true,
+        },
+      ],
       sourceTag: 'extra',
       generatorKey: 'identify-regression-lines',
     },
@@ -231,11 +340,31 @@ export const t04: TutorialLab = {
         'Solve for sigma_y = (b_{yx} * sigma_x) / r.',
       ],
       fullSolutionSteps: [
-        ...p6Id.steps.map((s) => ({ title: s.label, latex: s.latex, explanation: s.note })),
         {
-          title: 'Compute sigma_y',
-          latex: `\\sigma_y = \\frac{b_{yx} \\cdot \\sigma_x}{r} = \\frac{${fmt(p6Id.value.byx)} \\times ${p6SigmaX}}{${fmt(p6Id.value.r)}} = ${fmt(p6SigmaY)}`,
-          explanation: 'Solved b_yx = r * (sigma_y / sigma_x) for sigma_y.',
+          title: 'Given Regression Equations & \\sigma_x',
+          latex: `\\text{Eq 1: } 3x - 4y + 10 = 0, \\qquad \\text{Eq 2: } 12x - 5y - 55 = 0, \\qquad \\sigma_x = 4`,
+          explanation: 'Identify the two regression lines first so we know b_yx and r, then solve for sigma_y.',
+        },
+        {
+          title: 'Identify Y on X and X on Y',
+          latex: `\\text{Eq 1 (Y on X): } b_{yx} = \\frac{3}{4} = 0.75; \\qquad \\text{Eq 2 (X on Y): } b_{xy} = \\frac{5}{12} \\approx 0.4167`,
+          explanation: 'Check product: (3/4)(5/12) = 15/48 = 5/16 = 0.3125 <= 1, so Eq 1 is Y on X and Eq 2 is X on Y.',
+        },
+        {
+          title: 'Compute Correlation Coefficient r',
+          latex: `r = +\\sqrt{b_{yx} \\cdot b_{xy}} = \\sqrt{\\frac{5}{16}} = \\frac{\\sqrt{5}}{4} = ${fmt(p6Id.value.r, 4)}`,
+          explanation: 'Both slopes are positive, so r is the positive square root of 0.3125.',
+        },
+        {
+          title: 'Solve for \\sigma_y Using Slope Identity',
+          latex: `b_{yx} = r \\frac{\\sigma_y}{\\sigma_x} \\implies \\sigma_y = \\frac{b_{yx} \\cdot \\sigma_x}{r} = \\frac{0.75 \\times 4}{${fmt(p6Id.value.r, 4)}} = \\frac{3}{${fmt(p6Id.value.r, 4)}}`,
+          explanation: 'Rearrange b_yx = r * (sigma_y / sigma_x) to isolate sigma_y and substitute b_yx = 0.75, sigma_x = 4, and r = 0.5590.',
+        },
+        {
+          title: 'Final Answer & Interpretation',
+          latex: `\\sigma_y = ${fmt(p6SigmaY, 3)}`,
+          explanation: `The standard deviation of Y is sigma_y = ${fmt(p6SigmaY, 3)}.`,
+          highlight: true,
         },
       ],
       sourceTag: 'extra',

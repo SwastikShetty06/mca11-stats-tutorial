@@ -170,9 +170,29 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute npq',
-                  latex: `\\sigma^2 = npq = 20(0.3)(0.7) = ${r(p51Easy.value.variance)}`,
-                  explanation: 'Direct application of Binomial variance.',
+                  title: '1. Identify distribution & parameters',
+                  latex: 'X \\sim B(n, p) \\implies n = 20, \\quad p = 0.3, \\quad q = 1 - p = 1 - 0.3 = 0.7',
+                  explanation: 'Extract the number of trials n, success probability p, and failure probability q = 1 - p.',
+                },
+                {
+                  title: '2. State Binomial variance formula',
+                  latex: '\\sigma^2 = \\text{Var}(X) = npq',
+                  explanation: 'The variance of a Binomial random variable equals n times p times q.',
+                },
+                {
+                  title: '3. Substitute values',
+                  latex: '\\sigma^2 = 20 \\times 0.3 \\times 0.7',
+                  explanation: 'Plug n = 20, p = 0.3, and q = 0.7 into the variance formula.',
+                },
+                {
+                  title: '4. Intermediate arithmetic',
+                  latex: 'np = 20 \\times 0.3 = 6, \\qquad \\sigma^2 = 6 \\times 0.7 = 4.2',
+                  explanation: 'First compute the mean np = 6, then multiply by q = 0.7.',
+                },
+                {
+                  title: '5. Final answer & interpretation',
+                  latex: `\\sigma^2 = ${r(p51Easy.value.variance)}`,
+                  explanation: `The variance of X ~ B(20, 0.3) is ${r(p51Easy.value.variance)}, which is strictly less than the mean (6) as expected for Binomial distributions.`,
                   highlight: true,
                 },
               ],
@@ -191,9 +211,29 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Evaluate Binomial PMF',
-                  latex: `P(X = 4) = \\binom{6}{4}(0.5)^4(0.5)^2 = 15 \\times \\frac{1}{64} = ${r(p51Med.value)}`,
-                  explanation: 'Exact probability of 4 heads in 6 tosses.',
+                  title: '1. Identify distribution & parameters',
+                  latex: 'X \\sim B(6, 0.5) \\implies n = 6, \\; r = 4, \\; p = 0.5, \\; q = 1 - 0.5 = 0.5',
+                  explanation: 'Each toss is an independent Bernoulli trial with p = q = 0.5, and we want r = 4 successes.',
+                },
+                {
+                  title: '2. State Binomial PMF formula',
+                  latex: 'P(X = r) = \\binom{n}{r} p^r q^{n-r}',
+                  explanation: 'Probability of getting exactly r successes in n independent trials.',
+                },
+                {
+                  title: '3. Substitute values',
+                  latex: 'P(X = 4) = \\binom{6}{4} (0.5)^4 (0.5)^{6-4} = \\binom{6}{4} (0.5)^4 (0.5)^2',
+                  explanation: 'Substitute n = 6, r = 4, p = 0.5, and q = 0.5.',
+                },
+                {
+                  title: '4. Intermediate arithmetic',
+                  latex: '\\binom{6}{4} = \\frac{6!}{4!\\,2!} = \\frac{6 \\times 5}{2} = 15, \\quad (0.5)^4 = 0.0625, \\quad (0.5)^2 = 0.25 \\implies (0.5)^6 = \\frac{1}{64} = 0.015625',
+                  explanation: 'Compute the combination coefficient 6C4 = 15 and the combined power (0.5)^6 = 1/64.',
+                },
+                {
+                  title: '5. Final answer & conclusion',
+                  latex: `P(X = 4) = 15 \\times \\frac{1}{64} = \\frac{15}{64} = ${r(p51Med.value)}`,
+                  explanation: `There is a ${r(p51Med.value * 100, 2)}% probability of getting exactly 4 heads in 6 fair coin tosses.`,
                   highlight: true,
                 },
               ],
@@ -212,9 +252,34 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply complement rule',
-                  latex: `P(X \\ge 2) = 1 - [P(X=0) + P(X=1)] = 1 - ${r(binomialCDF(4, 0.2, 1).value)} = ${r(p51Exam)}`,
-                  explanation: 'Complement avoids summing r = 2, 3, 4.',
+                  title: '1. Identify distribution & parameters',
+                  latex: 'X \\sim B(4, 0.2) \\implies n = 4, \\; p = 0.2, \\; q = 1 - 0.2 = 0.8',
+                  explanation: 'X counts the number of failing microservices out of n = 4.',
+                },
+                {
+                  title: '2. State Binomial PMF & complement rule',
+                  latex: 'P(X \\ge 2) = 1 - P(X \\le 1) = 1 - [P(X = 0) + P(X = 1)], \\quad P(X=r) = \\binom{n}{r}p^r q^{n-r}',
+                  explanation: 'Using the complement avoids computing three separate terms (r = 2, 3, 4).',
+                },
+                {
+                  title: '3. Compute P(X = 0)',
+                  latex: `P(X = 0) = \\binom{4}{0}(0.2)^0(0.8)^4 = 1 \\times 1 \\times 0.4096 = ${r(binomialPMF(4, 0.2, 0).value)}`,
+                  explanation: 'Probability that zero microservices fail.',
+                },
+                {
+                  title: '4. Compute P(X = 1)',
+                  latex: `P(X = 1) = \\binom{4}{1}(0.2)^1(0.8)^3 = 4 \\times 0.2 \\times 0.512 = ${r(binomialPMF(4, 0.2, 1).value)}`,
+                  explanation: 'Probability that exactly one microservice fails.',
+                },
+                {
+                  title: '5. Sum for P(X ≤ 1)',
+                  latex: `P(X \\le 1) = ${r(binomialPMF(4, 0.2, 0).value)} + ${r(binomialPMF(4, 0.2, 1).value)} = ${r(binomialCDF(4, 0.2, 1).value)}`,
+                  explanation: 'Combine P(X = 0) and P(X = 1) to get P(X ≤ 1).',
+                },
+                {
+                  title: '6. Final answer & conclusion',
+                  latex: `P(X \\ge 2) = 1 - ${r(binomialCDF(4, 0.2, 1).value)} = ${r(p51Exam)}`,
+                  explanation: `There is an ${r(p51Exam * 100, 2)}% chance that at least 2 of the 4 microservices fail during the stress test.`,
                   highlight: true,
                 },
               ],
@@ -377,9 +442,24 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Poisson Variance',
-                  latex: `\\text{Var}(X) = \\lambda = ${r(p52Easy.value.variance)}`,
-                  explanation: 'In a Poisson distribution, Mean = Variance = λ.',
+                  title: '1. Identify distribution & parameter',
+                  latex: 'X \\sim \\text{Poisson}(\\lambda) \\quad \\text{with } \\lambda = 4.5',
+                  explanation: 'The Poisson distribution is parameterized by a single rate parameter λ = 4.5.',
+                },
+                {
+                  title: '2. State Poisson Mean & Variance property',
+                  latex: '\\text{Mean } (\\mu) = \\lambda, \\qquad \\text{Variance } (\\sigma^2) = \\lambda',
+                  explanation: 'A defining property of the Poisson distribution is that its mean and variance are equal.',
+                },
+                {
+                  title: '3. Substitute λ = 4.5',
+                  latex: '\\text{Var}(X) = \\lambda = 4.5, \\qquad \\sigma = \\sqrt{4.5} \\approx 2.1213',
+                  explanation: 'Directly substitute λ = 4.5 (no extra calculation needed for variance).',
+                },
+                {
+                  title: '4. Final answer & conclusion',
+                  latex: `\\text{Var}(X) = ${r(p52Easy.value.variance)}`,
+                  explanation: `The variance of X ~ Poisson(4.5) is ${r(p52Easy.value.variance)}, identical to its mean.`,
                   highlight: true,
                 },
               ],
@@ -398,9 +478,29 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Evaluate Poisson PMF',
-                  latex: `P(X = 3) = \\frac{e^{-2} \\cdot 2^3}{3!} = \\frac{8e^{-2}}{6} = ${r(p52Med.value)}`,
-                  explanation: 'Exact probability for r = 3.',
+                  title: '1. Identify distribution & parameters',
+                  latex: 'X \\sim \\text{Poisson}(\\lambda = 2), \\quad r = 3',
+                  explanation: 'We model daily timeouts with rate λ = 2 and want the probability of exactly r = 3 timeouts.',
+                },
+                {
+                  title: '2. State Poisson PMF formula',
+                  latex: 'P(X = r) = \\frac{e^{-\\lambda} \\lambda^r}{r!}',
+                  explanation: 'Standard probability mass function for a Poisson random variable.',
+                },
+                {
+                  title: '3. Substitute λ = 2 and r = 3',
+                  latex: 'P(X = 3) = \\frac{e^{-2} \\cdot 2^3}{3!}',
+                  explanation: 'Plug λ = 2 and r = 3 into the PMF.',
+                },
+                {
+                  title: '4. Intermediate arithmetic',
+                  latex: 'e^{-2} \\approx 0.1353, \\quad 2^3 = 8, \\quad 3! = 3 \\times 2 \\times 1 = 6 \\implies \\frac{0.1353 \\times 8}{6} = \\frac{1.0827}{6}',
+                  explanation: 'Evaluate the exponential term, numerator power, and factorial denominator.',
+                },
+                {
+                  title: '5. Final answer & conclusion',
+                  latex: `P(X = 3) = ${r(p52Med.value)}`,
+                  explanation: `There is an ${r(p52Med.value * 100, 2)}% probability of experiencing exactly 3 timeouts in a day.`,
                   highlight: true,
                 },
               ],
@@ -419,14 +519,29 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: '1. Compute λ and P(X ≤ 1)',
-                  latex: `\\lambda = np = 1.5, \\quad P(X \\le 1) = e^{-1.5}(1 + 1.5) = ${r(poissonCDF(1.5, 1).value)}`,
-                  explanation: 'Sum P(X = 0) and P(X = 1).',
+                  title: '1. Identify distribution & compute λ',
+                  latex: 'n = 100, \\; p = 0.015 \\implies \\lambda = np = 100 \\times 0.015 = 1.5, \\quad X \\sim \\text{Poisson}(1.5)',
+                  explanation: 'Since n is large and p is small, approximate Binomial(100, 0.015) with Poisson(λ = np = 1.5).',
                 },
                 {
-                  title: '2. Complement',
+                  title: '2. State Poisson PMF & complement rule',
+                  latex: 'P(X \\ge 2) = 1 - P(X \\le 1) = 1 - [P(X=0) + P(X=1)], \\quad P(X=r) = \\frac{e^{-\\lambda}\\lambda^r}{r!}',
+                  explanation: 'Subtracting P(X ≤ 1) from 1 gives the probability of 2 or more failures.',
+                },
+                {
+                  title: '3. Compute P(X = 0) and P(X = 1)',
+                  latex: `e^{-1.5} \\approx 0.2231 \\implies P(X=0) = \\frac{e^{-1.5}(1.5)^0}{0!} = ${r(poissonPMF(1.5, 0).value)}, \\quad P(X=1) = \\frac{e^{-1.5}(1.5)^1}{1!} = ${r(poissonPMF(1.5, 1).value)}`,
+                  explanation: 'Evaluate both terms using 0! = 1 and 1! = 1.',
+                },
+                {
+                  title: '4. Sum for P(X ≤ 1)',
+                  latex: `P(X \\le 1) = ${r(poissonPMF(1.5, 0).value)} + ${r(poissonPMF(1.5, 1).value)} = ${r(poissonCDF(1.5, 1).value)}`,
+                  explanation: 'Total probability of at most 1 SSD failure.',
+                },
+                {
+                  title: '5. Final answer & conclusion',
                   latex: `P(X \\ge 2) = 1 - ${r(poissonCDF(1.5, 1).value)} = ${r(p52Exam)}`,
-                  explanation: 'Probability of 2 or more SSD failures.',
+                  explanation: `There is a ${r(p52Exam * 100, 2)}% probability that 2 or more SSDs in the rack fail in a year.`,
                   highlight: true,
                 },
               ],
@@ -589,9 +704,24 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Standardize X = 85',
-                  latex: `Z = \\frac{85 - 75}{5} = ${r(p53Easy.value)}`,
-                  explanation: '85 is 2 standard deviations above the mean.',
+                  title: '1. Identify distribution & parameters',
+                  latex: 'X \\sim N(\\mu, \\sigma^2) = N(75, 25) \\implies \\mu = 75, \\; \\sigma = \\sqrt{25} = 5, \\; X = 85',
+                  explanation: 'Take the square root of variance σ² = 25 to get the standard deviation σ = 5.',
+                },
+                {
+                  title: '2. State standardization formula',
+                  latex: 'Z = \\frac{X - \\mu}{\\sigma}',
+                  explanation: 'The Z-score measures how many standard deviations X is from the mean μ.',
+                },
+                {
+                  title: '3. Substitute values',
+                  latex: 'Z = \\frac{85 - 75}{5}',
+                  explanation: 'Plug X = 85, μ = 75, and σ = 5 into the Z-score formula.',
+                },
+                {
+                  title: '4. Intermediate arithmetic & final answer',
+                  latex: `Z = \\frac{10}{5} = ${r(p53Easy.value)}`,
+                  explanation: `X = 85 has a Z-score of ${r(p53Easy.value)}, meaning it lies exactly 2 standard deviations above the mean.`,
                   highlight: true,
                 },
               ],
@@ -609,9 +739,29 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Standardize & Integrate',
-                  latex: `P(-0.5 \\le Z \\le 1.0) = \\Phi(1.0) - \\Phi(-0.5) = ${r(p53Med.value)}`,
-                  explanation: 'Area under the normal curve between 45 and 60.',
+                  title: '1. Identify distribution & parameters',
+                  latex: 'X \\sim N(\\mu = 50, \\sigma^2 = 100) \\implies \\mu = 50, \\; \\sigma = \\sqrt{100} = 10, \\; [a, b] = [45, 60]',
+                  explanation: 'Extract μ = 50 and take σ = √100 = 10.',
+                },
+                {
+                  title: '2. State standardization & interval formula',
+                  latex: 'Z = \\frac{X - \\mu}{\\sigma}, \\qquad P(a \\le X \\le b) = \\Phi(z_2) - \\Phi(z_1)',
+                  explanation: 'Convert both endpoints to standard normal Z-scores and subtract their cumulative probabilities.',
+                },
+                {
+                  title: '3. Standardize both bounds',
+                  latex: 'z_1 = \\frac{45 - 50}{10} = \\frac{-5}{10} = -0.5, \\qquad z_2 = \\frac{60 - 50}{10} = \\frac{10}{10} = 1.0',
+                  explanation: '45 is 0.5 SD below the mean and 60 is 1.0 SD above the mean.',
+                },
+                {
+                  title: '4. Look up Standard Normal CDF values',
+                  latex: `\\Phi(1.0) = ${r(normalCDF(1.0, 0, 1).value)}, \\qquad \\Phi(-0.5) = 1 - \\Phi(0.5) = ${r(normalCDF(-0.5, 0, 1).value)}`,
+                  explanation: 'Use the Z-table (and symmetry Φ(-z) = 1 - Φ(z) for negative z).',
+                },
+                {
+                  title: '5. Final answer & conclusion',
+                  latex: `P(45 \\le X \\le 60) = ${r(normalCDF(1.0, 0, 1).value)} - ${r(normalCDF(-0.5, 0, 1).value)} = ${r(p53Med.value)}`,
+                  explanation: `Approximately ${r(p53Med.value * 100, 2)}% of values fall between 45 and 60.`,
                   highlight: true,
                 },
               ],
@@ -630,9 +780,29 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Inverse Normal CDF',
-                  latex: `x = 100 + \\Phi^{-1}(0.95) \\cdot 15 = ${r(p53Exam.value, 2)}\\text{ ms}`,
-                  explanation: '95% of responses complete within this latency.',
+                  title: '1. Identify distribution & parameters',
+                  latex: 'X \\sim N(\\mu = 100, \\sigma^2 = 225) \\implies \\mu = 100, \\; \\sigma = \\sqrt{225} = 15, \\; P(X \\le x) = 0.95',
+                  explanation: 'We want the 95th percentile x where 95% of response times are ≤ x.',
+                },
+                {
+                  title: '2. State inverse-normal formula',
+                  latex: 'x = \\mu + z \\cdot \\sigma \\quad \\text{where } \\Phi(z) = 0.95',
+                  explanation: 'Unstandardize the Z-score corresponding to cumulative area 0.95.',
+                },
+                {
+                  title: '3. Look up critical Z-score',
+                  latex: `z = \\Phi^{-1}(0.95) \\approx ${r(normalInverseCDF(0.95, 0, 1).value, 4)}`,
+                  explanation: 'From the Z-table, 95% left-tail area corresponds to z ≈ 1.6449.',
+                },
+                {
+                  title: '4. Substitute & compute arithmetic',
+                  latex: `x = 100 + ${r(normalInverseCDF(0.95, 0, 1).value, 4)} \\times 15 = 100 + ${r(normalInverseCDF(0.95, 0, 1).value * 15, 2)}`,
+                  explanation: 'Multiply the Z-score by σ = 15 and add to the mean μ = 100.',
+                },
+                {
+                  title: '5. Final answer & conclusion',
+                  latex: `x = ${r(p53Exam.value, 2)}\\text{ ms}`,
+                  explanation: `95% of server responses complete within ${r(p53Exam.value, 2)} ms.`,
                   highlight: true,
                 },
               ],
@@ -787,9 +957,24 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute ±1σ area',
-                  latex: `P(-1 \\le Z \\le 1) = ${r(p54Easy.value)}`,
-                  explanation: 'Matches the 68.27% Empirical Rule benchmark.',
+                  title: '1. Identify distribution & interval',
+                  latex: 'Z \\sim N(\\mu = 0, \\sigma = 1), \\quad \\text{Interval: } [-1, 1]',
+                  explanation: 'Standard normal distribution with mean 0 and standard deviation 1.',
+                },
+                {
+                  title: '2. State CDF difference & symmetry formula',
+                  latex: 'P(-1 \\le Z \\le 1) = \\Phi(1) - \\Phi(-1), \\qquad \\Phi(-1) = 1 - \\Phi(1)',
+                  explanation: 'Area between -1 and 1 equals Φ(1) minus Φ(-1).',
+                },
+                {
+                  title: '3. Look up Standard Normal CDF values',
+                  latex: `\\Phi(1) = ${r(normalCDF(1, 0, 1).value)}, \\qquad \\Phi(-1) = 1 - ${r(normalCDF(1, 0, 1).value)} = ${r(normalCDF(-1, 0, 1).value)}`,
+                  explanation: 'Read Φ(1) from the Z-table and apply symmetry for Φ(-1).',
+                },
+                {
+                  title: '4. Final answer & Empirical Rule check',
+                  latex: `P(-1 \\le Z \\le 1) = ${r(normalCDF(1, 0, 1).value)} - ${r(normalCDF(-1, 0, 1).value)} = ${r(p54Easy.value)}`,
+                  explanation: `About ${r(p54Easy.value * 100, 2)}% of a normal distribution lies within ±1σ (matching the 68% Empirical Rule).`,
                   highlight: true,
                 },
               ],
@@ -807,9 +992,24 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Half-interval from 0 to 1.5',
-                  latex: `P(0 \\le Z \\le 1.5) = \\Phi(1.5) - 0.5 = ${r(p54Med.value)}`,
-                  explanation: 'Matches the table value used in Example 5.3.',
+                  title: '1. Identify distribution & interval',
+                  latex: 'Z \\sim N(0, 1), \\quad \\text{Interval: } [0, 1.5]',
+                  explanation: 'We want the area from the mean (z = 0) up to z = 1.5.',
+                },
+                {
+                  title: '2. State CDF difference formula',
+                  latex: 'P(0 \\le Z \\le 1.5) = \\Phi(1.5) - \\Phi(0)',
+                  explanation: 'Subtract the left-tail area at 0 from the left-tail area at 1.5.',
+                },
+                {
+                  title: '3. Look up CDF values',
+                  latex: `\\Phi(1.5) = ${r(normalCDF(1.5, 0, 1).value)}, \\qquad \\Phi(0) = 0.5000`,
+                  explanation: 'Because the standard normal curve is symmetric around 0, half of the total area (0.5) lies below 0.',
+                },
+                {
+                  title: '4. Final answer & conclusion',
+                  latex: `P(0 \\le Z \\le 1.5) = ${r(normalCDF(1.5, 0, 1).value)} - 0.5 = ${r(p54Med.value)}`,
+                  explanation: `The probability that Z falls between 0 and 1.5 is ${r(p54Med.value)} (${r(p54Med.value * 100, 2)}%).`,
                   highlight: true,
                 },
               ],
@@ -827,9 +1027,24 @@ export const module5: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Inverse CDF at 0.975',
-                  latex: `\\Phi(z) = 0.975 \\implies z = ${r(p54Exam.value, 3)}`,
-                  explanation: 'The classic 95% two-tailed critical value z = 1.96.',
+                  title: '1. Identify distribution & central area',
+                  latex: 'Z \\sim N(0, 1), \\quad P(-z \\le Z \\le z) = 0.95',
+                  explanation: 'We need the symmetric cutoff ±z that captures 95% of the standard normal distribution.',
+                },
+                {
+                  title: '2. Split remaining area into two equal tails',
+                  latex: '\\text{Total tail area } = 1 - 0.95 = 0.05 \\implies \\text{Each tail } = \\frac{0.05}{2} = 0.025',
+                  explanation: 'By symmetry, the remaining 5% is split equally between the left tail (-∞, -z) and right tail (z, +∞).',
+                },
+                {
+                  title: '3. Convert to left-tail cumulative probability',
+                  latex: '\\Phi(z) = P(Z \\le z) = 1 - 0.025 = 0.975 \\quad (\\text{equivalently } 0.5 + 0.475 = 0.975)',
+                  explanation: 'Standard Z-tables give left-tail probabilities Φ(z).',
+                },
+                {
+                  title: '4. Final answer & conclusion',
+                  latex: `z = \\Phi^{-1}(0.975) = ${r(p54Exam.value, 3)}`,
+                  explanation: `The positive critical value is z = ${r(p54Exam.value, 3)} (the classic 95% two-tailed critical value 1.96).`,
                   highlight: true,
                 },
               ],

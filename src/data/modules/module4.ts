@@ -207,9 +207,24 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Sum probabilities to 1',
-                  latex: `k + 2k + 2k + 5k = 10k = 1 \\implies k = ${r(p41Easy.value.k)}`,
-                  explanation: 'Normalize the PMF weights so total probability is 1.',
+                  title: '1. Identify Support & PMF Weights',
+                  latex: `X \\in \\{1, 2, 3, 4\\}, \\quad p(1)=k, \\; p(2)=2k, \\; p(3)=2k, \\; p(4)=5k`,
+                  explanation: 'Each probability weight is expressed as a multiple of the unknown constant k ≥ 0.',
+                },
+                {
+                  title: '2. State PMF Normalization Axiom',
+                  latex: `\\sum_{x} p(x) = 1`,
+                  explanation: 'For a valid discrete probability mass function, the sum of probabilities across all support values must equal 1.',
+                },
+                {
+                  title: '3. Substitute & Combine Like Terms',
+                  latex: `k + 2k + 2k + 5k = 1 \\implies 10k = 1`,
+                  explanation: 'Add the coefficients of k: 1 + 2 + 2 + 5 = 10.',
+                },
+                {
+                  title: '4. Solve for k & Final Answer',
+                  latex: `k = \\frac{1}{10} = ${r(p41Easy.value.k)}`,
+                  explanation: 'With k = 0.1, the PMF values are (0.1, 0.2, 0.2, 0.5), which are all non-negative and sum to 1.',
                   highlight: true,
                 },
               ],
@@ -228,9 +243,29 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute E[X]',
-                  latex: `E[X] = 0(0.5) + 1(0.3) + 2(0.15) + 3(0.05) = ${r(p41Med.value.mean)}`,
-                  explanation: 'Weighted average of retry counts.',
+                  title: '1. Identify Support & PMF',
+                  latex: `X \\in \\{0, 1, 2, 3\\}, \\quad p(0)=0.5, \\; p(1)=0.3, \\; p(2)=0.15, \\; p(3)=0.05`,
+                  explanation: 'Verify normalization: 0.5 + 0.3 + 0.15 + 0.05 = 1.0.',
+                },
+                {
+                  title: '2. State Expectation Formula',
+                  latex: `E[X] = \\sum_{i} x_i \\cdot p(x_i)`,
+                  explanation: 'The expected value is the probability-weighted sum of all possible values of X.',
+                },
+                {
+                  title: '3. Substitute Term-by-Term',
+                  latex: `E[X] = 0(0.5) + 1(0.3) + 2(0.15) + 3(0.05)`,
+                  explanation: 'Multiply each retry count x_i by its probability p(x_i).',
+                },
+                {
+                  title: '4. Compute Individual Products',
+                  latex: `E[X] = 0 + 0.30 + 0.30 + 0.15`,
+                  explanation: 'Evaluate each term before summing.',
+                },
+                {
+                  title: '5. Final Answer',
+                  latex: `E[X] = ${r(p41Med.value.mean)}`,
+                  explanation: 'An API request averages 0.75 retries in the long run.',
                   highlight: true,
                 },
               ],
@@ -249,19 +284,29 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: '1. Find k',
-                  latex: `8k = 1 \\implies k = ${r(p41ExamK.value.k)}`,
-                  explanation: 'Normalize the PMF.',
+                  title: '1. Normalize PMF to Find k',
+                  latex: `k + 2k + 2k + 3k = 8k = 1 \\implies k = ${r(p41ExamK.value.k)}, \\quad p = (0.125, 0.25, 0.25, 0.375)`,
+                  explanation: 'Solve 8k = 1 to get k = 0.125 and substitute into (k, 2k, 2k, 3k).',
                 },
                 {
-                  title: '2. Compute E[X] and E[X²]',
-                  latex: `E[X] = ${r(p41ExamEV.value.mean)}, \\quad E[X^2] = ${r(p41ExamEV.value.ex2)}`,
-                  explanation: 'Evaluate first and second moments.',
+                  title: '2. State Variance Formula',
+                  latex: `\\text{Var}(X) = E[X^2] - (E[X])^2`,
+                  explanation: 'Compute the first moment E[X] and second moment E[X²] separately, then subtract (E[X])².',
                 },
                 {
-                  title: '3. Compute Var(X)',
-                  latex: `\\text{Var}(X) = ${r(p41ExamEV.value.ex2)} - (${r(p41ExamEV.value.mean)})^2 = ${r(p41ExamEV.value.variance)}`,
-                  explanation: 'Subtract squared mean from second moment.',
+                  title: '3. Compute First Moment E[X]',
+                  latex: `E[X] = (-1)(0.125) + 0(0.25) + 1(0.25) + 2(0.375) = -0.125 + 0 + 0.25 + 0.75 = ${r(p41ExamEV.value.mean)}`,
+                  explanation: 'Weighted sum of x_i · p(x_i) gives E[X] = 0.875.',
+                },
+                {
+                  title: '4. Compute Second Moment E[X²]',
+                  latex: `E[X^2] = (-1)^2(0.125) + 0^2(0.25) + 1^2(0.25) + 2^2(0.375) = 0.125 + 0 + 0.25 + 1.5 = ${r(p41ExamEV.value.ex2)}`,
+                  explanation: 'Square each support value x_i before multiplying by p(x_i) to get E[X²] = 1.875.',
+                },
+                {
+                  title: '5. Compute Var(X) & Final Answer',
+                  latex: `\\text{Var}(X) = ${r(p41ExamEV.value.ex2)} - (${r(p41ExamEV.value.mean)})^2 = 1.875 - 0.7656 = ${r(p41ExamEV.value.variance)}`,
+                  explanation: 'Subtracting (0.875)² = 0.765625 from 1.875 yields Var(X) ≈ 1.1094.',
                   highlight: true,
                 },
               ],
@@ -424,9 +469,24 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Normalize PDF',
-                  latex: `\\int_{0}^{2} kx\\,dx = ${r(p42EasyBase)}k = 1 \\implies k = ${r(p42EasyK)}`,
-                  explanation: 'Total area under f(x) must equal 1.',
+                  title: '1. Identify PDF & Support Domain',
+                  latex: `f(x) = kx \\; \\text{for } 0 \\le x \\le 2, \\quad f(x) = 0 \\; \\text{otherwise}`,
+                  explanation: 'Only the interval [0, 2] has non-zero probability density.',
+                },
+                {
+                  title: '2. State PDF Normalization Condition',
+                  latex: `\\int_{-\\infty}^{\\infty} f(x)\\,dx = \\int_{0}^{2} kx\\,dx = 1`,
+                  explanation: 'The total area under any valid probability density function must equal 1.',
+                },
+                {
+                  title: '3. Evaluate Definite Integral',
+                  latex: `k \\int_{0}^{2} x\\,dx = k \\left[\\frac{x^2}{2}\\right]_{0}^{2} = k \\left(\\frac{4}{2} - 0\\right) = ${r(p42EasyBase)}k`,
+                  explanation: 'Integrating x from 0 to 2 yields 2.',
+                },
+                {
+                  title: '4. Solve for k & Final Answer',
+                  latex: `${r(p42EasyBase)}k = 1 \\implies k = \\frac{1}{2} = ${r(p42EasyK)}`,
+                  explanation: 'With k = 0.5, f(x) = 0.5x ≥ 0 on [0, 2] and integrates to 1.',
                   highlight: true,
                 },
               ],
@@ -444,9 +504,24 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Integrate from 0 to 0.5',
-                  latex: `P(X \\le 0.5) = \\int_{0}^{0.5} 3x^2\\,dx = ${r(p42Med.value)}`,
-                  explanation: 'Compute the CDF F(0.5).',
+                  title: '1. Identify PDF Domain & Target Interval',
+                  latex: `f(x) = 3x^2 \\; \\text{on } [0, 1]; \\quad \\text{target: } P(X \\le 0.5) = F(0.5)`,
+                  explanation: 'Since f(x) = 0 for x < 0, we only integrate from 0 to 0.5.',
+                },
+                {
+                  title: '2. State CDF Integral Formula',
+                  latex: `P(X \\le 0.5) = \\int_{-\\infty}^{0.5} f(x)\\,dx = \\int_{0}^{0.5} 3x^2\\,dx`,
+                  explanation: 'For a continuous RV, P(X ≤ b) is the area under f(x) up to b.',
+                },
+                {
+                  title: '3. Find Antiderivative',
+                  latex: `\\int 3x^2\\,dx = x^3 + C`,
+                  explanation: 'By the power rule, the antiderivative of 3x² is x³.',
+                },
+                {
+                  title: '4. Evaluate Limits & Final Answer',
+                  latex: `P(X \\le 0.5) = \\left[x^3\\right]_{0}^{0.5} = (0.5)^3 - 0^3 = ${r(p42Med.value)}`,
+                  explanation: 'There is a 12.5% probability that X falls in [0, 0.5].',
                   highlight: true,
                 },
               ],
@@ -464,14 +539,29 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: '1. Moments',
-                  latex: `E[X] = ${r(p42Exam.value.mean)}, \\quad E[X^2] = ${r(p42Exam.value.ex2)}`,
-                  explanation: 'Integrate x·f(x) and x²·f(x) over [0, 1].',
+                  title: '1. Identify PDF & Domain',
+                  latex: `f(x) = 2(1 - x) = 2 - 2x \\; \\text{for } 0 \\le x \\le 1`,
+                  explanation: 'The PDF is supported on [0, 1] and 0 elsewhere.',
                 },
                 {
-                  title: '2. Variance',
-                  latex: `\\text{Var}(X) = ${r(p42Exam.value.ex2)} - (${r(p42Exam.value.mean)})^2 = ${r(p42Exam.value.variance)}`,
-                  explanation: 'Apply variance formula.',
+                  title: '2. State Continuous Variance Formulas',
+                  latex: `E[X] = \\int_{0}^{1} x f(x)\\,dx, \\quad E[X^2] = \\int_{0}^{1} x^2 f(x)\\,dx, \\quad \\text{Var}(X) = E[X^2] - (E[X])^2`,
+                  explanation: 'Compute the first and second moments by integrating over [0, 1].',
+                },
+                {
+                  title: '3. Compute First Moment E[X]',
+                  latex: `E[X] = \\int_{0}^{1} (2x - 2x^2)\\,dx = \\left[x^2 - \\frac{2x^3}{3}\\right]_{0}^{1} = 1 - \\frac{2}{3} = \\frac{1}{3} \\approx ${r(p42Exam.value.mean)}`,
+                  explanation: 'Integrating x·f(x) over [0, 1] gives E[X] = 1/3.',
+                },
+                {
+                  title: '4. Compute Second Moment E[X²]',
+                  latex: `E[X^2] = \\int_{0}^{1} (2x^2 - 2x^3)\\,dx = \\left[\\frac{2x^3}{3} - \\frac{x^4}{2}\\right]_{0}^{1} = \\frac{2}{3} - \\frac{1}{2} = \\frac{1}{6} \\approx ${r(p42Exam.value.ex2)}`,
+                  explanation: 'Integrating x²·f(x) over [0, 1] gives E[X²] = 1/6.',
+                },
+                {
+                  title: '5. Compute Var(X) & Final Answer',
+                  latex: `\\text{Var}(X) = ${r(p42Exam.value.ex2)} - (${r(p42Exam.value.mean)})^2 = \\frac{1}{6} - \\frac{1}{9} = \\frac{1}{18} \\approx ${r(p42Exam.value.variance)}`,
+                  explanation: 'Subtracting (1/3)² = 1/9 from 1/6 gives 1/18 ≈ 0.0556.',
                   highlight: true,
                 },
               ],
@@ -624,9 +714,24 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply linearity',
-                  latex: `E[2X + 3] = 2(10) + 3 = ${r(p43Easy.value.mean)}`,
-                  explanation: 'Expectation scales by 2 and shifts by 3.',
+                  title: '1. Identify Given Moments & Linear Transform',
+                  latex: `E[X] = 10, \\; \\text{Var}(X) = 4; \\quad Y = aX + b \\; \\text{with } a = 2, \\; b = 3`,
+                  explanation: 'We want E[Y] = E[2X + 3]; Var(X) is not needed for the mean.',
+                },
+                {
+                  title: '2. State Linearity of Expectation',
+                  latex: `E[aX + b] = aE[X] + b`,
+                  explanation: 'Expectation scales linearly by a and shifts by the constant b.',
+                },
+                {
+                  title: '3. Substitute Values',
+                  latex: `E[2X + 3] = 2(10) + 3`,
+                  explanation: 'Plug in a = 2, E[X] = 10, and b = 3.',
+                },
+                {
+                  title: '4. Final Answer',
+                  latex: `E[2X + 3] = 20 + 3 = ${r(p43Easy.value.mean)}`,
+                  explanation: 'Doubling X and adding 3 shifts the expected value from 10 to 23.',
                   highlight: true,
                 },
               ],
@@ -644,9 +749,24 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply variance scaling',
-                  latex: `\\text{Var}(-2X + 7) = (-2)^2 \\cdot 9 = ${r(p43Med.value.variance)}`,
-                  explanation: 'Variance is always non-negative because a is squared.',
+                  title: '1. Identify Given Moments & Linear Transform',
+                  latex: `E[X] = 5, \\; \\text{Var}(X) = 9; \\quad Y = aX + b \\; \\text{with } a = -2, \\; b = 7`,
+                  explanation: 'We want Var(Y) = Var(-2X + 7); E[X] is not needed for variance.',
+                },
+                {
+                  title: '2. State Variance Scaling Property',
+                  latex: `\\text{Var}(aX + b) = a^2 \\cdot \\text{Var}(X)`,
+                  explanation: 'Adding constant b = 7 shifts the distribution without changing its spread, while scaling by a multiplies variance by a².',
+                },
+                {
+                  title: '3. Substitute Values',
+                  latex: `\\text{Var}(-2X + 7) = (-2)^2 \\cdot 9`,
+                  explanation: 'Square the negative coefficient a = -2 and multiply by Var(X) = 9.',
+                },
+                {
+                  title: '4. Final Answer',
+                  latex: `\\text{Var}(-2X + 7) = 4 \\times 9 = ${r(p43Med.value.variance)}`,
+                  explanation: 'Because (-2)² = 4 > 0, variance remains non-negative and equals 36.',
                   highlight: true,
                 },
               ],
@@ -665,14 +785,29 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: '1. Find Var(X)',
-                  latex: `E[X] = ${r(p43ExamBase.value.mean)}, \\quad \\text{Var}(X) = ${r(p43ExamBase.value.ex2)} - (${r(p43ExamBase.value.mean)})^2 = ${r(p43ExamBase.value.variance)}`,
-                  explanation: 'Compute baseline variance of X.',
+                  title: '1. Identify Support, PMF & Linear Transform',
+                  latex: `X \\in \\{0, 2, 4\\}, \\; p = (0.25, 0.50, 0.25); \\quad Y = 4X - 1 \\; (a = 4, \\; b = -1)`,
+                  explanation: 'First find Var(X) from the PMF, then apply the linear variance scaling rule.',
                 },
                 {
-                  title: '2. Transform variance',
-                  latex: `\\text{Var}(4X - 1) = 4^2(${r(p43ExamBase.value.variance)}) = ${r(p43ExamTrans.value.variance)}`,
-                  explanation: 'Multiply Var(X) by a² = 16.',
+                  title: '2. Compute First & Second Moments of X',
+                  latex: `E[X] = 0(0.25) + 2(0.50) + 4(0.25) = ${r(p43ExamBase.value.mean)}, \\quad E[X^2] = 0^2(0.25) + 2^2(0.50) + 4^2(0.25) = 0 + 2 + 4 = ${r(p43ExamBase.value.ex2)}`,
+                  explanation: 'Evaluate E[X] = 2 and E[X²] = 6.',
+                },
+                {
+                  title: '3. Compute Baseline Variance Var(X)',
+                  latex: `\\text{Var}(X) = E[X^2] - (E[X])^2 = ${r(p43ExamBase.value.ex2)} - (${r(p43ExamBase.value.mean)})^2 = 6 - 4 = ${r(p43ExamBase.value.variance)}`,
+                  explanation: 'The baseline variance of X is 2.',
+                },
+                {
+                  title: '4. State Variance Scaling Formula',
+                  latex: `\\text{Var}(4X - 1) = 4^2 \\cdot \\text{Var}(X)`,
+                  explanation: 'Subtracting 1 does not affect variance; scaling by 4 multiplies variance by 4² = 16.',
+                },
+                {
+                  title: '5. Substitute & Final Answer',
+                  latex: `\\text{Var}(4X - 1) = 16 \\times ${r(p43ExamBase.value.variance)} = ${r(p43ExamTrans.value.variance)}`,
+                  explanation: 'Multiplying Var(X) = 2 by 16 gives Var(4X - 1) = 32.',
                   highlight: true,
                 },
               ],
@@ -865,9 +1000,24 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Sum row X = 0',
-                  latex: `p_X(0) = 0.2 + 0.3 = ${r(p44Easy.value.pX[0])}`,
-                  explanation: 'Marginal probability of X = 0.',
+                  title: '1. Identify Joint PMF Table',
+                  latex: `X \\in \\{0, 1\\}, \\; Y \\in \\{0, 1\\}; \\quad p(0,0)=0.2, \\; p(0,1)=0.3, \\; p(1,0)=0.1, \\; p(1,1)=0.4`,
+                  explanation: 'All four joint probabilities are non-negative and sum to 1.0.',
+                },
+                {
+                  title: '2. State Marginal PMF Formula',
+                  latex: `p_X(x) = \\sum_{y} p(x, y)`,
+                  explanation: 'The marginal probability p_X(0) is found by summing across all y values in the row X = 0.',
+                },
+                {
+                  title: '3. Substitute Row X = 0',
+                  latex: `p_X(0) = p(0, 0) + p(0, 1) = 0.2 + 0.3`,
+                  explanation: 'Add the two joint probabilities where X = 0.',
+                },
+                {
+                  title: '4. Final Answer',
+                  latex: `p_X(0) = ${r(p44Easy.value.pX[0])}`,
+                  explanation: 'The marginal probability that X = 0 (regardless of Y) is 0.5.',
                   highlight: true,
                 },
               ],
@@ -886,9 +1036,29 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Evaluate E[XY]',
-                  latex: `E[XY] = 1(1)(0.1) + 1(3)(0.2) + 2(1)(0.3) + 2(3)(0.4) = ${r(p44Med.value.exy)}`,
-                  explanation: 'Multiply each pair product xy by its joint probability.',
+                  title: '1. Identify Support & Joint PMF',
+                  latex: `X \\in \\{1, 2\\}, \\; Y \\in \\{1, 3\\}; \\quad p(1,1)=0.1, \\; p(1,3)=0.2, \\; p(2,1)=0.3, \\; p(2,3)=0.4`,
+                  explanation: 'Check normalization: 0.1 + 0.2 + 0.3 + 0.4 = 1.0.',
+                },
+                {
+                  title: '2. State Joint Expectation Formula',
+                  latex: `E[XY] = \\sum_{x} \\sum_{y} x \\cdot y \\cdot p(x, y)`,
+                  explanation: 'Sum the product x·y·p(x,y) over every cell (x, y) in the joint table.',
+                },
+                {
+                  title: '3. Substitute All 4 Cells',
+                  latex: `E[XY] = (1)(1)(0.1) + (1)(3)(0.2) + (2)(1)(0.3) + (2)(3)(0.4)`,
+                  explanation: 'Plug each (x, y) pair and its corresponding joint probability into the sum.',
+                },
+                {
+                  title: '4. Compute Cell Contributions',
+                  latex: `E[XY] = 0.1 + 0.6 + 0.6 + 2.4`,
+                  explanation: 'Evaluate each term: 1·0.1 = 0.1, 3·0.2 = 0.6, 2·0.3 = 0.6, and 6·0.4 = 2.4.',
+                },
+                {
+                  title: '5. Final Answer',
+                  latex: `E[XY] = ${r(p44Med.value.exy)}`,
+                  explanation: 'Summing all four contributions gives E[XY] = 3.7.',
                   highlight: true,
                 },
               ],
@@ -907,14 +1077,29 @@ export const module4: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: '1. Marginals & Expectations',
-                  latex: `E[X] = ${r(p44Exam.value.ex)}, \\quad E[Y] = ${r(p44Exam.value.ey)}, \\quad E[XY] = ${r(p44Exam.value.exy)}`,
-                  explanation: 'Compute individual expectations and joint expectation.',
+                  title: '1. Compute Marginal PMFs',
+                  latex: `p_X(0) = 0.25+0.15 = 0.4, \\; p_X(2) = 0.15+0.45 = 0.6; \\quad p_Y(1) = 0.25+0.15 = 0.4, \\; p_Y(3) = 0.15+0.45 = 0.6`,
+                  explanation: 'Sum rows to obtain p_X and sum columns to obtain p_Y.',
                 },
                 {
-                  title: '2. Covariance',
-                  latex: `\\text{Cov}(X,Y) = ${r(p44Exam.value.exy)} - (${r(p44Exam.value.ex)})(${r(p44Exam.value.ey)}) = ${r(p44Exam.value.cov)}`,
-                  explanation: 'Positive covariance indicates X and Y tend to increase together.',
+                  title: '2. Compute Individual Expectations E[X] and E[Y]',
+                  latex: `E[X] = 0(0.4) + 2(0.6) = ${r(p44Exam.value.ex)}, \\quad E[Y] = 1(0.4) + 3(0.6) = 0.4 + 1.8 = ${r(p44Exam.value.ey)}`,
+                  explanation: 'Use the marginal PMFs to find E[X] = 1.2 and E[Y] = 2.2.',
+                },
+                {
+                  title: '3. Compute Joint Expectation E[XY]',
+                  latex: `E[XY] = (0)(1)(0.25) + (0)(3)(0.15) + (2)(1)(0.15) + (2)(3)(0.45) = 0 + 0 + 0.3 + 2.7 = ${r(p44Exam.value.exy)}`,
+                  explanation: 'Multiply x·y·p(x,y) across all four cells to get E[XY] = 3.',
+                },
+                {
+                  title: '4. State Covariance Formula',
+                  latex: `\\text{Cov}(X, Y) = E[XY] - E[X]E[Y]`,
+                  explanation: 'Covariance measures the linear association between X and Y.',
+                },
+                {
+                  title: '5. Substitute & Final Answer',
+                  latex: `\\text{Cov}(X, Y) = ${r(p44Exam.value.exy)} - (${r(p44Exam.value.ex)})(${r(p44Exam.value.ey)}) = 3 - 2.64 = ${r(p44Exam.value.cov)}`,
+                  explanation: 'Positive covariance (0.36) indicates that X and Y tend to increase together.',
                   highlight: true,
                 },
               ],

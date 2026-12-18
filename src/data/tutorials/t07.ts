@@ -153,9 +153,29 @@ export const t07: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: 'Sum row X = 0',
-          latex: `p_X(0) = p(0,0) + p(0,1) = 0.2 + 0.3 = ${r(p1Joint.value.pX[0])}`,
-          explanation: 'Marginalize out Y by summing across the first row.',
+          title: '1. Given Joint PMF Table',
+          latex: `X \\in \\{0, 1\\}, \\; Y \\in \\{0, 1\\}; \\quad p(0,0)=0.2, \\; p(0,1)=0.3, \\; p(1,0)=0.1, \\; p(1,1)=0.4`,
+          explanation: 'Identify the support of X and Y and all four joint probability entries (total sum = 0.2 + 0.3 + 0.1 + 0.4 = 1.0).',
+        },
+        {
+          title: '2. Marginal PMF Formula',
+          latex: `p_X(x) = \\sum_{y} p(x, y)`,
+          explanation: 'To find the marginal probability of X = 0, sum the joint probabilities across all possible values of Y in row X = 0.',
+        },
+        {
+          title: '3. Full Numerical Substitution',
+          latex: `p_X(0) = p(0, 0) + p(0, 1) = 0.2 + 0.3`,
+          explanation: 'Substitute the two joint entries from the X = 0 row (y = 0 and y = 1).',
+        },
+        {
+          title: '4. Intermediate Arithmetic & Other Marginals',
+          latex: `p_X(0) = 0.50; \\quad p_X(1) = 0.1 + 0.4 = ${r(p1Joint.value.pX[1])}, \\quad p_Y(0) = 0.2 + 0.1 = ${r(p1Joint.value.pY[0])}, \\; p_Y(1) = 0.3 + 0.4 = ${r(p1Joint.value.pY[1])}`,
+          explanation: 'Verify that the row marginals sum to 0.5 + 0.5 = 1.0 and column marginals sum to 0.3 + 0.7 = 1.0.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `p_X(0) = ${r(p1Joint.value.pX[0])}`,
+          explanation: 'There is a 50% marginal probability that X takes the value 0 regardless of Y.',
           highlight: true,
         },
       ],
@@ -183,14 +203,29 @@ export const t07: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Compute Marginals',
-          latex: `p_X(1) = ${r(p2Joint.value.pX[0])}, \\quad p_Y(2) = ${r(p2Joint.value.pY[1])}`,
-          explanation: 'Sum row 1 for p_X(1) and column 2 for p_Y(2).',
+          title: '1. Given Joint PMF Table',
+          latex: `X \\in \\{1, 2\\}, \\; Y \\in \\{1, 2\\}; \\quad p(1,1)=0.15, \\; p(1,2)=0.35, \\; p(2,1)=0.15, \\; p(2,2)=0.35`,
+          explanation: 'Identify the 2×2 joint probability table; we want to test cell (1, 2) where p(1,2) = 0.35.',
         },
         {
-          title: '2. Multiply Marginals',
-          latex: `p_X(1)p_Y(2) = ${r(p2Joint.value.pX[0])} \\times ${r(p2Joint.value.pY[1])} = ${r(p2Joint.value.cellChecks[1].marginalProduct)} = p(1,2)`,
-          explanation: 'Matches p(1,2); in fact all cells match, so X and Y are independent.',
+          title: '2. Independence Condition Formula',
+          latex: `p_X(x) = \\sum_{y} p(x,y), \\quad p_Y(y) = \\sum_{x} p(x,y), \\quad \\text{check } p(x,y) \\stackrel{?}{=} p_X(x)\\cdot p_Y(y)`,
+          explanation: 'Two discrete random variables are independent iff every joint probability equals the product of its corresponding marginal probabilities.',
+        },
+        {
+          title: '3. Compute Marginals for X = 1 and Y = 2',
+          latex: `p_X(1) = p(1,1) + p(1,2) = 0.15 + 0.35 = ${r(p2Joint.value.pX[0])}, \\quad p_Y(2) = p(1,2) + p(2,2) = 0.35 + 0.35 = ${r(p2Joint.value.pY[1])}`,
+          explanation: 'Sum row 1 for p_X(1) and column 2 for p_Y(2). (Also p_X(2) = 0.50 and p_Y(1) = 0.30.)',
+        },
+        {
+          title: '4. Cell Product & Comparison',
+          latex: `p_X(1) \\cdot p_Y(2) = ${r(p2Joint.value.pX[0])} \\times ${r(p2Joint.value.pY[1])} = ${r(p2Joint.value.cellChecks[1].marginalProduct)} = p(1,2)`,
+          explanation: 'Compare the product 0.35 with the given joint entry p(1,2) = 0.35. Checking the remaining cells: p(1,1)=0.15=0.5×0.3, p(2,1)=0.15=0.5×0.3, p(2,2)=0.35=0.5×0.7.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `p_X(1)\\cdot p_Y(2) = ${r(p2Joint.value.cellChecks[1].marginalProduct)} \\quad (\\text{Independent} = ${p2Joint.value.isIndependent})`,
+          explanation: 'The marginal product equals 0.35, matching p(1,2) exactly; all four cells match, so X and Y are stochastically independent.',
           highlight: true,
         },
       ],
@@ -218,9 +253,29 @@ export const t07: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: 'Evaluate E[XY]',
-          latex: `E[XY] = 1(1)(0.1) + 1(3)(0.2) + 2(1)(0.3) + 2(3)(0.4) = ${r(p3Joint.value.exy)}`,
-          explanation: 'Sum x·y·p(x,y) over all four joint cells.',
+          title: '1. Given Joint PMF Table',
+          latex: `X \\in \\{1, 2\\}, \\; Y \\in \\{1, 3\\}; \\quad p(1,1)=0.1, \\; p(1,3)=0.2, \\; p(2,1)=0.3, \\; p(2,3)=0.4`,
+          explanation: 'List all (x, y) pairs in the joint support and their probabilities (sum = 0.1 + 0.2 + 0.3 + 0.4 = 1.0).',
+        },
+        {
+          title: '2. Joint Expectation Formula',
+          latex: `E[XY] = \\sum_{x} \\sum_{y} x \\cdot y \\cdot p(x, y)`,
+          explanation: 'The expectation of the product XY is the probability-weighted sum of x·y across every cell in the joint table.',
+        },
+        {
+          title: '3. Full Numerical Substitution',
+          latex: `E[XY] = (1)(1)(0.1) + (1)(3)(0.2) + (2)(1)(0.3) + (2)(3)(0.4)`,
+          explanation: 'Substitute each (x, y) pair and its joint probability p(x, y).',
+        },
+        {
+          title: '4. Intermediate Arithmetic Breakdown',
+          latex: `E[XY] = 0.1 + 0.6 + 0.6 + 2.4 = 3.7`,
+          explanation: 'Evaluate each term: 1·1·0.1 = 0.1, 1·3·0.2 = 0.6, 2·1·0.3 = 0.6, and 2·3·0.4 = 2.4; then sum the four terms.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `E[XY] = ${r(p3Joint.value.exy)}`,
+          explanation: 'The expected value of the product XY is 3.7 (note E[X] = 1.7, E[Y] = 2.2, so E[X]E[Y] = 3.74 ≠ 3.7, indicating slight negative covariance).',
           highlight: true,
         },
       ],
@@ -248,14 +303,29 @@ export const t07: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Marginals for (0, 3)',
-          latex: `p_X(0) = ${r(p4Joint.value.pX[0])}, \\quad p_Y(3) = ${r(p4Joint.value.pY[2])}`,
-          explanation: 'Sum row 0 and column 3.',
+          title: '1. Given 2×3 Joint PMF Table',
+          latex: `X \\in \\{0, 1\\}, \\; Y \\in \\{1, 2, 3\\}; \\quad \\text{Row }0: [0.12, 0.18, 0.30], \\; \\text{Row }1: [0.08, 0.12, 0.20]`,
+          explanation: 'Identify the target cell (x=0, y=3) with joint probability p(0,3) = 0.30.',
         },
         {
-          title: '2. Compare with Joint Cell',
-          latex: `|p(0,3) - p_X(0)p_Y(3)| = |0.30 - ${r(p4Joint.value.cellChecks[2].marginalProduct)}| = ${r(p4Joint.value.cellChecks[2].diff)}`,
-          explanation: `All cells satisfy p(x,y) = p_X(x)p_Y(y), so independent = ${p4Joint.value.isIndependent}.`,
+          title: '2. Marginal & Cell-Difference Formula',
+          latex: `p_X(0) = \\sum_{y=1}^{3} p(0,y), \\quad p_Y(3) = \\sum_{x=0}^{1} p(x,3), \\quad \\Delta = |p(0,3) - p_X(0)p_Y(3)|`,
+          explanation: 'Independence at cell (0,3) requires the discrepancy |p(0,3) - p_X(0)p_Y(3)| to be 0.',
+        },
+        {
+          title: '3. Compute Marginals p_X(0) and p_Y(3)',
+          latex: `p_X(0) = 0.12 + 0.18 + 0.30 = ${r(p4Joint.value.pX[0])}, \\quad p_Y(3) = 0.30 + 0.20 = ${r(p4Joint.value.pY[2])}`,
+          explanation: 'Sum across row 0 for p_X(0) and down column 3 for p_Y(3).',
+        },
+        {
+          title: '4. Product & Absolute Difference',
+          latex: `p_X(0)p_Y(3) = ${r(p4Joint.value.pX[0])} \\times ${r(p4Joint.value.pY[2])} = ${r(p4Joint.value.cellChecks[2].marginalProduct)}, \\quad |0.30 - ${r(p4Joint.value.cellChecks[2].marginalProduct)}| = ${r(p4Joint.value.cellChecks[2].diff)}`,
+          explanation: 'Multiply the marginals (0.60 × 0.50 = 0.30) and take the absolute difference with p(0,3) = 0.30.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `|p(0,3) - p_X(0)p_Y(3)| = ${r(p4Joint.value.cellChecks[2].diff)} \\quad (\\text{Independent} = ${p4Joint.value.isIndependent})`,
+          explanation: `The discrepancy is 0, and checking all 6 cells confirms p(x,y) = p_X(x)p_Y(y) everywhere, so X and Y are independent.`,
           highlight: true,
         },
       ],
@@ -283,14 +353,29 @@ export const t07: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Marginals & Expectations',
-          latex: `E[X] = ${r(p5Joint.value.ex)}, \\quad E[Y] = ${r(p5Joint.value.ey)}, \\quad E[XY] = ${r(p5Joint.value.exy)}`,
-          explanation: 'Compute marginals first, then expectations.',
+          title: '1. Given Joint PMF & Marginals',
+          latex: `p_X(0) = 0.25 + 0.15 = ${r(p5Joint.value.pX[0])}, \\; p_X(2) = 0.15 + 0.45 = ${r(p5Joint.value.pX[1])}; \\quad p_Y(1) = 0.25 + 0.15 = ${r(p5Joint.value.pY[0])}, \\; p_Y(3) = 0.15 + 0.45 = ${r(p5Joint.value.pY[1])}`,
+          explanation: 'Compute row sums for p_X(x) and column sums for p_Y(y) from X ∈ {0,2}, Y ∈ {1,3}.',
         },
         {
-          title: '2. Covariance & Independence',
-          latex: `\\text{Cov}(X,Y) = ${r(p5Joint.value.exy)} - (${r(p5Joint.value.ex)})(${r(p5Joint.value.ey)}) = ${r(p5Joint.value.cov)}`,
-          explanation: `Since Cov(X,Y) ≠ 0 (and p(0,1)=0.25 ≠ 0.40×0.40=0.16), X and Y are ${p5Joint.value.isIndependent ? 'independent' : 'dependent'}.`,
+          title: '2. Covariance Formula',
+          latex: `\\text{Cov}(X,Y) = E[XY] - E[X]E[Y]`,
+          explanation: 'Covariance measures linear association; if Cov(X,Y) ≠ 0, X and Y cannot be independent.',
+        },
+        {
+          title: '3. Compute E[X], E[Y], and E[XY]',
+          latex: `E[X] = 0(0.40) + 2(0.60) = ${r(p5Joint.value.ex)}, \\; E[Y] = 1(0.40) + 3(0.60) = ${r(p5Joint.value.ey)}, \\; E[XY] = 0(1)(0.25) + 0(3)(0.15) + 2(1)(0.15) + 2(3)(0.45) = 0 + 0 + 0.30 + 2.70 = ${r(p5Joint.value.exy)}`,
+          explanation: 'Substitute every value and probability into the expectation formulas.',
+        },
+        {
+          title: '4. Intermediate Arithmetic & Cell Check',
+          latex: `E[X]E[Y] = (${r(p5Joint.value.ex)})(${r(p5Joint.value.ey)}) = ${r(p5Joint.value.ex * p5Joint.value.ey)}; \\quad p(0,1) = 0.25 \\ne p_X(0)p_Y(1) = 0.40 \\times 0.40 = 0.16`,
+          explanation: 'Calculate E[X]E[Y] = 1.2 × 2.2 = 2.64, and note cell (0,1) also fails the independence product check.',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `\\text{Cov}(X,Y) = ${r(p5Joint.value.exy)} - ${r(p5Joint.value.ex * p5Joint.value.ey)} = ${r(p5Joint.value.cov)} \\quad (\\text{Independent} = ${p5Joint.value.isIndependent})`,
+          explanation: `Since Cov(X,Y) = 0.36 ≠ 0, X and Y are positively correlated and stochastically dependent.`,
           highlight: true,
         },
       ],
@@ -319,15 +404,29 @@ export const t07: TutorialLab = {
       ],
       fullSolutionSteps: [
         {
-          title: '1. Expectations & Covariance',
-          latex: `E[X] = ${r(p6Joint.value.ex)}, \\; E[Y] = ${r(p6Joint.value.ey)}, \\; E[XY] = ${r(p6Joint.value.exy)} \\implies \\text{Cov}(X,Y) = ${r(p6Joint.value.cov)}`,
-          explanation: 'Covariance is 0 due to symmetry.',
+          title: '1. Given 3×2 Joint PMF & Marginals',
+          latex: `p_X(-1)=0.3, \\; p_X(0)=0.4, \\; p_X(1)=0.3; \\quad p_Y(0)=0.1+0.2+0.1=0.4, \\; p_Y(1)=0.2+0.2+0.2=0.6`,
+          explanation: 'Sum each row for p_X(x) and each column for p_Y(y) over X ∈ {-1, 0, 1} and Y ∈ {0, 1}.',
         },
         {
-          title: '2. Independence Check',
-          latex: `p(0,0) = 0.20 \\ne p_X(0)p_Y(0) = 0.40 \\times 0.40 = ${r(p6Joint.value.cellChecks[2].marginalProduct)}`,
-          explanation:
-            'Classic exam trap: Cov(X,Y) = 0 does NOT imply independence. X and Y are dependent.',
+          title: '2. Covariance vs Independence Formulas',
+          latex: `\\text{Cov}(X,Y) = E[XY] - E[X]E[Y], \\quad \\text{Independence: } p(x,y) = p_X(x)p_Y(y) \\; \\forall (x,y)`,
+          explanation: 'Independence implies Cov(X,Y) = 0, but Cov(X,Y) = 0 does NOT guarantee independence.',
+        },
+        {
+          title: '3. Compute E[X], E[Y], and E[XY]',
+          latex: `E[X] = (-1)(0.3) + 0(0.4) + 1(0.3) = ${r(p6Joint.value.ex)}, \\; E[Y] = 0(0.4) + 1(0.6) = ${r(p6Joint.value.ey)}, \\; E[XY] = (-1)(1)(0.2) + 0 + (1)(1)(0.2) = ${r(p6Joint.value.exy)}`,
+          explanation: 'Substitute all terms; symmetry around X = 0 makes both E[X] = 0 and E[XY] = 0.',
+        },
+        {
+          title: '4. Covariance & Cell-by-Cell Independence Check',
+          latex: `\\text{Cov}(X,Y) = ${r(p6Joint.value.exy)} - (0)(${r(p6Joint.value.ey)}) = ${r(p6Joint.value.cov)}; \\quad p(0,0) = 0.20 \\ne p_X(0)p_Y(0) = 0.40 \\times 0.40 = ${r(p6Joint.value.cellChecks[2].marginalProduct)}`,
+          explanation: 'Covariance is 0, yet cell (0,0) has joint probability 0.20 while the marginal product is 0.16 (and p(-1,0)=0.10 ≠ 0.12).',
+        },
+        {
+          title: '5. Final Answer & Interpretation',
+          latex: `\\text{Cov}(X,Y) = ${r(p6Joint.value.cov)}, \\quad \\text{Independent} = ${p6Joint.value.isIndependent}`,
+          explanation: 'Classic exam trap: Cov(X,Y) = 0 only rules out linear correlation, NOT nonlinear dependence. X and Y are dependent.',
           highlight: true,
         },
       ],

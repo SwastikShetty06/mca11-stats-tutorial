@@ -273,14 +273,32 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Sum observations',
-                  latex: '\\sum x_i = 14 + 18 + 20 + 22 + 26 = 100',
-                  explanation: 'Total of the 5 temperatures.',
+                  title: 'Identify Given Data and Sample Size',
+                  latex: 'x = [14, 18, 20, 22, 26], \\quad n = 5',
+                  explanation:
+                    'We have $n = 5$ raw (ungrouped) CPU temperature observations $x_1, \\dots, x_5$ in °C.',
                 },
                 {
-                  title: 'Divide by n',
-                  latex: `\\bar{x} = \\frac{100}{5} = ${fmt(t1EasyMean.value)}`,
-                  explanation: 'Arithmetic mean is 20 °C.',
+                  title: 'Select Arithmetic Mean Formula',
+                  latex: '\\bar{x} = \\frac{\\sum_{i=1}^{n} x_i}{n}',
+                  explanation:
+                    'For ungrouped numeric data without extreme outliers, the raw-data arithmetic mean sums all observations and divides by $n$.',
+                },
+                {
+                  title: 'Substitute Observations into Formula',
+                  latex: '\\bar{x} = \\frac{14 + 18 + 20 + 22 + 26}{5}',
+                  explanation: 'Place all 5 temperature readings in the numerator and $n = 5$ in the denominator.',
+                },
+                {
+                  title: 'Compute Intermediate Sum',
+                  latex: '\\sum_{i=1}^{5} x_i = 14 + 18 + 20 + 22 + 26 = 100',
+                  explanation: 'Adding sequentially: $14+18=32$, $32+20=52$, $52+22=74$, $74+26=100$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\bar{x} = \\frac{100}{5} = ${fmt(t1EasyMean.value)}\\text{ °C}`,
+                  explanation:
+                    `The arithmetic mean CPU temperature is ${fmt(t1EasyMean.value)} °C, representing the exact balance point of the 5 readings.`,
                   highlight: true,
                 },
               ],
@@ -300,14 +318,33 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Sort ascending',
-                  latex: '[18, 19, 25, 30, 36, 42]',
-                  explanation: 'Arrange the 6 values from smallest to largest.',
+                  title: 'Identify Given Data and Sample Size',
+                  latex: 'x = [42, 18, 25, 30, 19, 36], \\quad n = 6 \\text{ (even)}',
+                  explanation:
+                    'We are given $n = 6$ unsorted packet-loss observations $x_1, \\dots, x_6$.',
                 },
                 {
-                  title: 'Average 3rd and 4th values',
-                  latex: `M_d = \\frac{25 + 30}{2} = ${fmt(t1MedMedian.value)}`,
-                  explanation: 'Median is the average of the two middle observations.',
+                  title: 'Sort Data in Ascending Order',
+                  latex: 'x_{\\text{sorted}} = [18, 19, 25, 30, 36, 42]',
+                  explanation:
+                    'Median is a positional average, so the observations must be ordered from smallest to largest before locating the middle.',
+                },
+                {
+                  title: 'Select Even-n Median Formula',
+                  latex: 'M_d = \\frac{x_{(n/2)} + x_{(n/2 + 1)}}{2} = \\frac{x_{(3)} + x_{(4)}}{2}',
+                  explanation:
+                    'Because $n = 6$ is even, there is no single middle item; we average the $3^{\\text{rd}}$ and $4^{\\text{th}}$ sorted values.',
+                },
+                {
+                  title: 'Substitute Middle Values and Compute',
+                  latex: 'x_{(3)} = 25, \\; x_{(4)} = 30 \\implies M_d = \\frac{25 + 30}{2} = \\frac{55}{2}',
+                  explanation: 'Sum the two center values ($25 + 30 = 55$) and divide by $2$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `M_d = ${fmt(t1MedMedian.value)}`,
+                  explanation:
+                    `The median packet-loss count is ${fmt(t1MedMedian.value)}, splitting the ordered observations into three values below ($18, 19, 25$) and three above ($30, 36, 42$).`,
                   highlight: true,
                 },
               ],
@@ -327,14 +364,33 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Locate middle position',
-                  latex: '\\text{Position} = \\frac{7 + 1}{2} = 4^{\\text{th}}\\text{ observation}',
-                  explanation: 'Data is already sorted: $10, 12, 12, 15, 18, 21, 90$.',
+                  title: 'Identify Given Data and Sample Size',
+                  latex: 'x = [10, 12, 12, 15, 18, 21, 90], \\quad n = 7 \\text{ (odd)}',
+                  explanation:
+                    'The $n = 7$ latency observations are already sorted in ascending order, with one extreme high value ($90$).',
                 },
                 {
-                  title: 'Read Median (and compare Mode)',
-                  latex: `M_d = ${fmt(t1ExamMedian.value)}, \\quad M_o = ${fmt(t1ExamMode.value.modes[0])}`,
-                  explanation: 'Median is $15$, completely unaffected by the outlier $90$.',
+                  title: 'Select Odd-n Median Formula',
+                  latex: 'M_d = \\left(\\frac{n + 1}{2}\\right)^{\\text{th}} \\text{ sorted observation}',
+                  explanation:
+                    'Because $n = 7$ is odd, the median is the single center observation; Median is chosen over Mean here because it resists the outlier $90$.',
+                },
+                {
+                  title: 'Substitute n = 7 to Find Position',
+                  latex: '\\text{Position} = \\frac{7 + 1}{2} = \\frac{8}{2} = 4^{\\text{th}} \\text{ observation}',
+                  explanation: 'Counting from the left: $x_{(1)}=10, x_{(2)}=12, x_{(3)}=12, x_{(4)}=15$.',
+                },
+                {
+                  title: 'Compare with Mean and Mode',
+                  latex: `\\bar{x} = \\frac{10+12+12+15+18+21+90}{7} = \\frac{178}{7} \\approx 25.43, \\quad M_o = ${fmt(t1ExamMode.value.modes[0])}`,
+                  explanation:
+                    'The single outlier $90$ pulls the mean up to $25.43$, whereas the mode ($12$, occurring twice) and median ($15$) stay in the main cluster.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `M_d = ${fmt(t1ExamMedian.value)}`,
+                  explanation:
+                    `The median latency is ${fmt(t1ExamMedian.value)}, which remains completely unaffected by the extreme tail spike of $90$.`,
                   highlight: true,
                 },
               ],
@@ -514,14 +570,33 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute sum fx and N',
-                  latex: '\\sum f_i x_i = 3 + 10 + 24 + 12 + 5 = 54, \\quad N = 20',
-                  explanation: `Discrete median is ${fmt(t2EasyMedian.value)} and mode is ${fmt(t2EasyMode.value.modes[0])}.`,
+                  title: 'Identify Discrete Values and Frequencies',
+                  latex: 'x_i = [1, 2, 3, 4, 5], \\quad f_i = [3, 5, 8, 3, 1]',
+                  explanation:
+                    'Each distinct value $x_i$ is weighted by its frequency $f_i$.',
                 },
                 {
-                  title: 'Compute Mean',
+                  title: 'Select Discrete Frequency Mean Formula',
+                  latex: '\\bar{x} = \\frac{\\sum_{i=1}^{k} f_i x_i}{N}, \\quad N = \\sum_{i=1}^{k} f_i',
+                  explanation:
+                    'For a discrete frequency table, each value $x_i$ must be multiplied by its count $f_i$ before dividing by total frequency $N$.',
+                },
+                {
+                  title: 'Compute Total Frequency N and Products f_i x_i',
+                  latex: 'N = 3 + 5 + 8 + 3 + 1 = 20, \\quad \\sum f_i x_i = 1(3) + 2(5) + 3(8) + 4(3) + 5(1)',
+                  explanation: 'Substitute each $(x_i, f_i)$ pair into the numerator and denominator.',
+                },
+                {
+                  title: 'Evaluate Intermediate Arithmetic',
+                  latex: '\\sum f_i x_i = 3 + 10 + 24 + 12 + 5 = 54',
+                  explanation:
+                    `Summing the 5 products gives $54$ (for reference, discrete median is ${fmt(t2EasyMedian.value)} and mode is ${fmt(t2EasyMode.value.modes[0])}).`,
+                },
+                {
+                  title: 'Final Answer & Interpretation',
                   latex: `\\bar{x} = \\frac{54}{20} = ${fmt(t2EasyMean.value)}`,
-                  explanation: 'Divided total product sum by total frequency.',
+                  explanation:
+                    `The weighted arithmetic mean of the discrete distribution is ${fmt(t2EasyMean.value)}.`,
                   highlight: true,
                 },
               ],
@@ -541,14 +616,32 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Locate median class',
-                  latex: '\\frac{N}{2} = 25 \\implies cf = 35 \\ge 25 \\implies [30, 40)',
-                  explanation: 'Class $[30, 40)$ is the median class.',
+                  title: 'Identify Classes, Frequencies, and Cumulative Frequencies',
+                  latex: 'N = 5 + 12 + 18 + 10 + 5 = 50, \\quad cf = [5, 17, 35, 45, 50]',
+                  explanation:
+                    'The classes $[10,20), [20,30), [30,40), [40,50), [50,60)$ are already continuous (exclusive) with uniform width $h = 10$.',
                 },
                 {
-                  title: 'Interpolate Median',
-                  latex: `M_d = 30 + \\frac{25 - 17}{18}\\times 10 = ${fmt(t2MedMedian.value, 4)}`,
-                  explanation: 'Substituted into the grouped median formula.',
+                  title: 'Select Grouped Median Formula & Locate Median Class',
+                  latex: '\\frac{N}{2} = \\frac{50}{2} = 25 \\implies \\text{Median Class } [30, 40), \\quad M_d = L + \\left(\\frac{\\frac{N}{2} - cf_{\\text{prev}}}{f}\\right)h',
+                  explanation:
+                    'The first cumulative frequency $\\ge 25$ is $35$, which belongs to $[30, 40)$. Thus $L = 30$, $cf_{\\text{prev}} = 17$, $f = 18$, and $h = 10$.',
+                },
+                {
+                  title: 'Substitute Values into Grouped Median Formula',
+                  latex: 'M_d = 30 + \\left(\\frac{25 - 17}{18}\\right) \\times 10',
+                  explanation: 'Plug $L=30$, $N/2=25$, $cf_{\\text{prev}}=17$, $f=18$, and $h=10$ into the linear interpolation formula.',
+                },
+                {
+                  title: 'Evaluate Intermediate Arithmetic',
+                  latex: '25 - 17 = 8 \\implies \\frac{8}{18} \\times 10 = \\frac{80}{18} \\approx 4.4444',
+                  explanation: 'Compute the offset inside the median class: $(8/18)\\times 10 = 40/9 \\approx 4.4444$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `M_d = 30 + 4.4444 = ${fmt(t2MedMedian.value, 4)}`,
+                  explanation:
+                    `The grouped median is ${fmt(t2MedMedian.value, 4)}, meaning half of the 50 observations lie below ${fmt(t2MedMedian.value, 4)}.`,
                   highlight: true,
                 },
               ],
@@ -568,14 +661,32 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Convert to exclusive boundaries',
-                  latex: '30\\text{--}39 \\to 29.5\\text{--}39.5 \\implies L = 29.5,\\; h = 10',
-                  explanation: 'Continuous boundary correction prevents a 1-unit gap error.',
+                  title: 'Convert Inclusive Classes to Exclusive Boundaries',
+                  latex: '10\\text{--}19 \\to 9.5\\text{--}19.5, \\; 20\\text{--}29 \\to 19.5\\text{--}29.5, \\; 30\\text{--}39 \\to 29.5\\text{--}39.5, \\; 40\\text{--}49 \\to 39.5\\text{--}49.5',
+                  explanation:
+                    'Because there is a 1-unit gap between $19$ and $20$, subtract $0.5$ from each lower limit and add $0.5$ to each upper limit so $h = 39.5 - 29.5 = 10$.',
                 },
                 {
-                  title: 'Apply Mode formula',
-                  latex: `M_o = 29.5 + \\frac{20 - 14}{2(20) - 14 - 10}\\times 10 = ${fmt(t2ExamMode.value)}`,
-                  explanation: 'Substituted $f_1=20, f_0=14, f_2=10$.',
+                  title: 'Identify Modal Class & Select Grouped Mode Formula',
+                  latex: 'M_o = L + \\left(\\frac{f_1 - f_0}{2f_1 - f_0 - f_2}\\right)h',
+                  explanation:
+                    'The highest frequency is $f_1 = 20$ in class $29.5\\text{--}39.5$, giving $L = 29.5$, $f_0 = 14$, $f_2 = 10$, and $h = 10$.',
+                },
+                {
+                  title: 'Substitute Values into Mode Formula',
+                  latex: 'M_o = 29.5 + \\left(\\frac{20 - 14}{2(20) - 14 - 10}\\right) \\times 10',
+                  explanation: 'Substitute the exclusive lower boundary $L=29.5$ and adjacent frequencies $f_0=14, f_1=20, f_2=10$.',
+                },
+                {
+                  title: 'Evaluate Numerator and Denominator',
+                  latex: 'f_1 - f_0 = 20 - 14 = 6, \\quad 2f_1 - f_0 - f_2 = 40 - 14 - 10 = 16 \\implies \\frac{6}{16}\\times 10 = 3.75',
+                  explanation: 'Multiply the fraction $6/16 = 0.375$ by the class width $h = 10$ to get $3.75$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `M_o = 29.5 + 3.75 = ${fmt(t2ExamMode.value)}`,
+                  explanation:
+                    `The grouped mode is ${fmt(t2ExamMode.value)}, the peak concentration point inside the $29.5\\text{--}39.5$ interval.`,
                   highlight: true,
                 },
               ],
@@ -749,14 +860,32 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute mean and range',
-                  latex: `\\bar{x} = 18, \\quad R = ${fmt(t3EasyRange.value.range)}`,
-                  explanation: 'Mean is $18$.',
+                  title: 'Identify Given Data and Sample Size',
+                  latex: `x = [10, 14, 18, 22, 26], \\quad n = 5, \\quad R = ${fmt(t3EasyRange.value.range)}`,
+                  explanation:
+                    'We have $n = 5$ raw observations with range $R = 26 - 10 = 16$.',
                 },
                 {
-                  title: 'Compute population SD',
-                  latex: `\\sigma = \\sqrt{\\frac{160}{5}} = \\sqrt{32} = ${fmt(t3EasySD.value, 4)}`,
-                  explanation: 'Square root of population variance $32$.',
+                  title: 'Select Population Standard Deviation Formula',
+                  latex: '\\bar{x} = \\frac{\\sum x_i}{n}, \\qquad \\sigma = \\sqrt{\\frac{\\sum_{i=1}^{n} (x_i - \\bar{x})^2}{n}}',
+                  explanation:
+                    'Population SD divides the sum of squared deviations from the mean by $n$ (not $n-1$) before taking the square root.',
+                },
+                {
+                  title: 'Compute Mean and Substitute Deviations',
+                  latex: '\\bar{x} = \\frac{10 + 14 + 18 + 22 + 26}{5} = \\frac{90}{5} = 18, \\quad (x_i - \\bar{x}) = [-8, -4, 0, 4, 8]',
+                  explanation: 'Subtract $\\bar{x} = 18$ from each observation to get the deviations.',
+                },
+                {
+                  title: 'Square Deviations and Compute Variance',
+                  latex: '\\sum (x_i - \\bar{x})^2 = (-8)^2 + (-4)^2 + 0^2 + 4^2 + 8^2 = 64 + 16 + 0 + 16 + 64 = 160, \\quad \\sigma^2 = \\frac{160}{5} = 32',
+                  explanation: 'Sum the 5 squared deviations ($160$) and divide by $n = 5$ to obtain population variance $\\sigma^2 = 32$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\sigma = \\sqrt{32} = ${fmt(t3EasySD.value, 4)}`,
+                  explanation:
+                    `The population standard deviation is ${fmt(t3EasySD.value, 4)}, measuring the typical spread of values around the mean $18$.`,
                   highlight: true,
                 },
               ],
@@ -776,14 +905,32 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute Mean Deviation & SD',
-                  latex: `\\bar{x} = 50, \\quad MD(\\bar{x}) = ${fmt(t3MedMD.value.md)}, \\quad \\sigma = \\sqrt{1.6} \\approx 1.2649`,
-                  explanation: 'Tightly clustered around 50.',
+                  title: 'Identify Given Data and Sample Size',
+                  latex: 'x = [48, 50, 52, 50, 50], \\quad n = 5',
+                  explanation: 'We have $n = 5$ latency measurements in the same unit.',
                 },
                 {
-                  title: 'Compute CV',
-                  latex: `\\text{CV} = \\frac{1.2649}{50}\\times 100 = ${fmt(t3MedCV.value, 4)}\\%`,
-                  explanation: 'Very low CV indicates high consistency.',
+                  title: 'Select Coefficient of Variation Formula',
+                  latex: '\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\times 100\\%, \\qquad \\sigma = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n}}',
+                  explanation:
+                    'CV expresses standard deviation as a percentage of the mean, providing a dimensionless measure of relative dispersion.',
+                },
+                {
+                  title: 'Compute Mean and Squared Deviations',
+                  latex: `\\bar{x} = \\frac{48 + 50 + 52 + 50 + 50}{5} = \\frac{250}{5} = 50, \\quad \\sum (x_i - 50)^2 = (-2)^2 + 0^2 + 2^2 + 0^2 + 0^2 = 8`,
+                  explanation:
+                    `All deviations are small (mean deviation is $MD(\\bar{x}) = ${fmt(t3MedMD.value.md)}$), and squared deviations sum to $8$.`,
+                },
+                {
+                  title: 'Compute Population SD and Substitute into CV',
+                  latex: '\\sigma = \\sqrt{\\frac{8}{5}} = \\sqrt{1.6} \\approx 1.2649 \\implies \\text{CV} = \\frac{1.2649}{50} \\times 100\\%',
+                  explanation: 'Divide $\\sigma \\approx 1.2649$ by $\\bar{x} = 50$ and multiply by $100$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\text{CV} = ${fmt(t3MedCV.value, 4)}\\%`,
+                  explanation:
+                    `A CV of ${fmt(t3MedCV.value, 4)}% is very low, indicating highly consistent latencies tightly clustered around $50$.`,
                   highlight: true,
                 },
               ],
@@ -803,14 +950,31 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute combined mean and deviations',
-                  latex: `\\bar{x}_{12} = ${fmt(t3ExamCombMean.value)}, \\quad d_1 = ${fmt(t3ExamCombSD.value.d1)}, \\quad d_2 = ${fmt(t3ExamCombSD.value.d2)}`,
-                  explanation: 'Combined mean is $68$.',
+                  title: 'Identify Given Group Parameters',
+                  latex: 'n_1 = 40,\\; \\bar{x}_1 = 62,\\; \\sigma_1 = 6, \\qquad n_2 = 60,\\; \\bar{x}_2 = 72,\\; \\sigma_2 = 8',
+                  explanation: 'We have two lab sections with total combined size $N = n_1 + n_2 = 100$.',
                 },
                 {
-                  title: 'Compute combined SD',
-                  latex: `\\sigma_{12} = \\sqrt{\\frac{40(36 + 36) + 60(64 + 16)}{100}} = \\sqrt{\\frac{2880 + 4800}{100}} = ${fmt(t3ExamCombSD.value.combinedSD, 4)}`,
-                  explanation: 'Combined SD accounts for both within-group and between-group variance.',
+                  title: 'State Combined Mean and Combined SD Formulas',
+                  latex: '\\bar{x}_{12} = \\frac{n_1\\bar{x}_1 + n_2\\bar{x}_2}{n_1 + n_2}, \\qquad \\sigma_{12} = \\sqrt{\\frac{n_1(\\sigma_1^2 + d_1^2) + n_2(\\sigma_2^2 + d_2^2)}{n_1 + n_2}}',
+                  explanation:
+                    'We cannot simply average $\\sigma_1$ and $\\sigma_2$; the combined SD formula includes $d_i = \\bar{x}_i - \\bar{x}_{12}$ to capture between-group variance.',
+                },
+                {
+                  title: 'Compute Combined Mean and Group Deviations',
+                  latex: `\\bar{x}_{12} = \\frac{40(62) + 60(72)}{40 + 60} = \\frac{2480 + 4320}{100} = ${fmt(t3ExamCombMean.value)}, \\quad d_1 = 62 - 68 = ${fmt(t3ExamCombSD.value.d1)}, \\quad d_2 = 72 - 68 = ${fmt(t3ExamCombSD.value.d2)}`,
+                  explanation: 'Combined mean is $68$, giving $d_1 = -6$ and $d_2 = 4$.',
+                },
+                {
+                  title: 'Substitute into Combined SD and Evaluate',
+                  latex: '\\sigma_{12} = \\sqrt{\\frac{40(6^2 + (-6)^2) + 60(8^2 + 4^2)}{100}} = \\sqrt{\\frac{40(72) + 60(80)}{100}} = \\sqrt{\\frac{2880 + 4800}{100}} = \\sqrt{76.8}',
+                  explanation: 'Numerator sums within-group and between-group terms: $2880 + 4800 = 7680$, divided by $100$ gives $76.8$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\sigma_{12} = ${fmt(t3ExamCombSD.value.combinedSD, 4)}`,
+                  explanation:
+                    `The combined standard deviation is ${fmt(t3ExamCombSD.value.combinedSD, 4)}, which is larger than both individual SDs ($6$ and $8$) because the two group means ($62$ and $72$) are separated.`,
                   highlight: true,
                 },
               ],
@@ -986,9 +1150,31 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Substitute into Sk formula',
-                  latex: `S_k = \\frac{45 - 40}{5} = ${fmt(t4EasySk.value.sk)}`,
-                  explanation: 'Positively skewed distribution.',
+                  title: 'Identify Given Summary Statistics',
+                  latex: '\\bar{x} = 45, \\quad M_o = 40, \\quad \\sigma = 5',
+                  explanation: 'We are given the arithmetic mean ($\\bar{x}$), mode ($M_o$), and standard deviation ($\\sigma$).',
+                },
+                {
+                  title: 'Select Karl Pearson Skewness Formula (Mode Form)',
+                  latex: 'S_k = \\frac{\\bar{x} - M_o}{\\sigma}',
+                  explanation:
+                    'Because a unique mode $M_o = 40$ is explicitly given, we use the direct mode-based Karl Pearson formula.',
+                },
+                {
+                  title: 'Substitute Given Values',
+                  latex: 'S_k = \\frac{45 - 40}{5}',
+                  explanation: 'Place $\\bar{x}=45, M_o=40$ in the numerator and $\\sigma=5$ in the denominator.',
+                },
+                {
+                  title: 'Evaluate Numerator and Divide',
+                  latex: '45 - 40 = 5 \\implies S_k = \\frac{5}{5}',
+                  explanation: 'The mean exceeds the mode by $+5$, which is exactly $1$ standard deviation.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `S_k = ${fmt(t4EasySk.value.sk)}`,
+                  explanation:
+                    `Karl Pearson's skewness is ${fmt(t4EasySk.value.sk)} ($> 0$), confirming a positively skewed (right-tailed) distribution.`,
                   highlight: true,
                 },
               ],
@@ -1007,9 +1193,31 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply median form of Sk',
-                  latex: `S_k = \\frac{3(64 - 60)}{12} = \\frac{12}{12} = ${fmt(t4MedSk.value.sk)}`,
-                  explanation: 'Uses empirical relation $M_o \\approx 3M_d - 2\\bar{x}$.',
+                  title: 'Identify Given Summary Statistics',
+                  latex: '\\bar{x} = 64, \\quad M_d = 60, \\quad \\sigma = 12',
+                  explanation: 'We are given mean ($\\bar{x}$), median ($M_d$), and standard deviation ($\\sigma$); Mode is ill-defined.',
+                },
+                {
+                  title: 'Select Karl Pearson Skewness Formula (Median Form)',
+                  latex: 'S_k = \\frac{3(\\bar{x} - M_d)}{\\sigma}',
+                  explanation:
+                    'When Mode is ill-defined, we substitute the empirical relation $M_o \\approx 3M_d - 2\\bar{x}$ into $(\\bar{x} - M_o)/\\sigma$, yielding $3(\\bar{x} - M_d)/\\sigma$.',
+                },
+                {
+                  title: 'Substitute Given Values',
+                  latex: 'S_k = \\frac{3(64 - 60)}{12}',
+                  explanation: 'Substitute $\\bar{x} = 64$, $M_d = 60$, and $\\sigma = 12$.',
+                },
+                {
+                  title: 'Evaluate Intermediate Arithmetic',
+                  latex: '64 - 60 = 4 \\implies 3(4) = 12 \\implies S_k = \\frac{12}{12}',
+                  explanation: 'Multiply the difference $4$ by $3$ to get numerator $12$, then divide by $\\sigma = 12$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `S_k = ${fmt(t4MedSk.value.sk)}`,
+                  explanation:
+                    `Karl Pearson's skewness is ${fmt(t4MedSk.value.sk)} ($> 0$), showing positive skewness since $\\bar{x} > M_d$.`,
                   highlight: true,
                 },
               ],
@@ -1028,9 +1236,31 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute Bowley skewness',
-                  latex: `S_B = \\frac{46 + 22 - 2(30)}{46 - 22} = \\frac{8}{24} = ${fmt(t4ExamSB.value.sb, 4)}`,
-                  explanation: 'Positively skewed since $Q_3 - Q_2 = 16 > Q_2 - Q_1 = 8$.',
+                  title: 'Identify Given Quartiles',
+                  latex: 'Q_1 = 22, \\quad Q_2 = 30, \\quad Q_3 = 46',
+                  explanation: 'We are given the first ($Q_1$), second/median ($Q_2$), and third ($Q_3$) quartiles.',
+                },
+                {
+                  title: "Select Bowley's Coefficient of Skewness Formula",
+                  latex: 'S_B = \\frac{Q_3 + Q_1 - 2Q_2}{Q_3 - Q_1}',
+                  explanation:
+                    "Bowley's $S_B$ is chosen for open-ended classes because it relies solely on quartiles rather than extreme values or $\\bar{x}, \\sigma$.",
+                },
+                {
+                  title: 'Substitute Quartiles into Formula',
+                  latex: 'S_B = \\frac{46 + 22 - 2(30)}{46 - 22}',
+                  explanation: 'Plug $Q_1=22, Q_2=30, Q_3=46$ into the numerator and interquartile range denominator.',
+                },
+                {
+                  title: 'Evaluate Numerator and Denominator',
+                  latex: '\\text{Numerator} = 68 - 60 = 8, \\quad \\text{Denominator} = 46 - 22 = 24 \\implies S_B = \\frac{8}{24} = \\frac{1}{3}',
+                  explanation: 'Notice upper quartile spread $(46-30=16)$ is twice the lower quartile spread $(30-22=8)$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `S_B = ${fmt(t4ExamSB.value.sb, 4)}`,
+                  explanation:
+                    `Bowley's coefficient of skewness is ${fmt(t4ExamSB.value.sb, 4)} (within $[-1, 1]$), indicating moderate positive skewness.`,
                   highlight: true,
                 },
               ],
@@ -1200,9 +1430,30 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute sector angle',
-                  latex: `\\theta = \\frac{45}{180} \\times 360^\\circ = ${fmt(t5EasyAngleVal)}^\\circ`,
-                  explanation: 'Quarter of a circle equals $90^\\circ$.',
+                  title: 'Identify Component and Total Values',
+                  latex: '\\text{Component Value} = 45, \\quad \\text{Total Value} = 180',
+                  explanation: 'We want the central angle $\\theta$ for a categorical slice of size $45$ out of $180$.',
+                },
+                {
+                  title: 'Select Pie Chart Sector Angle Formula',
+                  latex: '\\theta = \\left(\\frac{\\text{Component Value}}{\\text{Total Value}}\\right) \\times 360^\\circ',
+                  explanation: 'A full circle spans $360^\\circ$, so each category receives a proportional share of $360^\\circ$.',
+                },
+                {
+                  title: 'Substitute Values into Formula',
+                  latex: '\\theta = \\left(\\frac{45}{180}\\right) \\times 360^\\circ',
+                  explanation: 'Form the fraction of the total and multiply by $360^\\circ$.',
+                },
+                {
+                  title: 'Evaluate Proportion and Angle',
+                  latex: '\\frac{45}{180} = \\frac{1}{4} = 0.25 \\implies 0.25 \\times 360^\\circ = 90^\\circ',
+                  explanation: 'The component is $25\\%$ of the total, which is one-quarter of $360^\\circ$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `\\theta = ${fmt(t5EasyAngleVal)}^\\circ`,
+                  explanation:
+                    `The pie chart sector angle is ${fmt(t5EasyAngleVal)}°, representing one-quarter ($25\\%$) of the total distribution.`,
                   highlight: true,
                 },
               ],
@@ -1229,9 +1480,32 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute Median at ogive intersection',
-                  latex: `M_d = 20 + \\frac{25 - 20}{20}\\times 10 = ${fmt(t5MedMedian.value)}`,
-                  explanation: 'Ogives cross at $y = 25, x = 22.5$.',
+                  title: 'Identify Classes, Frequencies, and Cumulative Frequencies',
+                  latex: 'N = 5 + 15 + 20 + 10 = 50, \\quad cf = [5, 20, 40, 50]',
+                  explanation:
+                    'Classes $[0,10), [10,20), [20,30), [30,40)$ are continuous with width $h = 10$ and total frequency $N = 50$.',
+                },
+                {
+                  title: 'Relate Ogive Intersection to Grouped Median Formula',
+                  latex: '\\text{Ogive Intersection } \\iff cf = \\frac{N}{2} = 25 \\implies M_d = L + \\left(\\frac{\\frac{N}{2} - cf_{\\text{prev}}}{f}\\right)h',
+                  explanation:
+                    'Less-than and more-than ogives always intersect at $y = N/2 = 25$, whose $X$-coordinate is the Median. The first $cf \\ge 25$ is $40$ in $[20, 30)$, so $L=20, cf_{\\text{prev}}=20, f=20, h=10$.',
+                },
+                {
+                  title: 'Substitute Values into Grouped Median Formula',
+                  latex: 'M_d = 20 + \\left(\\frac{25 - 20}{20}\\right) \\times 10',
+                  explanation: 'Substitute $L=20, N/2=25, cf_{\\text{prev}}=20, f=20, h=10$.',
+                },
+                {
+                  title: 'Evaluate Intermediate Arithmetic',
+                  latex: '25 - 20 = 5 \\implies \\frac{5}{20} \\times 10 = 0.25 \\times 10 = 2.5',
+                  explanation: 'Compute the interpolation step inside $[20, 30)$: $(5/20)\\times 10 = 2.5$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `M_d = 20 + 2.5 = ${fmt(t5MedMedian.value)}`,
+                  explanation:
+                    `The less-than and more-than ogives intersect at $X = ${fmt(t5MedMedian.value)}$ (and $Y = 25$), which is the exact median of the distribution.`,
                   highlight: true,
                 },
               ],
@@ -1258,9 +1532,32 @@ export const module1: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply grouped Mode formula',
-                  latex: `M_o = 10 + \\frac{18 - 6}{2(18) - 6 - 12}\\times 10 = ${fmt(t5ExamMode.value, 4)}`,
-                  explanation: 'Graphical intersection of diagonal lines inside the modal bar matches the Mode formula.',
+                  title: 'Identify Histogram Classes and Modal Rectangle',
+                  latex: '[0,10): 6,\\; [10,20): 18,\\; [20,30): 12,\\; [30,40): 4',
+                  explanation:
+                    'The tallest histogram bar is $[10, 20)$ with $f_1 = 18$, preceded by $f_0 = 6$ and followed by $f_2 = 12$ ($L = 10, h = 10$).',
+                },
+                {
+                  title: 'Select Grouped Mode Formula from Histogram Geometry',
+                  latex: 'M_o = L + \\left(\\frac{f_1 - f_0}{2f_1 - f_0 - f_2}\\right)h',
+                  explanation:
+                    'Joining the top-left and top-right corners of the modal bar to the adjacent bars produces two similar triangles whose intersection $X$-coordinate equals the grouped Mode formula.',
+                },
+                {
+                  title: 'Substitute Values into Mode Formula',
+                  latex: 'M_o = 10 + \\left(\\frac{18 - 6}{2(18) - 6 - 12}\\right) \\times 10',
+                  explanation: 'Plug $L=10, f_1=18, f_0=6, f_2=12, h=10$ into the formula.',
+                },
+                {
+                  title: 'Evaluate Numerator and Denominator',
+                  latex: 'f_1 - f_0 = 18 - 6 = 12, \\quad 2f_1 - f_0 - f_2 = 36 - 6 - 12 = 18 \\implies \\frac{12}{18}\\times 10 = \\frac{20}{3} \\approx 6.6667',
+                  explanation: 'Simplify $12/18 = 2/3$, then multiply by $h = 10$ to get $6.6667$.',
+                },
+                {
+                  title: 'Final Answer & Interpretation',
+                  latex: `M_o = 10 + 6.6667 = ${fmt(t5ExamMode.value, 4)}`,
+                  explanation:
+                    `The graphically estimated mode is ${fmt(t5ExamMode.value, 4)}, shifted toward the right neighbor $[20,30)$ because $f_2 = 12 > f_0 = 6$.`,
                   highlight: true,
                 },
               ],

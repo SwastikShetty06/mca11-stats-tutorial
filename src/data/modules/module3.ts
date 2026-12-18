@@ -208,9 +208,24 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Count favorable outcomes',
-                  latex: `P(\\text{even}) = \\frac{3}{6} = ${fmt(t1EasyDieEven)}`,
-                  explanation: 'Half of the 6 faces are even.',
+                  title: '1. Define Sample Space & Event',
+                  latex: `S = \\{1, 2, 3, 4, 5, 6\\}, \\; n(S) = 6; \\quad A = \\{2, 4, 6\\}, \\; n(A) = 3`,
+                  explanation: 'A fair six-sided die has 6 equally likely faces, and 3 of them are even numbers.',
+                },
+                {
+                  title: '2. State Classical Probability Formula',
+                  latex: `P(A) = \\frac{n(A)}{n(S)}`,
+                  explanation: 'For a finite sample space with equally likely outcomes, probability is the ratio of favorable outcomes to total outcomes.',
+                },
+                {
+                  title: '3. Substitute Counts',
+                  latex: `P(\\text{even}) = \\frac{3}{6}`,
+                  explanation: 'Substitute n(A) = 3 favorable even faces and n(S) = 6 total faces.',
+                },
+                {
+                  title: '4. Simplify & Final Answer',
+                  latex: `P(\\text{even}) = \\frac{3}{6} = \\frac{1}{2} = ${fmt(t1EasyDieEven)}`,
+                  explanation: 'Exactly half of the 6 faces are even, giving a probability of 0.5.',
                   highlight: true,
                 },
               ],
@@ -229,9 +244,24 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Divide favorable pairs by 36',
-                  latex: `P(\\text{sum} = 7) = \\frac{6}{36} = ${fmt(t1MedTwoDiceSum7, 4)}`,
-                  explanation: '6 out of 36 ordered pairs sum to 7.',
+                  title: '1. Define Sample Space',
+                  latex: `S = \\{(d_1, d_2) : d_1, d_2 \\in \\{1,2,3,4,5,6\\}\\}, \\quad n(S) = 6 \\times 6 = 36`,
+                  explanation: 'Rolling two distinct dice produces 36 equally likely ordered pairs.',
+                },
+                {
+                  title: '2. List Favorable Outcomes for Sum = 7',
+                  latex: `A = \\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\\}, \\quad n(A) = 6`,
+                  explanation: 'Enumerate all ordered pairs (d_1, d_2) such that d_1 + d_2 = 7.',
+                },
+                {
+                  title: '3. State Classical Probability Formula',
+                  latex: `P(A) = \\frac{n(A)}{n(S)}`,
+                  explanation: 'Divide the count of favorable pairs by the total number of ordered pairs.',
+                },
+                {
+                  title: '4. Substitute & Final Answer',
+                  latex: `P(\\text{sum} = 7) = \\frac{6}{36} = \\frac{1}{6} = ${fmt(t1MedTwoDiceSum7, 4)}`,
+                  explanation: '6 out of 36 ordered pairs sum to 7, which simplifies to 1/6 (approx. 0.1667).',
                   highlight: true,
                 },
               ],
@@ -250,9 +280,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Use Complement Rule',
-                  latex: `P(\\text{at least one 6}) = 1 - \\frac{25}{36} = \\frac{11}{36} = ${fmt(t1ExamAtLeastOneSix, 4)}`,
-                  explanation: 'Counting "no 6" ($25$ outcomes) is faster than listing all $11$ outcomes with a 6.',
+                  title: '1. Define Event & Complement',
+                  latex: `A = \\{\\text{at least one } 6\\}, \\quad A' = \\{\\text{neither die shows } 6\\}`,
+                  explanation: 'It is much simpler to count outcomes with no 6s and subtract from 1.',
+                },
+                {
+                  title: '2. Count Complement Outcomes',
+                  latex: `n(A') = 5 \\times 5 = 25, \\quad n(S) = 6 \\times 6 = 36`,
+                  explanation: 'Each die has 5 non-6 faces ({1, 2, 3, 4, 5}), yielding 25 pairs with no 6.',
+                },
+                {
+                  title: '3. Compute Complement Probability',
+                  latex: `P(A') = \\frac{n(A')}{n(S)} = \\frac{25}{36}`,
+                  explanation: 'Probability that neither die lands on 6.',
+                },
+                {
+                  title: '4. Apply Complement Rule',
+                  latex: `P(A) = 1 - P(A') = 1 - \\frac{25}{36} = \\frac{11}{36}`,
+                  explanation: 'Subtract P(A\') from 1 to obtain P(A).',
+                },
+                {
+                  title: '5. Final Answer & Interpretation',
+                  latex: `P(\\text{at least one 6}) = \\frac{11}{36} = ${fmt(t1ExamAtLeastOneSix, 4)}`,
+                  explanation: '11 out of 36 outcomes contain at least one 6 (approx. 30.56%).',
                   highlight: true,
                 },
               ],
@@ -415,9 +465,24 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply Addition Theorem',
-                  latex: `P(A \\cup B) = 0.4 + 0.5 - 0.2 = ${fmt(t2EasyAdd.value)}`,
-                  explanation: 'Subtracted overlap $0.2$.',
+                  title: '1. Identify Given Probabilities',
+                  latex: `P(A) = 0.4, \\quad P(B) = 0.5, \\quad P(A \\cap B) = 0.2`,
+                  explanation: 'Events A and B overlap with joint probability 0.2.',
+                },
+                {
+                  title: '2. State Addition Theorem',
+                  latex: `P(A \\cup B) = P(A) + P(B) - P(A \\cap B)`,
+                  explanation: 'Subtract P(A ∩ B) once so the overlap is not double-counted.',
+                },
+                {
+                  title: '3. Substitute Values',
+                  latex: `P(A \\cup B) = 0.4 + 0.5 - 0.2`,
+                  explanation: 'Plug each given probability into the formula.',
+                },
+                {
+                  title: '4. Compute & Final Answer',
+                  latex: `P(A \\cup B) = 0.9 - 0.2 = ${fmt(t2EasyAdd.value)}`,
+                  explanation: 'Adding P(A) + P(B) = 0.9 and subtracting the overlap 0.2 gives 0.7.',
                   highlight: true,
                 },
               ],
@@ -436,9 +501,24 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Add probabilities (disjoint)',
-                  latex: `P(A \\cup B) = 0.35 + 0.45 - 0 = ${fmt(t2MedDisjointAdd.value)}`,
-                  explanation: 'No overlap exists for mutually exclusive events.',
+                  title: '1. Identify Given Probabilities & Disjointness',
+                  latex: `P(A) = 0.35, \\quad P(B) = 0.45, \\quad P(A \\cap B) = 0`,
+                  explanation: 'Mutually exclusive (disjoint) events cannot occur together, so their intersection has probability 0.',
+                },
+                {
+                  title: '2. State Addition Theorem',
+                  latex: `P(A \\cup B) = P(A) + P(B) - P(A \\cap B)`,
+                  explanation: 'General addition rule simplifies to P(A) + P(B) when P(A ∩ B) = 0.',
+                },
+                {
+                  title: '3. Substitute Values',
+                  latex: `P(A \\cup B) = 0.35 + 0.45 - 0`,
+                  explanation: 'Substitute P(A) = 0.35, P(B) = 0.45, and P(A ∩ B) = 0.',
+                },
+                {
+                  title: '4. Final Answer',
+                  latex: `P(A \\cup B) = ${fmt(t2MedDisjointAdd.value)}`,
+                  explanation: 'With zero overlap, the probability that A or B occurs is 0.8.',
                   highlight: true,
                 },
               ],
@@ -457,9 +537,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply De Morgan + Addition Theorem',
-                  latex: `P(A' \\cap B') = 1 - P(A \\cup B) = 1 - (0.6 + 0.5 - 0.3) = ${fmt(t2ExamCompNotUnion)}`,
-                  explanation: 'De Morgan’s Law converts "neither" into the complement of union.',
+                  title: '1. Identify Given Probabilities & Target Event',
+                  latex: `P(A) = 0.6, \\quad P(B) = 0.5, \\quad P(A \\cap B) = 0.3`,
+                  explanation: 'The event "neither A nor B occurs" is represented by A\' ∩ B\'.',
+                },
+                {
+                  title: '2. Apply De Morgan’s Law',
+                  latex: `A' \\cap B' = (A \\cup B)' \\implies P(A' \\cap B') = 1 - P(A \\cup B)`,
+                  explanation: 'De Morgan’s Law converts the intersection of complements into the complement of the union.',
+                },
+                {
+                  title: '3. State Addition Theorem & Substitute',
+                  latex: `P(A \\cup B) = P(A) + P(B) - P(A \\cap B) = 0.6 + 0.5 - 0.3`,
+                  explanation: 'Compute P(A ∪ B) first using the Addition Theorem.',
+                },
+                {
+                  title: '4. Compute Union Probability',
+                  latex: `P(A \\cup B) = 1.1 - 0.3 = 0.8`,
+                  explanation: 'Probability that at least one of A or B occurs is 0.8.',
+                },
+                {
+                  title: '5. Final Answer via Complement',
+                  latex: `P(A' \\cap B') = 1 - 0.8 = ${fmt(t2ExamCompNotUnion)}`,
+                  explanation: 'Subtracting P(A ∪ B) = 0.8 from 1 gives 0.2 as the probability neither occurs.',
                   highlight: true,
                 },
               ],
@@ -622,9 +722,24 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply Conditional Probability formula',
-                  latex: `P(A \\mid B) = \\frac{0.24}{0.6} = ${fmt(t3EasyCond.value)}`,
-                  explanation: 'Divided joint probability by conditioning event probability.',
+                  title: '1. Identify Given Probabilities',
+                  latex: `P(A \\cap B) = 0.24, \\quad P(B) = 0.6 > 0`,
+                  explanation: 'We are given the joint probability of A and B and the probability of the conditioning event B.',
+                },
+                {
+                  title: '2. State Conditional Probability Formula',
+                  latex: `P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}`,
+                  explanation: 'Conditioning on B restricts the sample space to B and divides the joint probability by P(B).',
+                },
+                {
+                  title: '3. Substitute Values',
+                  latex: `P(A \\mid B) = \\frac{0.24}{0.6}`,
+                  explanation: 'Plug in P(A ∩ B) = 0.24 in the numerator and P(B) = 0.6 in the denominator.',
+                },
+                {
+                  title: '4. Final Answer',
+                  latex: `P(A \\mid B) = ${fmt(t3EasyCond.value)}`,
+                  explanation: 'Given that B occurred, there is a 0.4 (40%) probability that A also occurred.',
                   highlight: true,
                 },
               ],
@@ -643,9 +758,24 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Apply Multiplication Theorem',
-                  latex: `P(A \\cap B) = 0.7 \\times 0.8 = ${fmt(t3MedMult.value)}`,
-                  explanation: 'Multiplied prior by conditional probability.',
+                  title: '1. Identify Given Probabilities',
+                  latex: `P(A) = 0.7, \\quad P(B \\mid A) = 0.8`,
+                  explanation: 'We know the prior probability of A and the conditional probability of B given A.',
+                },
+                {
+                  title: '2. State Multiplication Theorem',
+                  latex: `P(A \\cap B) = P(A) \\cdot P(B \\mid A)`,
+                  explanation: 'Rearranging P(B | A) = P(A ∩ B) / P(A) yields the Multiplication Theorem.',
+                },
+                {
+                  title: '3. Substitute Values',
+                  latex: `P(A \\cap B) = 0.7 \\times 0.8`,
+                  explanation: 'Multiply the prior P(A) = 0.7 by the conditional P(B | A) = 0.8.',
+                },
+                {
+                  title: '4. Final Answer',
+                  latex: `P(A \\cap B) = ${fmt(t3MedMult.value)}`,
+                  explanation: 'The joint probability that both A and B occur is 0.56.',
                   highlight: true,
                 },
               ],
@@ -664,9 +794,24 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Check Independence',
-                  latex: `P(A)\\cdot P(B) = 0.5 \\times 0.4 = ${fmt(t3ExamIndep.value.product)} = P(A \\cap B)`,
-                  explanation: 'Since $P(A \\cap B) = P(A)P(B)$, $A$ and $B$ are independent.',
+                  title: '1. Identify Given Probabilities',
+                  latex: `P(A) = 0.5, \\quad P(B) = 0.4, \\quad P(A \\cap B) = 0.2`,
+                  explanation: 'We have both marginal probabilities and the joint probability.',
+                },
+                {
+                  title: '2. State Independence Condition',
+                  latex: `A \\perp B \\iff P(A \\cap B) = P(A) \\cdot P(B)`,
+                  explanation: 'Two events are statistically independent if and only if their joint probability equals the product of their marginals.',
+                },
+                {
+                  title: '3. Compute Product P(A)·P(B)',
+                  latex: `P(A) \\cdot P(B) = 0.5 \\times 0.4 = ${fmt(t3ExamIndep.value.product)}`,
+                  explanation: 'Multiply the individual probabilities P(A) and P(B).',
+                },
+                {
+                  title: '4. Compare & Conclude',
+                  latex: `P(A) \\cdot P(B) = ${fmt(t3ExamIndep.value.product)} = P(A \\cap B) = 0.2`,
+                  explanation: 'Since P(A)·P(B) = 0.2 matches P(A ∩ B) = 0.2, events A and B are independent.',
                   highlight: true,
                 },
               ],
@@ -844,9 +989,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute Total Probability',
-                  latex: `P(A) = 0.6(0.05) + 0.4(0.10) = 0.03 + 0.04 = ${fmt(t4EasyTotal.value)}`,
-                  explanation: 'Overall defect rate is $7\\%$.',
+                  title: '1. Define Partition & Likelihoods',
+                  latex: `P(B_1) = 0.6, \\; P(B_2) = 0.4; \\quad P(A \\mid B_1) = 0.05, \\; P(A \\mid B_2) = 0.10`,
+                  explanation: 'Suppliers B_1 and B_2 form a mutually exclusive, exhaustive partition (0.6 + 0.4 = 1), and A is the event "chip is defective".',
+                },
+                {
+                  title: '2. State Law of Total Probability',
+                  latex: `P(A) = P(B_1)P(A \\mid B_1) + P(B_2)P(A \\mid B_2)`,
+                  explanation: 'Sum the weighted defect rates across all suppliers in the partition.',
+                },
+                {
+                  title: '3. Substitute Values',
+                  latex: `P(A) = (0.6)(0.05) + (0.4)(0.10)`,
+                  explanation: 'Multiply each supplier\'s share by its defect rate.',
+                },
+                {
+                  title: '4. Compute Joint Contributions',
+                  latex: `P(B_1 \\cap A) = 0.03, \\quad P(B_2 \\cap A) = 0.04`,
+                  explanation: '3% of all chips are defective from B_1, and 4% are defective from B_2.',
+                },
+                {
+                  title: '5. Final Answer',
+                  latex: `P(A) = 0.03 + 0.04 = ${fmt(t4EasyTotal.value)}`,
+                  explanation: 'The overall probability of selecting a defective chip is 0.07 (7%).',
                   highlight: true,
                 },
               ],
@@ -865,9 +1030,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute P(A) and Posterior',
-                  latex: `P(A) = ${fmt(t4MedBayes.value.totalProb, 4)} \\implies P(B_2 \\mid A) = \\frac{0.030}{0.042} = ${fmt(t4MedBayes.value.posteriors[1], 4)}`,
-                  explanation: 'Over $71\\%$ of defective items come from $B_2$.',
+                  title: '1. Define Partition & Likelihoods',
+                  latex: `P(B_1) = 0.4, \\; P(B_2) = 0.6; \\quad P(A \\mid B_1) = 0.03, \\; P(A \\mid B_2) = 0.05`,
+                  explanation: 'Machines B_1 and B_2 form a partition (0.4 + 0.6 = 1), and A denotes the event "item is defective".',
+                },
+                {
+                  title: '2. State Bayes’ Theorem',
+                  latex: `P(B_2 \\mid A) = \\frac{P(B_2)P(A \\mid B_2)}{P(B_1)P(A \\mid B_1) + P(B_2)P(A \\mid B_2)}`,
+                  explanation: 'Divide the joint probability of B_2 and A by the total probability P(A).',
+                },
+                {
+                  title: '3. Compute Joint Probabilities',
+                  latex: `P(B_1 \\cap A) = 0.4(0.03) = 0.012, \\quad P(B_2 \\cap A) = 0.6(0.05) = 0.030`,
+                  explanation: 'Compute prior × likelihood for each machine.',
+                },
+                {
+                  title: '4. Compute Total Probability P(A)',
+                  latex: `P(A) = 0.012 + 0.030 = ${fmt(t4MedBayes.value.totalProb, 4)}`,
+                  explanation: 'Sum the joint probabilities to get the Bayes denominator P(A) = 0.042.',
+                },
+                {
+                  title: '5. Compute Posterior & Interpret',
+                  latex: `P(B_2 \\mid A) = \\frac{0.030}{0.042} = ${fmt(t4MedBayes.value.posteriors[1], 4)}`,
+                  explanation: 'Given a defective item, there is about a 71.43% chance it came from machine B_2.',
                   highlight: true,
                 },
               ],
@@ -886,14 +1071,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute joints and total probability',
-                  latex: `P(A) = 0.006 + 0.015 + 0.010 = ${fmt(t4ExamBayes.value.totalProb, 4)}`,
-                  explanation: 'Sum of all three joint probabilities.',
+                  title: '1. Define Partition & Likelihoods',
+                  latex: `P(S_1)=0.3, \\; P(S_2)=0.5, \\; P(S_3)=0.2; \\quad P(A\\mid S_1)=0.02, \\; P(A\\mid S_2)=0.03, \\; P(A\\mid S_3)=0.05`,
+                  explanation: 'Servers S_1, S_2, S_3 partition the job traffic (0.3 + 0.5 + 0.2 = 1), and A is the event "job crashes".',
                 },
                 {
-                  title: 'Compute Posterior P(S_3 | A)',
+                  title: '2. State Bayes’ Theorem',
+                  latex: `P(S_3 \\mid A) = \\frac{P(S_3)P(A \\mid S_3)}{\\sum_{i=1}^{3} P(S_i)P(A \\mid S_i)}`,
+                  explanation: 'Posterior probability of S_3 equals its joint crash probability divided by total crash probability P(A).',
+                },
+                {
+                  title: '3. Compute Each Joint Probability',
+                  latex: `P(S_1 \\cap A) = 0.3(0.02) = 0.006, \\; P(S_2 \\cap A) = 0.5(0.03) = 0.015, \\; P(S_3 \\cap A) = 0.2(0.05) = 0.010`,
+                  explanation: 'Multiply each server\'s traffic share by its crash rate.',
+                },
+                {
+                  title: '4. Compute Total Probability P(A)',
+                  latex: `P(A) = 0.006 + 0.015 + 0.010 = ${fmt(t4ExamBayes.value.totalProb, 4)}`,
+                  explanation: 'Overall crash probability across all three servers is 0.031 (3.1%).',
+                },
+                {
+                  title: '5. Compute Posterior & Interpret',
                   latex: `P(S_3 \\mid A) = \\frac{0.010}{0.031} = ${fmt(t4ExamBayes.value.posteriors[2], 4)}`,
-                  explanation: 'Posterior probability for server $S_3$.',
+                  explanation: 'Even though S_3 handles only 20% of jobs, its higher 5% crash rate gives it a 32.26% posterior share of crashes.',
                   highlight: true,
                 },
               ],
@@ -1062,9 +1262,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute Posterior',
+                  title: '1. Define Events, Priors & Likelihoods',
+                  latex: `P(D) = 0.01, \\; P(H) = 1 - 0.01 = 0.99; \\quad P(+ \\mid D) = 0.95, \\; P(+ \\mid H) = 0.05`,
+                  explanation: 'D = diseased, H = healthy (complement), and + = positive test result.',
+                },
+                {
+                  title: '2. State Bayes’ Theorem',
+                  latex: `P(D \\mid +) = \\frac{P(D)P(+ \\mid D)}{P(D)P(+ \\mid D) + P(H)P(+ \\mid H)}`,
+                  explanation: 'Positive predictive value is the true-positive joint probability divided by total positive rate P(+).',
+                },
+                {
+                  title: '3. Compute True-Positive & False-Positive Joints',
+                  latex: `P(D \\cap +) = 0.01(0.95) = 0.0095, \\quad P(H \\cap +) = 0.99(0.05) = 0.0495`,
+                  explanation: 'Notice that false positives (0.0495) outnumber true positives (0.0095) because the disease is rare.',
+                },
+                {
+                  title: '4. Compute Total Positive Rate P(+)',
+                  latex: `P(+) = 0.0095 + 0.0495 = ${fmt(t5MedScreenBayes.value.totalProb, 4)}`,
+                  explanation: '5.9% of all tested individuals test positive.',
+                },
+                {
+                  title: '5. Compute Posterior & Interpret',
                   latex: `P(D \\mid +) = \\frac{0.0095}{0.0590} = ${fmt(t5MedScreenBayes.value.posteriors[0], 4)}`,
-                  explanation: 'Only $16.1\\%$ chance of disease despite a $95\\%$ accurate test!',
+                  explanation: 'Only ~16.1% of positive tests are true cases (the base-rate fallacy), despite 95% test sensitivity.',
                   highlight: true,
                 },
               ],
@@ -1083,9 +1303,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute Fault Posterior',
+                  title: '1. Define Partition & Likelihoods',
+                  latex: `P(A)=0.5, \\; P(B)=0.3, \\; P(C)=0.2; \\quad P(T\\mid A)=0.01, \\; P(T\\mid B)=0.04, \\; P(T\\mid C)=0.08`,
+                  explanation: 'Nodes A, B, C partition all requests (0.5 + 0.3 + 0.2 = 1), and T denotes a timeout event.',
+                },
+                {
+                  title: '2. State Bayes’ Theorem',
+                  latex: `P(B \\mid T) = \\frac{P(B)P(T \\mid B)}{P(A)P(T \\mid A) + P(B)P(T \\mid B) + P(C)P(T \\mid C)}`,
+                  explanation: 'Divide Node B\'s joint timeout probability by the total timeout probability P(T).',
+                },
+                {
+                  title: '3. Compute Each Joint Probability',
+                  latex: `P(A \\cap T) = 0.5(0.01) = 0.005, \\; P(B \\cap T) = 0.3(0.04) = 0.012, \\; P(C \\cap T) = 0.2(0.08) = 0.016`,
+                  explanation: 'Multiply each node\'s traffic share by its timeout rate.',
+                },
+                {
+                  title: '4. Compute Total Timeout Probability P(T)',
+                  latex: `P(T) = 0.005 + 0.012 + 0.016 = ${fmt(t5FaultBayes.value.totalProb, 4)}`,
+                  explanation: 'Overall timeout rate across the distributed system is 0.033 (3.3%).',
+                },
+                {
+                  title: '5. Compute Posterior & Interpret',
                   latex: `P(\\text{Node B} \\mid \\text{Timeout}) = \\frac{0.012}{0.033} = ${fmt(t5FaultBayes.value.posteriors[1], 4)}`,
-                  explanation: 'Node B accounts for $36.36\\%$ of timeouts.',
+                  explanation: 'Given a timeout occurred, Node B is responsible 36.36% of the time.',
                   highlight: true,
                 },
               ],
@@ -1104,9 +1344,29 @@ export const module3: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Identify Maximum A Posteriori (MAP) Node',
+                  title: '1. List Priors & Likelihoods',
+                  latex: `P(A)=0.5, \\; P(B)=0.3, \\; P(C)=0.2; \\quad P(T\\mid A)=0.01, \\; P(T\\mid B)=0.04, \\; P(T\\mid C)=0.08`,
+                  explanation: 'Each node has a traffic prior and a conditional timeout rate.',
+                },
+                {
+                  title: '2. State MAP (Maximum A Posteriori) Criterion',
+                  latex: `\\arg\\max_{i \\in \\{A,B,C\\}} P(i \\mid T) = \\arg\\max_{i \\in \\{A,B,C\\}} P(i)P(T \\mid i)`,
+                  explanation: 'Because P(T) is the same denominator for all nodes, the node with the largest joint numerator is the MAP cause.',
+                },
+                {
+                  title: '3. Compute & Compare Joint Probabilities',
+                  latex: `P(A \\cap T) = 0.005 < P(B \\cap T) = 0.012 < P(C \\cap T) = 0.016`,
+                  explanation: 'Node C has the largest joint probability (0.016), so Node C is the most likely cause.',
+                },
+                {
+                  title: '4. Compute Total Probability P(T)',
+                  latex: `P(T) = 0.005 + 0.012 + 0.016 = ${fmt(t5FaultBayes.value.totalProb, 4)}`,
+                  explanation: 'Sum all three joint probabilities to obtain the normalizing denominator 0.033.',
+                },
+                {
+                  title: '5. Compute MAP Posterior & Interpret',
                   latex: `P(\\text{Node C} \\mid \\text{Timeout}) = \\frac{0.016}{0.033} = ${fmt(t5FaultBayes.value.posteriors[2], 4)}`,
-                  explanation: 'Node C is the MAP cause ($48.48\\%$).',
+                  explanation: 'Node C is the MAP root cause with posterior probability ~48.48%.',
                   highlight: true,
                 },
               ],

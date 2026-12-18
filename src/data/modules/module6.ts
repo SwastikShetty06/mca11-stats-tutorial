@@ -263,9 +263,24 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Two-tailed critical value',
+                  title: '1. Identify test type & significance level',
+                  latex: '\\text{Two-tailed } z\\text{-test}, \\quad \\alpha = 0.05',
+                  explanation: 'A two-tailed test splits the significance level α equally into both outer tails of N(0, 1).',
+                },
+                {
+                  title: '2. Split α into two tails',
+                  latex: '\\text{Area in each tail} = \\frac{\\alpha}{2} = \\frac{0.05}{2} = 0.025',
+                  explanation: 'The upper rejection region has area 0.025 and the lower rejection region has area 0.025.',
+                },
+                {
+                  title: '3. Convert to left-tail CDF',
+                  latex: '\\Phi(z_{\\alpha/2}) = 1 - \\frac{\\alpha}{2} = 1 - 0.025 = 0.975',
+                  explanation: 'Standard normal tables and inverse CDF functions use the cumulative area to the left of z.',
+                },
+                {
+                  title: '4. Critical value & decision rule',
                   latex: `z_{0.025} = \\Phi^{-1}(0.975) = ${r(p61EasyCrit.value, 3)}`,
-                  explanation: 'Reject H₀ if |z| > 1.96.',
+                  explanation: `Reject H₀ if |z| > ${r(p61EasyCrit.value, 3)}; otherwise, fail to reject H₀.`,
                   highlight: true,
                 },
               ],
@@ -284,9 +299,24 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute β',
-                  latex: `\\beta = \\Phi\\left(\\frac{105 - 110}{5}\\right) = \\Phi(-1) = ${r(p61MedBeta.value)}`,
-                  explanation: 'Probability of failing to reject H₀ when μ₁ = 110.',
+                  title: '1. Identify distribution under H₁ & fail-to-reject region',
+                  latex: '\\bar{X} \\mid H_1 \\sim N(\\mu_1 = 110, \\; \\text{SE} = 5), \\quad \\text{Fail to reject } H_0 \\text{ when } \\bar{X} \\le 105',
+                  explanation: 'Since the rejection region is X̄ > 105, its complement X̄ ≤ 105 is the fail-to-reject region.',
+                },
+                {
+                  title: '2. State Type II error (β) formula',
+                  latex: '\\beta = P(\\text{Fail to Reject } H_0 \\mid H_1 \\text{ is True}) = P(\\bar{X} \\le 105 \\mid \\mu_1 = 110) = \\Phi\\left(\\frac{x_c - \\mu_1}{\\text{SE}}\\right)',
+                  explanation: 'Standardize the cutoff x_c = 105 using the alternative mean μ₁ = 110 and SE = 5.',
+                },
+                {
+                  title: '3. Substitute & standardize',
+                  latex: 'z = \\frac{105 - 110}{5} = \\frac{-5}{5} = -1.0',
+                  explanation: 'The cutoff 105 lies 1 standard error below the true mean μ₁ = 110.',
+                },
+                {
+                  title: '4. Evaluate CDF & conclusion',
+                  latex: `\\beta = \\Phi(-1.0) = 1 - \\Phi(1.0) = ${r(p61MedBeta.value)}`,
+                  explanation: `There is a ${r(p61MedBeta.value * 100, 2)}% probability of committing a Type II error (failing to reject H₀ when μ₁ = 110).`,
                   highlight: true,
                 },
               ],
@@ -305,14 +335,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: '1. Critical cutoff',
-                  latex: `x_c = 50 + ${r(normalInverseCDF(0.99, 0, 1).value, 3)}(2) = ${r(p61ExamCrit.value, 3)}`,
-                  explanation: 'Cutoff for rejecting H₀ at α = 0.01.',
+                  title: '1. State hypotheses & test parameters',
+                  latex: 'H_0: \\mu = 50 \\quad \\text{vs.} \\quad H_1: \\mu > 50 \\; (\\text{right-tailed}), \\quad \\alpha = 0.01, \\; \\text{SE} = 2, \\; \\mu_1 = 56',
+                  explanation: 'We first find the rejection cutoff under H₀ at α = 0.01, then compute the probability of exceeding it under μ₁ = 56.',
                 },
                 {
-                  title: '2. Power',
-                  latex: `\\text{Power} = 1 - \\Phi\\left(\\frac{${r(p61ExamCrit.value, 3)} - 56}{2}\\right) = ${r(p61ExamPower)}`,
-                  explanation: 'Probability of correctly rejecting H₀ when μ = 56.',
+                  title: '2. Find critical z-score & cutoff x_c',
+                  latex: `z_{0.01} = \\Phi^{-1}(0.99) = ${r(normalInverseCDF(0.99, 0, 1).value, 3)} \\implies x_c = 50 + ${r(normalInverseCDF(0.99, 0, 1).value, 3)}(2) = ${r(p61ExamCrit.value, 3)}`,
+                  explanation: `We reject H₀ whenever X̄ > ${r(p61ExamCrit.value, 3)}.`,
+                },
+                {
+                  title: '3. Standardize x_c under H₁ (μ₁ = 56)',
+                  latex: `z_1 = \\frac{${r(p61ExamCrit.value, 3)} - 56}{2} = ${r((p61ExamCrit.value - 56) / 2, 3)}`,
+                  explanation: 'Convert the cutoff into a Z-score under the alternative distribution N(56, 2²).',
+                },
+                {
+                  title: '4. Compute Type II error β',
+                  latex: `\\beta = P(\\bar{X} \\le ${r(p61ExamCrit.value, 3)} \\mid \\mu_1 = 56) = \\Phi(${r((p61ExamCrit.value - 56) / 2, 3)}) = ${r(normalCDF(p61ExamCrit.value, 56, 2).value)}`,
+                  explanation: 'β is the probability of failing to reject H₀ even though μ₁ = 56.',
+                },
+                {
+                  title: '5. Compute Power & conclusion',
+                  latex: `\\text{Power} = 1 - \\beta = 1 - ${r(normalCDF(p61ExamCrit.value, 56, 2).value)} = ${r(p61ExamPower)}`,
+                  explanation: `The test has an ${r(p61ExamPower * 100, 2)}% probability of correctly rejecting H₀ when the true mean is 56.`,
                   highlight: true,
                 },
               ],
@@ -479,9 +524,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute z-statistic',
-                  latex: `z = \\frac{103 - 100}{12 / \\sqrt{36}} = ${r(p62Easy.value.statistic)}`,
-                  explanation: `Right-tailed p-value = ${r(p62Easy.value.pValue)}.`,
+                  title: '1. State hypotheses & test setup',
+                  latex: 'H_0: \\mu = 100 \\quad \\text{vs.} \\quad H_1: \\mu > 100 \\; (\\text{right-tailed}), \\quad \\alpha = 0.05, \\; n = 36 \\ge 30, \\; \\sigma = 12',
+                  explanation: 'Large sample (n = 36) with known population SD σ = 12 calls for a one-sample z-test.',
+                },
+                {
+                  title: '2. State z-test formula',
+                  latex: 'z = \\frac{\\bar{x} - \\mu_0}{\\text{SE}}, \\qquad \\text{SE} = \\frac{\\sigma}{\\sqrt{n}}',
+                  explanation: 'Standardize the difference between sample mean and hypothesized mean by the standard error.',
+                },
+                {
+                  title: '3. Compute SE & substitute values',
+                  latex: '\\text{SE} = \\frac{12}{\\sqrt{36}} = \\frac{12}{6} = 2, \\qquad z = \\frac{103 - 100}{2}',
+                  explanation: 'Plug σ = 12, n = 36, x̄ = 103, and μ₀ = 100 into the formula.',
+                },
+                {
+                  title: '4. Arithmetic, critical value & p-value',
+                  latex: `z = \\frac{3}{2} = ${r(p62Easy.value.statistic)}, \\quad z_{0.05} = 1.645, \\quad p\\text{-value} = 1 - \\Phi(1.5) = ${r(p62Easy.value.pValue)}`,
+                  explanation: 'Compare z = 1.5 against the right-tailed critical value 1.645 (and p-value against α = 0.05).',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `z = ${r(p62Easy.value.statistic)} < 1.645 \\; (p = ${r(p62Easy.value.pValue)} > 0.05) \\implies \\text{Fail to Reject } H_0`,
+                  explanation: `Fail to Reject H₀: ${p62Easy.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -500,9 +565,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Single-proportion z-test',
-                  latex: `z = \\frac{0.58 - 0.50}{\\sqrt{0.5(0.5)/100}} = ${r(p62Med.value.statistic)}`,
-                  explanation: ex62Z.value.rejectH0 ? p62Med.value.decisionText : p62Med.value.decisionText,
+                  title: '1. State hypotheses & test setup',
+                  latex: 'H_0: P = 0.50 \\quad \\text{vs.} \\quad H_1: P \\ne 0.50 \\; (\\text{two-tailed}), \\quad \\alpha = 0.05, \\; n = 100, \\; \\hat{p} = 0.58',
+                  explanation: 'Testing a single population proportion with large sample n = 100.',
+                },
+                {
+                  title: '2. State single-proportion z-test formula',
+                  latex: 'z = \\frac{\\hat{p} - P_0}{\\text{SE}}, \\qquad \\text{SE} = \\sqrt{\\frac{P_0 Q_0}{n}}, \\quad Q_0 = 1 - P_0',
+                  explanation: 'Under H₀, the standard error uses P₀ and Q₀ = 1 - P₀ rather than p̂.',
+                },
+                {
+                  title: '3. Compute SE & substitute values',
+                  latex: 'Q_0 = 0.50, \\quad \\text{SE} = \\sqrt{\\frac{0.50 \\times 0.50}{100}} = \\sqrt{0.0025} = 0.05, \\quad z = \\frac{0.58 - 0.50}{0.05}',
+                  explanation: 'Evaluate the standard error SE = 0.05 and substitute p̂ = 0.58, P₀ = 0.50.',
+                },
+                {
+                  title: '4. Arithmetic, critical value & p-value',
+                  latex: `z = \\frac{0.08}{0.05} = ${r(p62Med.value.statistic)}, \\quad z_{0.025} = 1.96, \\quad p\\text{-value} = 2[1 - \\Phi(1.6)] = ${r(p62Med.value.pValue)}`,
+                  explanation: 'Compare |z| = 1.6 against ±1.96 (and two-tailed p-value against α = 0.05).',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `|z| = ${r(p62Med.value.statistic)} < 1.96 \\; (p = ${r(p62Med.value.pValue)} > 0.05) \\implies \\text{Fail to Reject } H_0`,
+                  explanation: `Fail to Reject H₀: ${p62Med.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -521,9 +606,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Two-sample z-statistic',
-                  latex: `z = \\frac{82 - 78}{\\sqrt{\\frac{6^2}{40} + \\frac{8^2}{50}}} = ${r(p62Exam.value.statistic)}`,
-                  explanation: p62Exam.value.decisionText,
+                  title: '1. State hypotheses & test setup',
+                  latex: 'H_0: \\mu_1 = \\mu_2 \\quad \\text{vs.} \\quad H_1: \\mu_1 \\ne \\mu_2 \\; (\\text{two-tailed}), \\quad \\alpha = 0.05, \\; n_1 = 40, \\; n_2 = 50',
+                  explanation: 'Both samples are large (n₁, n₂ ≥ 30) with known standard deviations σ₁ = 6 and σ₂ = 8.',
+                },
+                {
+                  title: '2. State two-sample z-test formula',
+                  latex: 'z = \\frac{\\bar{x}_1 - \\bar{x}_2}{\\text{SE}}, \\qquad \\text{SE} = \\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}}',
+                  explanation: 'The variance of the difference of two independent sample means is the sum of their individual variances.',
+                },
+                {
+                  title: '3. Compute SE & substitute values',
+                  latex: '\\frac{6^2}{40} = \\frac{36}{40} = 0.9, \\quad \\frac{8^2}{50} = \\frac{64}{50} = 1.28 \\implies \\text{SE} = \\sqrt{0.9 + 1.28} = \\sqrt{2.18} \\approx 1.4765',
+                  explanation: 'Compute each variance term, add them, and take the square root.',
+                },
+                {
+                  title: '4. Arithmetic, critical value & p-value',
+                  latex: `z = \\frac{82 - 78}{1.4765} = \\frac{4}{1.4765} = ${r(p62Exam.value.statistic)}, \\quad z_{0.025} = 1.96, \\quad p\\text{-value} = ${r(p62Exam.value.pValue)}`,
+                  explanation: 'Divide the mean difference 4 by SE ≈ 1.4765 and compare against ±1.96.',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `|z| = ${r(p62Exam.value.statistic)} > 1.96 \\; (p = ${r(p62Exam.value.pValue)} < 0.05) \\implies \\text{Reject } H_0`,
+                  explanation: `Reject H₀: ${p62Exam.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -683,9 +788,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute t-statistic',
-                  latex: `t = \\frac{18 - 15}{4 / \\sqrt{16}} = ${r(p63Easy.value.statistic, 3)}`,
-                  explanation: `With df = 15, ${p63Easy.value.decisionText}`,
+                  title: '1. State hypotheses & degrees of freedom',
+                  latex: 'H_0: \\mu = 15 \\quad \\text{vs.} \\quad H_1: \\mu \\ne 15 \\; (\\text{two-tailed}), \\quad \\alpha = 0.05, \\; n = 16 < 30 \\implies \\text{df} = n - 1 = 15',
+                  explanation: 'Small sample (n < 30) with sample SD s = 4 (σ unknown) requires Student’s t-test with df = 15.',
+                },
+                {
+                  title: '2. State one-sample t-test formula',
+                  latex: 't = \\frac{\\bar{x} - \\mu_0}{\\text{SE}}, \\qquad \\text{SE} = \\frac{s}{\\sqrt{n}}',
+                  explanation: 'Use sample standard deviation s in place of unknown σ.',
+                },
+                {
+                  title: '3. Compute SE & substitute values',
+                  latex: '\\text{SE} = \\frac{4}{\\sqrt{16}} = \\frac{4}{4} = 1, \\qquad t = \\frac{18 - 15}{1}',
+                  explanation: 'Calculate SE = 1 and substitute x̄ = 18, μ₀ = 15.',
+                },
+                {
+                  title: '4. Arithmetic, critical value & p-value',
+                  latex: `t = ${r(p63Easy.value.statistic, 3)}, \\quad t_{0.025, 15} = ${r(p63Easy.value.criticalValue, 3)}, \\quad p\\text{-value} = ${r(p63Easy.value.pValue)}`,
+                  explanation: 'Look up the two-tailed t critical value for df = 15 at α = 0.05.',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `|t| = ${r(p63Easy.value.statistic, 3)} > ${r(p63Easy.value.criticalValue, 3)} \\; (p = ${r(p63Easy.value.pValue)} < 0.05) \\implies \\text{Reject } H_0`,
+                  explanation: `Reject H₀: ${p63Easy.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -704,9 +829,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Two-sample pooled t-statistic',
-                  latex: `t = ${r(p63Med.value.statistic, 3)} \\quad (df = ${p63Med.value.df})`,
-                  explanation: p63Med.value.decisionText,
+                  title: '1. State hypotheses & degrees of freedom',
+                  latex: 'H_0: \\mu_1 = \\mu_2 \\quad \\text{vs.} \\quad H_1: \\mu_1 \\ne \\mu_2 \\; (\\text{two-tailed}), \\quad \\alpha = 0.05, \\; \\text{df} = n_1 + n_2 - 2 = 10 + 12 - 2 = 20',
+                  explanation: 'Two independent small samples with equal-variance assumption use a pooled t-test with df = 20.',
+                },
+                {
+                  title: '2. State pooled variance & t-test formulas',
+                  latex: 's_p^2 = \\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}, \\qquad t = \\frac{\\bar{x}_1 - \\bar{x}_2}{s_p \\sqrt{\\frac{1}{n_1} + \\frac{1}{n_2}}}',
+                  explanation: 'Combine both sample variances weighted by their respective degrees of freedom.',
+                },
+                {
+                  title: '3. Compute pooled variance s_p² and s_p',
+                  latex: 's_p^2 = \\frac{9(6^2) + 11(5^2)}{20} = \\frac{9(36) + 11(25)}{20} = \\frac{324 + 275}{20} = \\frac{599}{20} = 29.95 \\implies s_p = \\sqrt{29.95} \\approx 5.4727',
+                  explanation: 'Compute the pooled variance 29.95 and take its square root.',
+                },
+                {
+                  title: '4. Compute SE, t-statistic, critical value & p-value',
+                  latex: `\\text{SE} = 5.4727\\sqrt{\\frac{1}{10} + \\frac{1}{12}} \\approx 2.3433, \\quad t = \\frac{75 - 68}{2.3433} = ${r(p63Med.value.statistic, 3)}, \\quad t_{0.025, 20} = ${r(p63Med.value.criticalValue, 3)}, \\quad p = ${r(p63Med.value.pValue)}`,
+                  explanation: 'Divide the difference of means (7) by SE ≈ 2.3433.',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `|t| = ${r(p63Med.value.statistic, 3)} > ${r(p63Med.value.criticalValue, 3)} \\; (p = ${r(p63Med.value.pValue)} < 0.05) \\implies \\text{Reject } H_0`,
+                  explanation: `Reject H₀: ${p63Med.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -725,9 +870,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Paired t-statistic',
-                  latex: `t = ${r(p63Exam.value.statistic, 3)} \\quad (df = ${p63Exam.value.df})`,
-                  explanation: p63Exam.value.decisionText,
+                  title: '1. State hypotheses & degrees of freedom',
+                  latex: 'H_0: \\mu_d = 0 \\quad \\text{vs.} \\quad H_1: \\mu_d > 0 \\; (\\text{right-tailed}), \\quad \\alpha = 0.05, \\; n = 6 \\text{ pairs} \\implies \\text{df} = n - 1 = 5',
+                  explanation: 'Testing whether caching reduced latency (Before − After > 0) using paired measurements.',
+                },
+                {
+                  title: '2. Compute paired differences d_i = Before_i − After_i',
+                  latex: 'd = [82-78,\\; 76-74,\\; 90-85,\\; 84-80,\\; 78-77,\\; 88-83] = [4,\\; 2,\\; 5,\\; 4,\\; 1,\\; 5]',
+                  explanation: 'Reduce the 6 paired observations into a single sample of 6 differences.',
+                },
+                {
+                  title: '3. Compute sample mean d̄ and sample SD s_d',
+                  latex: '\\bar{d} = \\frac{4+2+5+4+1+5}{6} = \\frac{21}{6} = 3.5, \\qquad s_d = \\sqrt{\\frac{\\sum (d_i - 3.5)^2}{6 - 1}} = \\sqrt{\\frac{13.5}{5}} = \\sqrt{2.7} \\approx 1.6432',
+                  explanation: 'Use unbiased denominator (n - 1) = 5 for s_d.',
+                },
+                {
+                  title: '4. Compute SE, t-statistic, critical value & p-value',
+                  latex: `\\text{SE} = \\frac{1.6432}{\\sqrt{6}} \\approx 0.6708, \\quad t = \\frac{3.5}{0.6708} = ${r(p63Exam.value.statistic, 3)}, \\quad t_{0.05, 5} = ${r(p63Exam.value.criticalValue, 3)}, \\quad p = ${r(p63Exam.value.pValue)}`,
+                  explanation: 'Divide d̄ = 3.5 by SE ≈ 0.6708 and compare with the right-tailed critical value at df = 5.',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `t = ${r(p63Exam.value.statistic, 3)} > ${r(p63Exam.value.criticalValue, 3)} \\; (p = ${r(p63Exam.value.pValue)} < 0.05) \\implies \\text{Reject } H_0`,
+                  explanation: `Reject H₀: ${p63Exam.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -894,9 +1059,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Goodness of fit χ²',
-                  latex: `\\chi^2 = \\frac{4}{20} + \\frac{4}{20} + \\frac{16}{20} + \\frac{16}{20} = ${r(p64Easy.value.statistic)}`,
-                  explanation: p64Easy.value.decisionText,
+                  title: '1. State hypotheses & degrees of freedom',
+                  latex: 'H_0: \\text{Traffic is uniformly distributed}, \\quad H_1: \\text{Not uniform}, \\quad k = 4 \\implies \\text{df} = k - 1 = 3, \\; \\alpha = 0.05',
+                  explanation: 'Chi-Square Goodness-of-Fit test with k = 4 server categories and df = 3.',
+                },
+                {
+                  title: '2. State Chi-Square formula',
+                  latex: '\\chi^2 = \\sum_{i=1}^{k} \\frac{(O_i - E_i)^2}{E_i}',
+                  explanation: 'Sum the squared standardized residuals across all categories.',
+                },
+                {
+                  title: '3. Substitute each category',
+                  latex: '\\chi^2 = \\frac{(18 - 20)^2}{20} + \\frac{(22 - 20)^2}{20} + \\frac{(16 - 20)^2}{20} + \\frac{(24 - 20)^2}{20}',
+                  explanation: 'Plug each observed count O_i and expected count E_i = 20 into the formula.',
+                },
+                {
+                  title: '4. Intermediate arithmetic, critical value & p-value',
+                  latex: `\\chi^2 = \\frac{4}{20} + \\frac{4}{20} + \\frac{16}{20} + \\frac{16}{20} = 0.2 + 0.2 + 0.8 + 0.8 = ${r(p64Easy.value.statistic)}, \\quad \\chi^2_{0.05, 3} = ${r(p64Easy.value.criticalValue, 3)}, \\quad p = ${r(p64Easy.value.pValue)}`,
+                  explanation: 'Sum the four terms to get χ² = 2.0 and compare against χ²_{0.05, 3}.',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `\\chi^2 = ${r(p64Easy.value.statistic)} < ${r(p64Easy.value.criticalValue, 3)} \\; (p = ${r(p64Easy.value.pValue)} > 0.05) \\implies \\text{Fail to Reject } H_0`,
+                  explanation: `Fail to Reject H₀: ${p64Easy.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -915,9 +1100,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Compute χ²',
-                  latex: `\\chi^2 = 0.5 + 0.8333 + 0 = ${r(p64Med.value.statistic)}`,
-                  explanation: p64Med.value.decisionText,
+                  title: '1. State hypotheses & degrees of freedom',
+                  latex: 'H_0: \\text{Observed counts match } E, \\quad H_1: \\text{Counts differ from } E, \\quad k = 3 \\implies \\text{df} = k - 1 = 2, \\; \\alpha = 0.05',
+                  explanation: 'Goodness-of-Fit test across k = 3 categories gives df = 2.',
+                },
+                {
+                  title: '2. State Chi-Square formula',
+                  latex: '\\chi^2 = \\sum_{i=1}^{k} \\frac{(O_i - E_i)^2}{E_i}',
+                  explanation: 'Sum (O_i - E_i)² / E_i over all 3 categories.',
+                },
+                {
+                  title: '3. Substitute each category',
+                  latex: '\\chi^2 = \\frac{(45 - 50)^2}{50} + \\frac{(35 - 30)^2}{30} + \\frac{(20 - 20)^2}{20}',
+                  explanation: 'Substitute O = [45, 35, 20] and E = [50, 30, 20].',
+                },
+                {
+                  title: '4. Intermediate arithmetic, critical value & p-value',
+                  latex: `\\chi^2 = \\frac{25}{50} + \\frac{25}{30} + \\frac{0}{20} = 0.5 + 0.8333 + 0 = ${r(p64Med.value.statistic)}, \\quad \\chi^2_{0.05, 2} = ${r(p64Med.value.criticalValue, 3)}, \\quad p = ${r(p64Med.value.pValue)}`,
+                  explanation: 'Evaluate each fraction and compare against the df = 2 critical value.',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `\\chi^2 = ${r(p64Med.value.statistic)} < ${r(p64Med.value.criticalValue, 3)} \\; (p = ${r(p64Med.value.pValue)} > 0.05) \\implies \\text{Fail to Reject } H_0`,
+                  explanation: `Fail to Reject H₀: ${p64Med.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -936,9 +1141,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Independence χ²',
-                  latex: `\\chi^2 = 2\\left(\\frac{25}{20} + \\frac{25}{20} + \\frac{0}{10}\\right) = ${r(p64Exam.value.statistic)} \\quad (df = ${p64Exam.value.df})`,
-                  explanation: p64Exam.value.decisionText,
+                  title: '1. State hypotheses & degrees of freedom',
+                  latex: 'H_0: \\text{Row and column variables are independent}, \\quad H_1: \\text{Dependent}, \\quad \\text{df} = (r-1)(c-1) = (2-1)(3-1) = 2, \\; \\alpha = 0.05',
+                  explanation: 'A 2 × 3 contingency table has df = (2 - 1)(3 - 1) = 2.',
+                },
+                {
+                  title: '2. Compute marginal totals & expected frequencies E_ij = R_i C_j / N',
+                  latex: 'R_1 = 50,\\; R_2 = 50; \\quad C_1 = 40,\\; C_2 = 40,\\; C_3 = 20; \\quad N = 100 \\implies E_{1\\cdot} = E_{2\\cdot} = [20,\\; 20,\\; 10]',
+                  explanation: 'For both rows, E_i1 = (50×40)/100 = 20, E_i2 = (50×40)/100 = 20, and E_i3 = (50×20)/100 = 10.',
+                },
+                {
+                  title: '3. Substitute all 6 cells into χ²',
+                  latex: '\\chi^2 = \\frac{(25-20)^2}{20} + \\frac{(15-20)^2}{20} + \\frac{(10-10)^2}{10} + \\frac{(15-20)^2}{20} + \\frac{(25-20)^2}{20} + \\frac{(10-10)^2}{10}',
+                  explanation: 'Compute (O_ij - E_ij)² / E_ij for each cell in Row 1 and Row 2.',
+                },
+                {
+                  title: '4. Intermediate arithmetic, critical value & p-value',
+                  latex: `\\chi^2 = (1.25 + 1.25 + 0) + (1.25 + 1.25 + 0) = ${r(p64Exam.value.statistic)}, \\quad \\chi^2_{0.05, 2} = ${r(p64Exam.value.criticalValue, 3)}, \\quad p = ${r(p64Exam.value.pValue)}`,
+                  explanation: 'Sum all 6 cell contributions and compare with χ²_{0.05, 2}.',
+                },
+                {
+                  title: '5. Decision & conclusion',
+                  latex: `\\chi^2 = ${r(p64Exam.value.statistic)} < ${r(p64Exam.value.criticalValue, 3)} \\; (p = ${r(p64Exam.value.pValue)} > 0.05) \\implies \\text{Fail to Reject } H_0`,
+                  explanation: `Fail to Reject H₀: ${p64Exam.value.decisionText}`,
                   highlight: true,
                 },
               ],
@@ -1086,9 +1311,24 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Sample mean',
-                  latex: `\\bar{x} = \\frac{10 + 20 + 30 + 40}{4} = ${r(p65Easy.value)}`,
-                  explanation: 'Arithmetic mean of the random sample.',
+                  title: '1. Identify sampling method & sample size',
+                  latex: '\\text{Simple Random Sample (SRS)}, \\quad n = 4, \\quad x = [10,\\; 20,\\; 30,\\; 40]',
+                  explanation: 'Each observation in a simple random sample has equal weight 1/n.',
+                },
+                {
+                  title: '2. State sample mean formula',
+                  latex: '\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i',
+                  explanation: 'Sum all sample values and divide by sample size n.',
+                },
+                {
+                  title: '3. Substitute & sum observations',
+                  latex: '\\sum_{i=1}^{4} x_i = 10 + 20 + 30 + 40 = 100 \\implies \\bar{x} = \\frac{100}{4}',
+                  explanation: 'Add the four scores to get 100, then divide by n = 4.',
+                },
+                {
+                  title: '4. Final answer & conclusion',
+                  latex: `\\bar{x} = ${r(p65Easy.value)}`,
+                  explanation: `The sample mean is ${r(p65Easy.value)}, which serves as an unbiased point estimate of the population mean.`,
                   highlight: true,
                 },
               ],
@@ -1107,9 +1347,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Combined stratified mean',
-                  latex: `\\bar{x}_{\\text{strat}} = \\frac{40(72) + 60(82)}{40 + 60} = ${r(p65Med.value)}`,
-                  explanation: 'Weighted average across strata.',
+                  title: '1. Identify strata sizes & means',
+                  latex: 'N_1 = 40,\\; \\bar{x}_1 = 72; \\qquad N_2 = 60,\\; \\bar{x}_2 = 82; \\qquad N = N_1 + N_2 = 100',
+                  explanation: 'In stratified sampling, each stratum mean is weighted by its stratum size N_i.',
+                },
+                {
+                  title: '2. State combined stratified mean formula',
+                  latex: '\\bar{x}_{\\text{strat}} = \\frac{N_1 \\bar{x}_1 + N_2 \\bar{x}_2}{N_1 + N_2}',
+                  explanation: 'Compute the weighted average across both strata.',
+                },
+                {
+                  title: '3. Substitute values',
+                  latex: '\\bar{x}_{\\text{strat}} = \\frac{40(72) + 60(82)}{40 + 60}',
+                  explanation: 'Plug N₁ = 40, x̄₁ = 72, N₂ = 60, and x̄₂ = 82 into the formula.',
+                },
+                {
+                  title: '4. Intermediate arithmetic',
+                  latex: '40 \\times 72 = 2880, \\quad 60 \\times 82 = 4920 \\implies \\frac{2880 + 4920}{100} = \\frac{7800}{100}',
+                  explanation: 'Multiply each stratum size by its mean and sum the products.',
+                },
+                {
+                  title: '5. Final answer & conclusion',
+                  latex: `\\bar{x}_{\\text{strat}} = ${r(p65Med.value)}`,
+                  explanation: `The weighted stratified mean is ${r(p65Med.value)}, properly reflecting that Stratum 2 (60%) is larger than Stratum 1 (40%).`,
                   highlight: true,
                 },
               ],
@@ -1128,9 +1388,29 @@ export const module6: ModuleMeta = {
               ],
               fullSolutionSteps: [
                 {
-                  title: 'Weighted mean across 3 strata',
-                  latex: `\\bar{x}_{\\text{strat}} = \\frac{30(18) + 50(24) + 20(30)}{100} = ${r(p65Exam.value)}`,
-                  explanation: 'Combines all three strata proportionally.',
+                  title: '1. Identify all 3 strata sizes & means',
+                  latex: 'N_1 = 30,\\; \\bar{x}_1 = 18; \\quad N_2 = 50,\\; \\bar{x}_2 = 24; \\quad N_3 = 20,\\; \\bar{x}_3 = 30; \\quad N = 30 + 50 + 20 = 100',
+                  explanation: 'Extract the three stratum sizes and their corresponding sample means.',
+                },
+                {
+                  title: '2. State overall stratified mean formula',
+                  latex: '\\bar{x}_{\\text{strat}} = \\frac{N_1 \\bar{x}_1 + N_2 \\bar{x}_2 + N_3 \\bar{x}_3}{N_1 + N_2 + N_3}',
+                  explanation: 'Weight each stratum mean by its size N_i and divide by total N.',
+                },
+                {
+                  title: '3. Substitute values',
+                  latex: '\\bar{x}_{\\text{strat}} = \\frac{30(18) + 50(24) + 20(30)}{30 + 50 + 20}',
+                  explanation: 'Plug all three strata into the weighted average formula.',
+                },
+                {
+                  title: '4. Intermediate arithmetic',
+                  latex: '30(18) = 540, \\quad 50(24) = 1200, \\quad 20(30) = 600 \\implies \\frac{540 + 1200 + 600}{100} = \\frac{2340}{100}',
+                  explanation: 'Compute each stratum total, sum them to 2340, and divide by N = 100.',
+                },
+                {
+                  title: '5. Final answer & conclusion',
+                  latex: `\\bar{x}_{\\text{strat}} = ${r(p65Exam.value)}`,
+                  explanation: `The overall stratified mean across all three strata is ${r(p65Exam.value)}.`,
                   highlight: true,
                 },
               ],
